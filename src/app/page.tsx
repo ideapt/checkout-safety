@@ -2,13 +2,18 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { HomeSelector } from '@/components/HomeSelector'
 import { PlacePicker } from '@/components/PlacePicker'
+import { BlindSpotBar } from '@/components/BlindSpotBar'
+import { RecentCheckBar } from '@/components/RecentCheckBar'
+import { WeeklyBadge } from '@/components/WeeklyBadge'
 import { ErrorPanel, PreviewBanner, SourceLine } from '@/components/ui'
 import { Icon, TopicIcon } from '@/components/Icons'
 import { loadHomeView } from '@/lib/views'
 import { weekLabel } from '@/lib/format'
+import { ogImageEntry } from '@/lib/og'
 import { SAFETY_STANDARDS } from '@/lib/safety-standards'
 import { topicsByIds } from '@/lib/safety-gap'
 import { PLACE_TYPES } from '@/lib/place-types'
+import { genrankHomeLink } from '@/lib/genrank-links'
 import reportJson from '@/data/safety-report.json'
 import type { SafetyReportSnapshot } from '@/lib/safety-report'
 
@@ -16,18 +21,44 @@ export const revalidate = 3600
 
 const reportSnapshot = reportJson as unknown as SafetyReportSnapshot
 
+const homeWeek = weekLabel(reportSnapshot.weekStart)
+const homeCard = {
+  kind: 'home' as const,
+  kicker: '예약 전 10초 안전 점검',
+  title: '어디 가세요? AI가 말하지 않은 안전을 예약 전에 확인합니다',
+  stat: `${((reportSnapshot.hero.mentionRate ?? 0) * 100).toFixed(1)}%`,
+  statLabel: `‘${reportSnapshot.hero.labelShort}’를 말한 AI 답변 · ${reportSnapshot.hero.answersMentioning}/${reportSnapshot.hero.answersTotal}`,
+  sub: '장소 유형 8개를 누르면 바로 복사할 안전 질문이 나옵니다',
+  badge: `매주 갱신 · ${homeWeek} 실측`,
+}
+
 export const metadata: Metadata = {
   title: '퇴실 전 체크 — AI 추천에 빠진 안전·위생·대피를 예약 전에 확인',
   description:
     '예약 버튼 10분 전, AI가 추천한 숙소·식당·시설의 답변에서 비상구·완강기·소화기·지진 대피·위생·알레르기 언급이 빠진 항목을 소방청·행안부·식약처 기준과 대조해 현장 점검표로 만듭니다. 데이터 출처: GenRank.com',
   alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    locale: 'ko_KR',
+    siteName: '퇴실 전 체크',
+    url: '/',
+    title: '퇴실 전 체크 — AI 추천에 빠진 안전을 예약 전에 확인',
+    description:
+      'AI 답변 468건 중 ‘비상구’를 말한 답변은 0건. AI가 추천한 곳의 답변에서 빠진 안전·위생·대피 항목을 공공 기준과 대조해 점검표로 만듭니다. 데이터 출처: GenRank.com',
+    images: [ogImageEntry(homeCard)],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: '퇴실 전 체크 — AI 추천에 빠진 안전을 예약 전에 확인',
+    description: 'AI 답변 468건 중 ‘비상구’를 말한 답변은 0건. 예약 전에 확인할 안전 점검표. 출처: GenRank.com',
+    images: [ogImageEntry(homeCard).url],
+  },
 }
 
 export default async function HomePage() {
   const view = await loadHomeView()
   const snap = reportSnapshot
   const heroStat = snap.hero
-  const heroWeek = weekLabel(snap.weekStart)
 
   const serviceTopics = Array.from(new Set(PLACE_TYPES.flatMap((p) => p.topicIds)))
   const topicStandards = serviceTopics
@@ -49,6 +80,7 @@ export default async function HomePage() {
     inLanguage: 'ko',
     isAccessibleForFree: true,
     about: 'GenRank.com AI 답변의 안전 언급 누락 점검',
+    isBasedOn: genrankHomeLink(),
   }
 
   return (
@@ -62,20 +94,13 @@ export default async function HomePage() {
             어디 <span className="home-title-em">가세요?</span>
           </h1>
           <p className="home-sub">누르면 바로 복사할 질문이 나옵니다.</p>
-          <Link
-            href="/report"
-            className="home-stat-badge"
-            title={`이번 주 GenRank.com 실측 · ${heroWeek}`}
-            aria-label={`AI 답변 ${heroStat.answersTotal}건 중 ${heroStat.labelShort} ${heroStat.answersMentioning}건 — AI 안전 리포트 보기`}
-          >
-            <span>
-              AI 답변 {heroStat.answersTotal.toLocaleString('ko-KR')}건 중 ‘{heroStat.labelShort}’
-            </span>{' '}
-            <strong>{heroStat.answersMentioning.toLocaleString('ko-KR')}건</strong>
-            <Icon name="arrow-right" size={15} />
-          </Link>
-          <PlacePicker />
+
+          <BlindSpotBar hero={snap.hero} snapshot={snap} />
+
+          <PlacePicker sourceRow />
         </section>
+
+        <RecentCheckBar />
 
         {view.preview ? <PreviewBanner /> : null}
         {view.error ? <ErrorPanel error={view.error} /> : null}
@@ -95,6 +120,8 @@ export default async function HomePage() {
           </Link>
         </section>
 
+        <WeeklyBadge weekStart={snap.weekStart} className="home-weekly" />
+
         <nav className="home-links" aria-label="더 보기">
           <Link href="/report">왜 만들었나 · AI 리포트 보기 →</Link>
           <Link href="/guide">사용 설명서 →</Link>
@@ -110,8 +137,8 @@ export default async function HomePage() {
               </Link>
             </p>
             <SourceLine
-              weekStart={view.weekStart}
-              href="https://www.genrank.com/ko-kr"
+              weekStart={view.weekStart ?? snap.weekStart}
+              href={genrankHomeLink()}
               hrefLabel="GenRank.com에서 보기"
               mode={view.mode}
             />

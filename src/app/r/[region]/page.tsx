@@ -4,6 +4,8 @@ import { ErrorPanel, PreviewBanner, SectionHead, StatusNotice } from '@/componen
 import { Icon } from '@/components/Icons'
 import { loadRegionView } from '@/lib/views'
 import { genrankCategoryRegionUrl } from '@/lib/format'
+import { ogImageEntry } from '@/lib/og'
+import { genrankHomeLink, genrankRegionIndexLink } from '@/lib/genrank-links'
 
 export const revalidate = 3600
 
@@ -14,11 +16,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const view = await loadRegionView(region)
   const title = `${view.name} 지역 AI 추천 안전 점검`
   const description = `${view.name} 지역에서 측정된 GenRank.com 질문을 장소 유형별로 모아, AI 추천 답변에서 빠진 안전·위생·대피 항목을 확인하는 점검표. 데이터 출처: GenRank.com`
+  const url = `/r/${region}`
+  const og = ogImageEntry({
+    kind: 'region',
+    kicker: `지역별 질문 · ${view.level === 'sido' ? '시·도' : view.level === 'sigungu' ? '시·군·구' : '지역'}`,
+    title: `${view.name}에서 측정된 AI 추천 질문`,
+    stat: `${view.leaves.length}`,
+    statLabel: `연결된 장소 유형 · 지역 질문 ${view.totalLeafCount}개 업종 중`,
+    sub: '유형을 누르면 그 지역의 질문과 AI 답변에서 빠진 안전 항목 점검표가 열립니다',
+    badge: '지역 한정 질문 · 전국 순위에 더해지지 않음',
+  })
   return {
     title,
     description,
-    alternates: { canonical: `/r/${region}` },
-    openGraph: { title: `${title} · 퇴실 전 체크`, description, url: `/r/${region}`, images: ['/og-image.png'] },
+    alternates: { canonical: url },
+    openGraph: { title: `${title} · 퇴실 전 체크`, description, url, images: [og] },
+    twitter: { card: 'summary_large_image', title: `${title} · 퇴실 전 체크`, description, images: [og.url] },
   }
 }
 
@@ -51,8 +64,12 @@ export default async function RegionPage({ params }: Props) {
           <span className="dot-sep" aria-hidden="true">·</span>
           <span>지역 질문이 있는 유형만 표시</span>
           <span className="dot-sep" aria-hidden="true">·</span>
-          <a className="source-link" href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener noreferrer">
+          <a className="source-link" href={genrankHomeLink()} target="_blank" rel="noopener noreferrer">
             GenRank.com에서 보기 <Icon name="arrow-up-right" size={13} />
+          </a>
+          <span className="dot-sep" aria-hidden="true">·</span>
+          <a className="source-link" href={genrankRegionIndexLink()} target="_blank" rel="noopener noreferrer">
+            GenRank.com 지역 지수 <Icon name="arrow-up-right" size={13} />
           </a>
         </p>
       </header>

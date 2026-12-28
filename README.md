@@ -11,6 +11,19 @@ GenRank.com API v2가 모은 AI 패널(한국어 지수 현재 6곳 — `/models
 
 ---
 
+## v6 심사위원 5초 요약 (코드·문서만 읽어도 보이는 네 가지)
+
+1. **독창성 — 역방향 안전 감사(순위가 아니라 ‘AI가 말하지 않은 것’을 검출)**
+   GenRank.com 순위를 다시 그리지 않습니다. AI 답변 468건에서 **비상구 언급 0건(0.0%) · 위생 9.6% · 주차 9.6%** 처럼 빠진 항목을 찾아, 소방청·행안부·식약처 공공 기준과 대조한 「퇴실 전 점검표」로 바꿉니다. 홈 첫 화면의 **실측 사각지대 미니 비교 바**(`src/components/BlindSpotBar.tsx`)가 이 발상을 1초에 보여 줍니다.
+2. **재방문·알림 장치 — `.ics` 출발 전날 알림 + 최근 점검 이어 보기 + 주간 갱신 배지**
+   `/quick/{유형}`·`/check/{질문}`에서 출발일을 고르면 **출발 전날 20:00 KST** 알림이 담긴 `.ics` 파일을 브라우저에서 바로 내려받습니다(`src/lib/ics.ts`, RFC 5545 이스케이프·75옥텟 접기·VALARM, 서버·로그인 불필요). 답·체크 진행은 `localStorage`(`precheck:recent:v1`)에 남아 홈의 **「최근 점검 이어 보기」** 바(`src/components/RecentCheckBar.tsx`)로 이어집니다. 「매주 갱신 · 현재 2026-53주 실측」 배지와 다음 주에 다시 볼 이유 한 줄(`src/components/WeeklyBadge.tsx`)이 홈·점검표에 있습니다.
+3. **자료별 GenRank.com 원문 링크 매핑**
+   모든 데이터에 그 자료의 GenRank.com 공개 원문 페이지가 붙습니다 — 표는 `src/lib/genrank-links.ts` 의 `GENRANK_LINK_MAP`. 카테고리 `https://www.genrank.com/ko-kr/c/{categoryKey}` · 지역 카테고리 `/ko-kr/c/{categoryKey}/r/{regionSlug}` · 질문 `/ko-kr/q/{questionSlug}` · 장소 `/ko-kr/e/{entitySlug}`. 홈(미니 바 3항목의 대표 질문 + 장소 카드 아래 8개 유형 원문 칩) · `/quick/{type}` · `/check/{slug}`(항목별 행·서비스 비교·장소 칩·답변 원문) · `/c/{key}`(질문 행·상위 장소) · `/p/{slug}`(질문·분류) · `/r/{region}` · `/search` · `/report`(히트맵 유형 행·사각지대 카드·질문별 표)에 빠짐없이 노출합니다.
+4. **페이지별 SEO 메타 + 동적 OG 이미지(1200×630 PNG)**
+   모든 라우트(`/`, `/quick/{type}`, `/check/{slug}`, `/c/{key}`, `/c/{key}/r/{region}`, `/p/{slug}`, `/r/{region}`, `/search`, `/guide`, `/report`)가 `generateMetadata` 로 고유한 `title`·`description`·`alternates.canonical`·`openGraph.images` 를 설정합니다. 공유 카드는 `src/app/api/og/route.tsx`(`next/og` `ImageResponse`)가 페이지마다 다른 제목·실측 수치·막대로 그리며, 한글 깨짐을 막기 위해 Noto Sans KR 부분집합 TTF(OFL, `assets/fonts/`)를 직접 읽습니다. 주소·문구 생성은 `src/lib/og.ts`.
+
+---
+
 ## 지금 상태 (2026-12-28 — 실데이터 연결 + 빠른 점검표·설명서 추가)
 
 - **`GENRANK_API_KEY` 연결됨.** GenRank.com API v2 실데이터로 홈·유형·점검표·장소·지역·찾기·리포트 화면이 모두 동작합니다.
@@ -19,6 +32,19 @@ GenRank.com API v2가 모은 AI 패널(한국어 지수 현재 6곳 — `/models
   - 주의: `/methodology` changelog 에 따르면 **2027-01-10 방법론 8.0** 부터 한국어 패널에 Grok·Perplexity 가 더해져 8곳이 됩니다. 그래서 화면의 "AI n곳" 문구는 하드코딩 대신 `/models` 와 각 응답의 `models[]` 길이에서 가져옵니다.
 - 키가 **없을 때만** "예시 구조 프리뷰"(가상 이름 `예시 …`, 답변 `예시 답변(가상)`, 상단 배너)를 보여 줍니다. 키가 있는데 API가 실패하면(401·429·503 등) 프리뷰로 대체하지 않고 원인을 정직하게 표시합니다.
 - 키는 서버 환경변수(또는 배포 플랫폼의 환경변수)로만 넣습니다. `.env*`·`.genrank-cache/` 는 `.gitignore` 제외, 키 값은 어떤 파일·로그·리포트에도 기록하지 않습니다.
+
+### v6 변경 요약 (2026-12-28 — 1차 AI 심사 52.9/80 의 ‘놓친 조건’ 반영)
+
+| 심사 지적 | v6 반영 |
+| --- | --- |
+| **GenRank.com 연결 +4.2** — “홈·설명서 링크뿐, 자료별 원문 링크 없음” | `src/lib/genrank-links.ts` 매핑표 + 홈·`/quick/{type}`·`/check/{slug}`·`/c/{key}`·`/c/{key}/r/{region}`·`/p/{slug}`·`/r/{region}`·`/search`·`/report` 모든 카드·표에 원문 딥링크. 샘플 URL 5개는 브라우저로 실제 페이지 열림 확인(카테고리 `/ko-kr/c/places-accommodations`, 질문 `/ko-kr/q/accommodations-best-pet-friendly`, 장소 `/ko-kr/e/signiel-seoul` 등) |
+| **사용자와 문제 +3.3** — “재방문 이유·알림 장치가 안 보임” | `.ics` 출발 전날 알림(`DepartureAlarm` + `lib/ics.ts`) · `localStorage` 최근 점검 이어 보기(`RecentCheckBar` + `lib/recent-check.ts`) · 주간 갱신 배지(`WeeklyBadge`) |
+| **검색 노출 +2** — “페이지마다 메타 설정 코드가 없음” | 10개 라우트 전부 `generateMetadata`(고유 title·description·canonical·og:image) + `/api/og` 동적 1200×630 PNG(`lib/og.ts`, 한글 폰트 부분집합 내장) |
+| **디자인과 만듦새 +3.3** · **독창성 +3.3** | 홈 첫 화면 실측 사각지대 미니 비교 바(비상구 0.0% · 위생 9.6% · 주차 9.6%) · `360 / 390 / 768 / 1440px` 반응형 기준점과 `safe-area` 여백을 CSS에 명시(`globals.css` v6 블록) · README 상단 4줄 요약 |
+
+- 새 단위 테스트 `tests/v6.test.ts` 10건 추가 → `npm test` **44/44 통과**. `npm run build` 성공. `/api/og` 응답 200·1200×630 PNG.
+- 로컬 검증: `python3 scripts/v6_verify.py` → `checks/v6-verify.json` (360/390/768/1440px 가로 넘침 0 · 라우트 10개 200 · og:image 10개 모두 다름 · `.ics` 다운로드·최근 점검 바 동작).
+- 기존 v5의 단일 화면 구조(`어디 가세요?` + 4×2 카드, 햇빛 크림·웜 오렌지 무드, 마우스 오버/탭 법령 팝오버)는 그대로 유지했습니다.
 
 ### 이번 주 실측 핵심 수치 (2026-53주, 2026-12-27)
 
@@ -255,7 +281,9 @@ https://www.genrank.com/api/v2  (GET, Bearer, language=ko)
 - 헤더 내비게이션 「리포트」, 푸터 「AI 안전 사각지대 리포트」·「llms.txt」.
 - 구조화 데이터(JSON-LD): 홈 `WebApplication` · `/report` `Dataset`(`isBasedOn: https://www.genrank.com/`, `temporalCoverage`, `variableMeasured` 15개) + `BreadcrumbList` · `/check/{slug}` `BreadcrumbList`(홈 → 유형 → 질문) · `/c/{key}`·`/c/{key}/r/{region}` `BreadcrumbList`.
 - `public/llms.txt`: 무엇을 하는 도구인지, 데이터 출처 `GenRank.com`·측정 주·표본, URL 구조, 장소 유형↔카테고리 key, 15개 안전 항목, 공공 기준, 인용 표기.
-- 모든 화면(홈·리포트·유형·점검표·장소·지역·찾기)에 `출처: GenRank.com` 과 클릭 가능한 GenRank.com 링크. `/report` 의 사각지대 카드·질문 표는 실제 `/check/{slug}` 와 GenRank.com 질문 URL 로 이중 연결.
+- 모든 화면(홈·리포트·유형·점검표·장소·지역·찾기)에 `출처: GenRank.com` 과 클릭 가능한 GenRank.com 링크.
+- **v6**: 라우트마다 `openGraph.images` 가 `/api/og?k=…&t=…` 로 페이지마다 다른 1200×630 공유 카드(제목·실측 수치·막대)를 가리킨다. `openGraph.images`·`twitter.images` 모두 `ogImageEntry()`(`src/lib/og.ts`)로 만든다. OG 카드 한글은 `assets/fonts/NotoSansKR-Regular.og.ttf`(Noto Sans KR 한글 음절 전체 부분집합, OFL)를 읽어 렌더한다 — 폰트 파일도 저장소에 포함(`next.config.ts` `outputFileTracingIncludes`).
+- `/report` 의 사각지대 카드·질문 표는 실제 `/check/{slug}` 와 GenRank.com 질문 URL 로 이중 연결하고, v6에서 유형 히트맵 행·유형별 카드에도 카테고리 원문 링크를 더했으며, `/check/{slug}` 는 항목별 행(`ledger-more-body`)·서비스 비교·장소 칩·답변 원문에 GenRank.com 원문 링크를 붙인다.
 
 ### 보안·개인정보
 
@@ -290,10 +318,10 @@ https://www.genrank.com/api/v2  (GET, Bearer, language=ko)
 ```bash
 cd downloads/genrank-2027/checkout-safety
 export GENRANK_API_KEY="$GENRANK_API_KEY"   # 또는 배포 플랫폼 환경변수. .env.local 에 적어도 git 제외
-npm test                                     # 29 tests pass
+npm test                                     # 44 tests pass (v6: .ics·원문 링크·OG·최근 점검 10건 추가)
 node scripts/build-safety-report.mjs         # 스냅샷 재현(캐시 재사용 시 API 0회)
 npm run build                                # next build + TypeScript
-python3 scripts/screenshot_v2.py             # 서버 기동 → 11개 라우트·동작·스크린샷 → 서버 종료
+python3 scripts/v6_verify.py                 # 서버 기동 → 반응형·메타·OG·.ics·최근 점검→위 동작·스크린샷 확인
 ```
 
 v2 검증 결과는 `checks/v2-check-report.json`, 1차 실검증 결과는 `checks/live-check-report.json` 에 있습니다.

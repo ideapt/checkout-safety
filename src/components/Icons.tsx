@@ -10,6 +10,7 @@ type IconName =
   | 'arrow-right' | 'arrow-up-right' | 'check' | 'print' | 'link' | 'copy' | 'search'
   | 'door' | 'extinguisher' | 'ladder' | 'quake' | 'droplet' | 'wheelchair' | 'parking'
   | 'camera' | 'pulse' | 'flame' | 'waves' | 'child' | 'alert' | 'info' | 'book' | 'leaf'
+  | 'calendar' | 'download' | 'clock'
 
 const paths: Record<IconName, React.ReactNode> = {
   bed: (
@@ -216,6 +217,25 @@ const paths: Record<IconName, React.ReactNode> = {
     <>
       <path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15" />
       <path d="M5 19c3-5 7-8 11-10" />
+    </>
+  ),
+  calendar: (
+    <>
+      <rect x="3.5" y="5" width="17" height="15" rx="2" />
+      <path d="M3.5 10h17M8 3v4M16 3v4" />
+    </>
+  ),
+  download: (
+    <>
+      <path d="M12 4v11" />
+      <path d="m7.5 11 4.5 4.5 4.5-4.5" />
+      <path d="M5 20h14" />
+    </>
+  ),
+  clock: (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 7.5V12l3 2" />
     </>
   ),
 }

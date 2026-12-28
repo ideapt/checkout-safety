@@ -1,11 +1,33 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { PlacePicker } from '@/components/PlacePicker'
+import { ogImageEntry } from '@/lib/og'
+import { genrankHomeLink } from '@/lib/genrank-links'
+
+const guideCard = {
+  kind: 'guide' as const,
+  kicker: '사용 설명서',
+  title: '세 번만 누르면 끝 — 갈 곳 고르기 · 아는 것만 답하기 · 질문 복사',
+  stat: '3단계',
+  statLabel: '로그인·결제·설치 없음',
+  sub: '출발 전날 알림(.ics)으로 그 점검표를 다시 열 수 있습니다',
+  badge: '예약 전 10초 안전 점검',
+}
 
 export const metadata: Metadata = {
   title: '사용 설명서',
   description: '퇴실 전 체크 사용법. 갈 곳을 고르고, 아는 것만 답하고, 버튼 하나로 업체에 물어볼 글을 복사합니다.',
   alternates: { canonical: '/guide' },
+  openGraph: {
+    type: 'website',
+    locale: 'ko_KR',
+    siteName: '퇴실 전 체크',
+    url: '/guide',
+    title: '사용 설명서 · 퇴실 전 체크',
+    description: '갈 곳을 고르고, 아는 것만 답하고, 버튼 하나로 업체에 물어볼 글을 복사합니다. 데이터 출처: GenRank.com',
+    images: [ogImageEntry(guideCard)],
+  },
+  twitter: { card: 'summary_large_image', title: '사용 설명서 · 퇴실 전 체크', images: [ogImageEntry(guideCard).url] },
 }
 
 const STEPS = [
@@ -51,7 +73,7 @@ export default function GuidePage() {
       </section>
       <section aria-labelledby="start">
         <h2 className="section-title" id="start">바로 시작하기</h2>
-        <PlacePicker />
+        <PlacePicker sourceRow />
       </section>
       <section aria-labelledby="deeper">
         <h2 className="section-title" id="deeper">더 자세히 보고 싶다면</h2>
@@ -61,7 +83,7 @@ export default function GuidePage() {
           <li><Link href="/#standards">항목마다 참고한 공공 기준</Link></li>
         </ul>
         <p className="source-line">
-          출처: <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener noreferrer">GenRank.com</a>
+          출처: <a href={genrankHomeLink()} target="_blank" rel="noopener noreferrer">GenRank.com</a>
         </p>
       </section>
     </div>

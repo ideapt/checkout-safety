@@ -4,6 +4,8 @@ import { notFound } from 'next/navigation'
 import { ChecklistPanel, type ChecklistItem } from '@/components/ChecklistPanel'
 import { ModelCoverageStrip } from '@/components/ModelCoverageStrip'
 import { VerifyLinks } from '@/components/VerifyLinks'
+import { DepartureAlarm } from '@/components/DepartureAlarm'
+import { WeeklyBadge } from '@/components/WeeklyBadge'
 import { ErrorPanel, PreviewBanner, SourceLine, StateStamp, StatusNotice } from '@/components/ui'
 import { Icon, TopicIcon } from '@/components/Icons'
 import { loadCheckView } from '@/lib/views'
@@ -12,6 +14,8 @@ import { stateLabel, summarizeGap } from '@/lib/safety-gap'
 import { standardsForTopic } from '@/lib/safety-standards'
 import { placeTypeById, placeTypeForCategoryKeys } from '@/lib/place-types'
 import { breadcrumbJsonLd, jsonLdString } from '@/lib/seo'
+import { ogImageEntry } from '@/lib/og'
+import { genrankCategoryLink, genrankEntityLink, genrankQuestionLink } from '@/lib/genrank-links'
 
 export const revalidate = 3600
 
@@ -29,16 +33,29 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const description = view.report
     ? `"${view.questionText}"에 대한 AI 답변에서 안전 항목 ${view.topics.length}개 중 ${gaps}개가 언급되지 않았거나 부정적으로만 나왔습니다. 현장에서 확인할 점검표로 저장·공유하세요. 측정 주 ${weekLabel(view.weekStart)}. 데이터 출처: GenRank.com`
     : `"${view.questionText}"에 대한 AI 답변의 안전·위생·대피 언급을 공공 기준과 대조하는 현장 점검표. 데이터 출처: GenRank.com`
+  const url = `/check/${slug}`
+  const og = ogImageEntry({
+    kind: 'check',
+    kicker: '퇴실 전 점검표',
+    title,
+    stat: view.report ? `${gaps}/${view.topics.length}` : '',
+    statLabel: view.report ? `안전 항목 중 직접 확인 필요 · AI 답변 ${view.report.answersOk}곳` : '',
+    sub: view.report
+      ? `AI가 말한 것 ${view.report.mentionedCount}개 · 말하지 않은 것 ${gaps}개 · 측정 주 ${weekLabel(view.weekStart)}`
+      : 'AI 답변에서 빠진 안전·위생·대피 항목을 공공 기준과 대조합니다',
+    badge: `매주 갱신 · ${weekLabel(view.weekStart)} 실측`,
+  })
   return {
     title: `${title} — 퇴실 전 점검표`,
     description,
-    alternates: { canonical: `/check/${slug}` },
+    alternates: { canonical: url },
     openGraph: {
       title: `${title} · 퇴실 전 체크`,
       description,
-      url: `/check/${slug}`,
-      images: ['/og-image.png'],
+      url,
+      images: [og],
     },
+    twitter: { card: 'summary_large_image', title: `${title} · 퇴실 전 체크`, description, images: [og.url] },
   }
 }
 
@@ -152,6 +169,7 @@ export default async function CheckPage({ params, searchParams }: Props) {
           )}
         </div>
         <SourceLine weekStart={view.weekStart} href={view.genrankUrl} mode={view.mode} hrefLabel="GenRank.com에서 이 질문 보기" />
+        <WeeklyBadge weekStart={view.weekStart} />
       </header>
 
       {view.preview ? <PreviewBanner /> : null}
@@ -170,11 +188,30 @@ export default async function CheckPage({ params, searchParams }: Props) {
             합니다.
           </p>
 
-          <ModelCoverageStrip rows={view.modelCoverage} topicsCount={view.topics.length} />
+          <ModelCoverageStrip
+            rows={view.modelCoverage}
+            topicsCount={view.topics.length}
+            sourceUrl={view.genrankUrl}
+            sourceName={view.questionText}
+          />
 
-          <h2 className="section-title" style={{ fontSize: 24, margin: '26px 0 12px' }}>
+          <h2 className="section-title" style={{ fontSize: 24, margin: '26px 0 6px' }}>
             AI가 말한 것, 말하지 않은 것
           </h2>
+          <p className="ledger-source">
+            항목별 판정은 이 질문의 GenRank.com AI 답변 원문을 키워드로 대조한 것입니다 ·{' '}
+            <a href={view.genrankUrl} target="_blank" rel="noopener noreferrer" className="genrank-inline">
+              질문 원문 <Icon name="arrow-up-right" size={11} />
+            </a>
+            {categoryKey ? (
+              <>
+                {' · '}
+                <a href={genrankCategoryLink(categoryKey)} target="_blank" rel="noopener noreferrer" className="genrank-inline">
+                  {placeType?.label ?? '유형'} 카테고리 원문 <Icon name="arrow-up-right" size={11} />
+                </a>
+              </>
+            ) : null}
+          </p>
           <ol className="ledger">
             {view.topics.map((topic, idx) => {
               const finding = report.findings.find((f) => f.topicId === topic.id)
@@ -246,6 +283,12 @@ export default async function CheckPage({ params, searchParams }: Props) {
                               ))}
                             </p>
                           ) : null}
+                          <p className="ledger-standard">
+                            <strong>데이터</strong>{' '}
+                            <a href={genrankQuestionLink(view.slug)} target="_blank" rel="noopener noreferrer" className="genrank-inline">
+                              GenRank.com 질문 원문 — 이 질문의 AI 답변 전체 보기 <Icon name="arrow-up-right" size={11} />
+                            </a>
+                          </p>
                         </div>
                       </details>
                     ) : null}
@@ -265,9 +308,21 @@ export default async function CheckPage({ params, searchParams }: Props) {
               </p>
               <div className="place-strip">
                 {view.places.slice(0, 12).map((p) => (
-                  <Link key={p.slug} href={placeHref(p.slug)} className="place-chip">
-                    {p.name} <small>답변 {p.mentions}곳</small>
-                  </Link>
+                  <span className="place-chip-wrap" key={p.slug}>
+                    <Link href={placeHref(p.slug)} className="place-chip">
+                      {p.name} <small>답변 {p.mentions}곳</small>
+                    </Link>
+                    <a
+                      className="place-chip-src"
+                      href={genrankEntityLink(p.slug)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`GenRank.com에서 ${p.name} 원문 보기`}
+                      title={`GenRank.com에서 ${p.name} 원문 보기`}
+                    >
+                      GenRank <Icon name="arrow-up-right" size={10} />
+                    </a>
+                  </span>
                 ))}
               </div>
             </section>
@@ -279,7 +334,10 @@ export default async function CheckPage({ params, searchParams }: Props) {
             </h2>
             <p className="section-note">
               GenRank.com API가 이번 측정 주에 받은 답변을 그대로 보여 줍니다. 답변은 각 AI 서비스가 만든 것이며 사실과
-              다를 수 있습니다. 출처: GenRank.com
+              다를 수 있습니다. 출처:{' '}
+              <a href={genrankQuestionLink(view.slug)} target="_blank" rel="noopener noreferrer" className="genrank-inline">
+                GenRank.com 질문 원문 <Icon name="arrow-up-right" size={11} />
+              </a>
             </p>
             <div className="answer-list">
               {view.answers.map((a, i) => (
@@ -335,6 +393,11 @@ export default async function CheckPage({ params, searchParams }: Props) {
             sourceUrl={view.genrankUrl}
             items={items}
             placeLabel={placeType?.label ?? null}
+          />
+          <DepartureAlarm
+            label={placeType?.label ?? '여행지'}
+            pagePath={view.region ? `/check/${view.slug}?r=${encodeURIComponent(view.region.slug)}` : `/check/${view.slug}`}
+            seed={`check-${view.slug}`}
           />
           <p className="aside-note" style={{ marginTop: 12 }}>
             {summarizeGap(report, view.topics.length)} · 체크 상태는 이 브라우저의 localStorage에만 저장되며 서버로 보내지

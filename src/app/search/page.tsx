@@ -4,6 +4,8 @@ import { ErrorPanel, PreviewBanner, SectionHead } from '@/components/ui'
 import { Icon } from '@/components/Icons'
 import { loadSearchView } from '@/lib/views'
 import { genrankCategoryUrl, genrankEntityUrl } from '@/lib/format'
+import { ogImageEntry } from '@/lib/og'
+import { genrankHomeLink } from '@/lib/genrank-links'
 
 export const revalidate = 600
 
@@ -13,11 +15,22 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   const { q } = await searchParams
   const query = (q ?? '').trim()
   const title = query ? `“${query}” 검색` : '장소 유형·장소 찾기'
+  const og = ogImageEntry({
+    kind: 'search',
+    kicker: '질문·장소 찾기',
+    title: query ? `“${query}” GenRank.com 검색` : '장소 유형이나 장소 이름으로 찾기',
+    stat: '',
+    statLabel: '',
+    sub: 'GenRank.com 카테고리(장소 유형)와 장소를 이름으로 찾아 AI 답변에서 빠진 안전 항목 점검표로 이동합니다',
+    badge: '아이템 8개 유형 · 질문 78개 · AI 6곳',
+  })
   return {
     title,
     description: 'GenRank.com 카테고리와 장소를 이름으로 찾아 AI 답변에서 빠진 안전·위생·대피 항목 점검표로 이동합니다.',
     alternates: { canonical: '/search' },
     robots: { index: true, follow: true },
+    openGraph: { title: `${title} · 퇴실 전 체크`, description: 'GenRank.com 카테고리와 장소를 이름으로 찾아 AI 답변에서 빠진 안전 항목 점검표로 이동합니다.', url: '/search', images: [og] },
+    twitter: { card: 'summary_large_image', title: `${title} · 퇴실 전 체크`, images: [og.url] },
   }
 }
 
@@ -52,7 +65,7 @@ export default async function SearchPage({ searchParams }: Props) {
             출처: <strong>GenRank.com</strong> (카테고리·장소 검색 API v2)
           </span>
           <span className="dot-sep" aria-hidden="true">·</span>
-          <a className="source-link" href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener noreferrer">
+          <a className="source-link" href={genrankHomeLink()} target="_blank" rel="noopener noreferrer">
             GenRank.com에서 보기 <Icon name="arrow-up-right" size={13} />
           </a>
         </p>
@@ -121,10 +134,10 @@ export default async function SearchPage({ searchParams }: Props) {
         <section className="section-block" style={{ paddingTop: 34 }}>
           <p className="section-note" style={{ marginTop: 0 }}>자주 찾는 유형으로 바로 가기</p>
           <ul className="result-list">
-            <li className="result-row"><Link href="/c/places-accommodations">호텔 및 숙박</Link><span className="result-meta">숙소</span></li>
-            <li className="result-row"><Link href="/c/places-dining">식당</Link><span className="result-meta">식당</span></li>
-            <li className="result-row"><Link href="/c/places-campsites">캠핑장 및 글램핑</Link><span className="result-meta">캠핑</span></li>
-            <li className="result-row"><Link href="/c/places-cafes">카페 및 베이커리</Link><span className="result-meta">카페</span></li>
+            <li className="result-row"><Link href="/c/places-accommodations">호텔 및 숙박</Link><span className="result-meta">숙소 · <a href={genrankCategoryUrl('places-accommodations')} target="_blank" rel="noopener noreferrer" className="genrank-inline">GenRank.com 원문 <Icon name="arrow-up-right" size={11} /></a></span></li>
+            <li className="result-row"><Link href="/c/places-dining">식당</Link><span className="result-meta">식당 · <a href={genrankCategoryUrl('places-dining')} target="_blank" rel="noopener noreferrer" className="genrank-inline">GenRank.com 원문 <Icon name="arrow-up-right" size={11} /></a></span></li>
+            <li className="result-row"><Link href="/c/places-campsites">캠핑장 및 글램핑</Link><span className="result-meta">캠핑 · <a href={genrankCategoryUrl('places-campsites')} target="_blank" rel="noopener noreferrer" className="genrank-inline">GenRank.com 원문 <Icon name="arrow-up-right" size={11} /></a></span></li>
+            <li className="result-row"><Link href="/c/places-cafes">카페 및 베이커리</Link><span className="result-meta">카페 · <a href={genrankCategoryUrl('places-cafes')} target="_blank" rel="noopener noreferrer" className="genrank-inline">GenRank.com 원문 <Icon name="arrow-up-right" size={11} /></a></span></li>
           </ul>
         </section>
       ) : null}

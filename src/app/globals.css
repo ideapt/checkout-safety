@@ -5045,3 +5045,577 @@ body:has(.home-v4) .site-footer {
     color: #000;
   }
 }
+
+/* ============================================================
+   v6 — 사각지대 미니 비교 바 · 자료별 GenRank.com 원문 링크 ·
+        최근 점검 이어 보기 · 주간 갱신 배지 · 출발 전날 알림(.ics)
+   반응형 기준점: 360 / 390 / 768 / 1440 px + safe-area inset
+   ============================================================ */
+
+/* ---------- 홈: 실측 사각지대 미니 비교 바 ---------- */
+.blindbar {
+  margin-top: 16px;
+  padding: 13px 15px 11px;
+  border: 1.5px solid var(--ink);
+  border-radius: 16px;
+  background: #fffdf7;
+  box-shadow: 0 2px 0 rgba(23, 22, 20, 0.1);
+}
+.blindbar-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.blindbar-title {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.blindbar-sub {
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.blindbar-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.blindbar-more:hover {
+  text-decoration: underline;
+}
+.blindbar-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.blindbar-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 4px 8px;
+  font-variant-numeric: tabular-nums;
+}
+.blindbar-label {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.blindbar-track {
+  position: relative;
+  display: block;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--paper-sunken);
+  overflow: hidden;
+}
+.blindbar-track > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent-hi);
+}
+.blindbar-row.is-zero .blindbar-track::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+.blindbar-value {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 5px;
+  min-width: 86px;
+}
+.blindbar-value strong {
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--accent-lo);
+}
+.blindbar-row.is-zero .blindbar-value strong {
+  color: var(--accent);
+}
+.blindbar-value small {
+  font-size: 11px;
+  color: var(--ink-3);
+}
+.blindbar-src {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  padding: 4px 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-2);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule-strong);
+  white-space: nowrap;
+}
+.blindbar-src:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+.blindbar-foot {
+  margin-top: 8px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+.blindbar-foot a {
+  color: var(--accent);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+/* ---------- 자료별 GenRank.com 원문 링크 ---------- */
+.genrank-inline {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+.genrank-inline:hover {
+  text-decoration: underline;
+}
+.genrank-inline svg {
+  vertical-align: -1px;
+}
+.genrank-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 6px;
+  margin-top: 12px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+.genrank-row-tag {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.genrank-row-tag a {
+  color: var(--accent);
+  font-weight: 800;
+  text-decoration: none;
+}
+.genrank-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  padding: 3px 8px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  background: var(--paper-raised);
+  color: var(--ink-2);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.genrank-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.quick-source {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 6px;
+  margin: -4px 0 10px;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+.quick-question-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 10px;
+}
+.quick-questions .quick-question-row > a:first-child {
+  flex: 1 1 auto;
+  font-weight: 600;
+}
+.quick-questions .quick-question-row > a.genrank-inline {
+  min-height: 44px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.quick-basis-genrank {
+  display: block;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--rule-strong);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.quick-basis-genrank:hover {
+  text-decoration: underline;
+}
+.q-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 14px;
+}
+.q-links .q-open {
+  margin-top: 8px;
+}
+.q-main a.q-open-ext {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--accent);
+}
+.rank-name {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+}
+.rank-src {
+  display: inline-flex;
+  align-items: center;
+  color: var(--ink-3);
+}
+.rank-src:hover {
+  color: var(--accent);
+}
+.ledger-source {
+  margin: 0 0 12px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink-3);
+}
+.place-chip-wrap {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 4px;
+}
+.place-chip-src {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 8px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  background: var(--paper-raised);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-3);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.place-chip-src:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.checklist-source {
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+.q-index-source {
+  padding: 8px 0 6px;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.heat-rowhead-src {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  margin-top: 2px;
+  font-size: 10.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.blind-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+}
+
+/* ---------- 홈: 최근 점검 이어 보기 ---------- */
+.recent-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 10px;
+  margin: 14px 0 4px;
+  padding: 10px 14px;
+  border-radius: 13px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.recent-bar.is-empty {
+  border: 1px dashed var(--rule-strong);
+  color: var(--ink-3);
+  background: transparent;
+}
+.recent-bar.is-active {
+  border: 1.5px solid var(--accent);
+  background: var(--accent-tint);
+  color: var(--ink);
+  box-shadow: 0 2px 0 rgba(234, 88, 12, 0.16);
+}
+.recent-bar.is-active:hover {
+  background: var(--accent-soft);
+}
+.recent-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--accent-lo);
+  white-space: nowrap;
+}
+.recent-empty-text {
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+.recent-label {
+  font-weight: 800;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+.recent-meta {
+  font-size: 12.5px;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.recent-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+/* ---------- 주간 갱신 배지 ---------- */
+.weekly {
+  margin: 12px 0 0;
+}
+.weekly-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  background: var(--paper-raised);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+.weekly-badge strong {
+  font-weight: 800;
+  color: var(--ink);
+}
+.weekly-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--forest);
+  flex: none;
+}
+.weekly-line {
+  margin-top: 6px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink-3);
+}
+.home-weekly {
+  margin: 12px 0 2px;
+}
+
+/* ---------- 출발 전날 알림(.ics) ---------- */
+.alarm-box {
+  margin: 12px 0 16px;
+  padding: 13px 15px 11px;
+  border: 1.5px solid var(--ink);
+  border-radius: 16px;
+  background: var(--paper-raised);
+  box-shadow: 0 2px 0 rgba(23, 22, 20, 0.08);
+}
+.alarm-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.alarm-title svg {
+  color: var(--accent);
+  flex: none;
+}
+.alarm-desc {
+  margin-top: 4px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.alarm-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+}
+.alarm-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-3);
+}
+.alarm-field input {
+  height: 44px;
+  padding: 0 12px;
+  border: 1.5px solid var(--rule-strong);
+  border-radius: 12px;
+  background: #fff;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+}
+.alarm-field input:focus-visible {
+  border-color: var(--accent);
+}
+.alarm-btn {
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 14px;
+}
+.alarm-note {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+.alarm-note.is-ok {
+  color: var(--forest);
+  font-weight: 700;
+}
+.check-aside .alarm-box {
+  margin-top: 14px;
+}
+
+/* ---------- v6 반응형 기준점: 360 / 390 / 768 / 1440 ---------- */
+@supports (padding: max(0px)) {
+  body {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+}
+
+/* 360px — 가장 좁은 휴대폰. 좌우 14px + safe-area, 표는 가로 넘침 없이 줄바꿈 */
+@media (min-width: 360px) {
+  .wrap {
+    padding-left: max(14px, env(safe-area-inset-left));
+    padding-right: max(14px, env(safe-area-inset-right));
+  }
+  .home-v4 .place-picker {
+    gap: 8px;
+  }
+}
+
+/* 390px — 기본 휴대폰(iPhone 14/15, Galaxy S). 좌우 18px */
+@media (min-width: 390px) {
+  .wrap {
+    padding-left: max(18px, env(safe-area-inset-left));
+    padding-right: max(18px, env(safe-area-inset-right));
+  }
+  .home-v4 .place-picker {
+    gap: 10px;
+  }
+  .blindbar-row {
+    grid-template-columns: 48px minmax(0, 1fr) auto auto;
+  }
+}
+
+/* 768px — 태블릿. 4열 카드, 넓은 여백, 두 단 레이아웃 유지 */
+@media (min-width: 768px) {
+  .wrap {
+    padding-left: max(28px, env(safe-area-inset-left));
+    padding-right: max(28px, env(safe-area-inset-right));
+  }
+  .home-v4 .place-picker {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .blindbar {
+    padding: 15px 20px 12px;
+  }
+  .alarm-form {
+    align-items: flex-end;
+    flex-wrap: nowrap;
+  }
+}
+
+/* 1440px — 데스크톱. 콘텐츠 폭 고정(1120px), 홈은 860px 한 화면 */
+@media (min-width: 1440px) {
+  .wrap {
+    max-width: var(--maxw);
+  }
+  .home-v4 {
+    max-width: 860px;
+  }
+  .home-title {
+    font-size: 64px;
+  }
+}
+
+/* 좁은 화면에서 제목·주간 배지가 넘치지 않게 */
+@media (max-width: 480px) {
+  .blindbar-head {
+    flex-wrap: wrap;
+  }
+  .blindbar-sub {
+    display: block;
+  }
+  .recent-go {
+    margin-left: 0;
+  }
+  .weekly-badge {
+    font-size: 11.5px;
+  }
+  .alarm-form {
+    align-items: stretch;
+  }
+  .alarm-field {
+    flex: 1 1 140px;
+  }
+  .alarm-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}

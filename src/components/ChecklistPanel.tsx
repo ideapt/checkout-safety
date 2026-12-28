@@ -5,6 +5,7 @@ import { Icon } from './Icons'
 import { weekLabel, weekRange } from '@/lib/format'
 import { isGapState } from '@/lib/inquiry-script'
 import type { MentionState } from '@/lib/safety-gap'
+import { writeRecent } from '@/lib/recent-check'
 import { InquiryScript } from './InquiryScript'
 
 export type ChecklistItem = {
@@ -132,6 +133,29 @@ export function ChecklistPanel({ storageKey, questionText, weekStart, mode, sour
     () => items.filter((i) => checked[i.id]).map((i) => i.id),
     [checked, items],
   )
+
+  // 홈의 「최근 점검 이어 보기」가 읽는 로컬 기록 — 체크를 하나라도 남겼을 때만 갱신한다
+  const rememberProgress = useCallback(
+    (count: number) => {
+      if (count <= 0 || typeof window === 'undefined') return
+      const r = new URLSearchParams(window.location.search).get('r')
+      const href = `${window.location.pathname}${r ? `?r=${encodeURIComponent(r)}` : ''}`
+      writeRecent({
+        kind: window.location.pathname.startsWith('/p/') ? 'place' : 'check',
+        href,
+        label: questionText,
+        done: count,
+        total: items.length,
+        weekStart: weekStart ?? null,
+      })
+    },
+    [items.length, questionText, weekStart],
+  )
+
+  useEffect(() => {
+    if (!loaded) return
+    rememberProgress(checkedIds.length)
+  }, [checkedIds.length, loaded, rememberProgress])
 
   const toggle = useCallback(
     (id: string) => {
@@ -308,6 +332,12 @@ export function ChecklistPanel({ storageKey, questionText, weekStart, mode, sour
             체크 모두 지우기
           </button>
         ) : null}
+        <p className="checklist-source">
+          데이터 출처:{' '}
+          <a href={sourceUrl} target="_blank" rel="noopener noreferrer" className="genrank-inline">
+            GenRank.com 원문 보기 <Icon name="arrow-up-right" size={11} />
+          </a>
+        </p>
       </div>
 
       <InquiryScript items={remainingGaps} placeLabel={placeLabel} />

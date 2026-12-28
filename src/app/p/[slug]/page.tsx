@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ChecklistPanel, type ChecklistItem } from '@/components/ChecklistPanel'
+import { WeeklyBadge } from '@/components/WeeklyBadge'
 import { ErrorPanel, PreviewBanner, SourceLine, StateStamp, StatusNotice } from '@/components/ui'
 import { Icon, TopicIcon } from '@/components/Icons'
 import { loadPlaceView } from '@/lib/views'
@@ -9,6 +10,8 @@ import { weekLabel } from '@/lib/format'
 import { stateLabel } from '@/lib/safety-gap'
 import { standardsForTopic } from '@/lib/safety-standards'
 import { placeTypeById } from '@/lib/place-types'
+import { ogImageEntry } from '@/lib/og'
+import { genrankCategoryLink, genrankQuestionLink } from '@/lib/genrank-links'
 
 export const revalidate = 3600
 
@@ -27,11 +30,22 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const description = view.report
     ? `${view.name}이(가) 이름을 올린 AI 답변에서 안전 항목 ${view.topics.length}개 중 ${view.report.absentCount + view.report.negatedCount}개가 언급되지 않았습니다. 공공 기준과 대조한 현장 점검표. 데이터 출처: GenRank.com`
     : `${view.name} 관련 AI 추천 답변의 안전·위생·대피 항목을 공공 기준과 대조하는 점검표. 데이터 출처: GenRank.com`
+  const url = `/p/${slug}`
+  const og = ogImageEntry({
+    kind: 'place',
+    kicker: '장소 점검 · AI 추천 답변에서 빠진 안전 항목',
+    title: view.name,
+    stat: view.report ? `${view.report.absentCount + view.report.negatedCount}/${view.topics.length}` : '',
+    statLabel: view.report ? `안전 항목 중 직접 확인 필요 · 이 장소를 언급한 답변 ${view.report.answersOk}곳` : '',
+    sub: view.usedQuestion ? `“${view.usedQuestion.text}” 답변 재대조 · 측정 주 ${weekLabel(view.weekStart)}` : '장소가 언급된 AI 답변을 안전 항목과 대조합니다',
+    badge: `매주 갱신 · ${weekLabel(view.weekStart)} 실측`,
+  })
   return {
     title,
     description,
-    alternates: { canonical: `/p/${slug}` },
-    openGraph: { title: `${title} · 퇴실 전 체크`, description, url: `/p/${slug}`, images: ['/og-image.png'] },
+    alternates: { canonical: url },
+    openGraph: { title: `${title} · 퇴실 전 체크`, description, url, images: [og] },
+    twitter: { card: 'summary_large_image', title: `${title} · 퇴실 전 체크`, description, images: [og.url] },
   }
 }
 
@@ -114,6 +128,7 @@ export default async function PlacePage({ params, searchParams }: Props) {
             : '이 장소가 이름을 올린 AI 답변만 모아, 그 답변이 안전·위생·대피 항목을 말했는지 대조했습니다.'}
         </p>
         <SourceLine weekStart={view.weekStart} href={view.genrankUrl} mode={view.mode} hrefLabel="GenRank.com에서 이 장소 보기" />
+        <WeeklyBadge weekStart={view.weekStart} />
       </header>
 
       <dl className="place-facts">
@@ -190,6 +205,14 @@ export default async function PlacePage({ params, searchParams }: Props) {
                           </a>
                         </p>
                       ) : null}
+                      {view.usedQuestion ? (
+                        <p className="ledger-standard">
+                          <strong>데이터</strong>{' '}
+                          <a href={genrankQuestionLink(view.usedQuestion.slug)} target="_blank" rel="noopener noreferrer" className="genrank-inline">
+                            GenRank.com 질문 원문 — “{view.usedQuestion.text}” <Icon name="arrow-up-right" size={11} />
+                          </a>
+                        </p>
+                      ) : null}
                     </div>
                   </li>
                 )
@@ -203,14 +226,24 @@ export default async function PlacePage({ params, searchParams }: Props) {
               <ul className="result-list">
                 <li className="result-row">
                   <Link href={checkHref}>“{view.usedQuestion.text}” — 전체 점검표</Link>
-                  <span className="result-meta">현재 대조에 사용</span>
+                  <span className="result-meta">
+                    현재 대조에 사용 ·{' '}
+                    <a href={genrankQuestionLink(view.usedQuestion.slug)} target="_blank" rel="noopener noreferrer" className="genrank-inline">
+                      GenRank.com 원문 <Icon name="arrow-up-right" size={11} />
+                    </a>
+                  </span>
                 </li>
                 {view.otherQuestions.map((q) => (
                   <li className="result-row" key={q.slug}>
                     <Link href={`/p/${view.slug}?from=${encodeURIComponent(q.slug)}${r ? `&r=${encodeURIComponent(r)}` : ''}`}>
                       “{q.text}”
                     </Link>
-                    <span className="result-meta">이 질문의 답변으로 다시 대조</span>
+                    <span className="result-meta">
+                      이 질문의 답변으로 다시 대조 ·{' '}
+                      <a href={genrankQuestionLink(q.slug)} target="_blank" rel="noopener noreferrer" className="genrank-inline">
+                        GenRank.com 원문 <Icon name="arrow-up-right" size={11} />
+                      </a>
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -226,7 +259,10 @@ export default async function PlacePage({ params, searchParams }: Props) {
                     <li className="result-row" key={c.key}>
                       <Link href={`/c/${c.key}`}>{c.name}</Link>
                       <span className="result-meta">
-                        {c.rank}위 / {c.total}곳 · 측정 주 {weekLabel(view.weekStart)} · 출처: GenRank.com
+                        {c.rank}위 / {c.total}곳 · 측정 주 {weekLabel(view.weekStart)} · 출처: GenRank.com{' '}
+                        <a href={genrankCategoryLink(c.key)} target="_blank" rel="noopener noreferrer" className="genrank-inline">
+                          카테고리 원문 <Icon name="arrow-up-right" size={11} />
+                        </a>
                       </span>
                     </li>
                   ))}

@@ -15,12 +15,24 @@ import {
   type SafetyReportSnapshot,
 } from '@/lib/safety-report'
 import { breadcrumbJsonLd, jsonLdString, siteUrl } from '@/lib/seo'
+import { ogImageEntry } from '@/lib/og'
+import { genrankCategoryLink, genrankHomeLink } from '@/lib/genrank-links'
 
 export const revalidate = 3600
 
 const snapshot = snapshotJson as unknown as SafetyReportSnapshot
 const weekText = weekLabel(snapshot.weekStart)
 const rangeText = weekRange(snapshot.weekStart)
+
+const reportCard = {
+  kind: 'report' as const,
+  kicker: 'AI 안전 사각지대 리포트',
+  title: `AI 답변 ${snapshot.hero.answersTotal}건 중 ‘${snapshot.hero.label}’를 말한 답변은 ${snapshot.hero.answersMentioning}건`,
+  stat: `${((snapshot.hero.mentionRate ?? 0) * 100).toFixed(1)}%`,
+  statLabel: `‘${snapshot.hero.labelShort}’ 언급률 · ${snapshot.hero.answersMentioning}/${snapshot.hero.answersTotal}`,
+  sub: `8개 장소 유형 · 질문 ${snapshot.sample.questions}개 · AI ${snapshot.models.length}곳 답변 ${snapshot.sample.answersOk}건을 15개 안전 항목과 대조`,
+  badge: `매주 갱신 · ${weekText} 실측`,
+}
 
 export const metadata: Metadata = {
   title: `AI 안전 사각지대 리포트 — AI 답변 ${snapshot.sample.answersOk}건 중 ‘${snapshot.hero.labelShort}’를 말한 답변 ${snapshot.hero.answersMentioning}건`,
@@ -30,7 +42,13 @@ export const metadata: Metadata = {
     title: `AI 안전 사각지대 리포트 · ${weekText}`,
     description: `AI 답변 ${snapshot.sample.answersOk}건 중 ‘${snapshot.hero.labelShort}’를 말한 답변은 ${snapshot.hero.answersMentioning}건. GenRank.com 실측 답변을 15개 안전 항목과 대조한 주간 리포트.`,
     url: '/report',
-    images: ['/og-image.png'],
+    images: [ogImageEntry(reportCard)],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `AI 안전 사각지대 리포트 · ${weekText}`,
+    description: `AI 답변 ${snapshot.sample.answersOk}건 중 ‘${snapshot.hero.labelShort}’를 말한 답변은 ${snapshot.hero.answersMentioning}건.`,
+    images: [ogImageEntry(reportCard).url],
   },
 }
 
@@ -242,6 +260,12 @@ export default function ReportPage() {
               )
             })}
           </ol>
+          <p className="section-note" style={{ marginTop: 10 }}>
+            15개 항목 수치는 GenRank.com 한국어 지수 질문 {snapshot.sample.questions}개의 AI 답변 {snapshot.sample.answersOk}건 집계입니다 ·{' '}
+            <a href={genrankHomeLink()} target="_blank" rel="noopener noreferrer" className="genrank-inline">
+              출처: GenRank.com 원문 보기 <Icon name="arrow-up-right" size={11} />
+            </a>
+          </p>
           <p className="report-callout">
             <strong>읽는 법.</strong> AI 답변 {snapshot.sample.answersOk.toLocaleString('ko-KR')}건에서 전체 판정 칸{' '}
             {snapshot.sample.assessed.toLocaleString('ko-KR')}개 중 언급은 {snapshot.sample.mentioned.toLocaleString('ko-KR')}
@@ -294,6 +318,15 @@ export default function ReportPage() {
                           </small>
                         </span>
                       </Link>
+                      <a
+                        className="heat-rowhead-src genrank-inline"
+                        href={genrankCategoryLink(pt.categoryKey)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={`GenRank.com ${pt.label} 원문 보기`}
+                      >
+                        원문 <Icon name="arrow-up-right" size={10} />
+                      </a>
                     </th>
                     {ALL_TOPICS.map((topic) => {
                       const cell: ReportTopicRow | undefined = pt.byTopic.find((t) => t.topicId === topic.topicId)
@@ -482,6 +515,9 @@ export default function ReportPage() {
                   <Link href={`/c/${pt.categoryKey}`} className="link-btn">
                     {pt.label} 질문 전체 보기 <Icon name="arrow-right" size={13} />
                   </Link>
+                  <a href={genrankCategoryLink(pt.categoryKey)} target="_blank" rel="noopener noreferrer" className="link-btn genrank-inline">
+                    GenRank.com {pt.label} 원문 <Icon name="arrow-up-right" size={11} />
+                  </a>
                 </p>
               </article>
             ))}
@@ -520,6 +556,11 @@ export default function ReportPage() {
                     </span>
                   </summary>
                   <ol className="q-index-list">
+                    <li className="q-index-source">
+                      <a href={genrankCategoryLink(row.categoryKey)} target="_blank" rel="noopener noreferrer" className="genrank-inline">
+                        출처: GenRank.com — {row.label} 카테고리 원문 보기 <Icon name="arrow-up-right" size={11} />
+                      </a>
+                    </li>
                     {row.questions.map((q) => (
                       <li className="q-index-row" key={q.slug}>
                         <div className="q-index-main">

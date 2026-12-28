@@ -7,6 +7,7 @@ import {
   topItems, unanswered,
   type QuickAnswer, type QuickAnswers, type QuickItem,
 } from '@/lib/quick-check'
+import { writeRecent } from '@/lib/recent-check'
 
 const KEY = 'precheck:quick:v1:'
 const BIG_KEY = 'precheck:quick:big'
@@ -30,7 +31,22 @@ function store(key: string, value: string) {
  * v4 빠른 점검표: AI가 가장 적게 말한 상위 3개만 먼저 크게 보여 주고,
  * 나머지는 버튼 하나로 펼친다. 모르는 항목은 비워 두면 아래 주황 버튼이 문의 글로 복사한다.
  */
-export function QuickCheck({ placeId, placeLabel, items }: { placeId: string; placeLabel: string; items: QuickItem[] }) {
+export function QuickCheck({
+  placeId,
+  placeLabel,
+  items,
+  sourceUrl,
+  sourceName,
+  weekStart,
+}: {
+  placeId: string
+  placeLabel: string
+  items: QuickItem[]
+  /** 이 장소 유형의 GenRank.com 카테고리 원문 주소 */
+  sourceUrl?: string
+  sourceName?: string
+  weekStart?: string | null
+}) {
   const [answers, setAnswers] = useState<QuickAnswers>({})
   const [mode, setMode] = useState<'text' | 'call'>('text')
   const [big, setBig] = useState(false)
@@ -47,12 +63,23 @@ export function QuickCheck({ placeId, placeLabel, items }: { placeId: string; pl
     const next = Object.keys(shared).length ? shared : decodeAnswers(items, load(KEY + placeId))
     setAnswers(next)
     setBig(load(BIG_KEY) === '1')
+    const answeredNow = items.length - unanswered(items, next).length
+    if (answeredNow > 0) {
+      writeRecent({
+        kind: 'quick',
+        href: `/quick/${placeId}`,
+        label: `${placeLabel} 안전 점검`,
+        done: answeredNow,
+        total: items.length,
+        weekStart: weekStart ?? null,
+      })
+    }
     // 공유 링크·저장된 답에 접힌 항목이 있으면 숨기지 않도록 펼친다
     if (hasAnsweredBeyondTop(items, next)) setExpanded(true)
     return () => {
       if (timer.current) clearTimeout(timer.current)
     }
-  }, [items, placeId])
+  }, [items, placeId, placeLabel, weekStart])
 
   function say(text: string, previous: QuickAnswers | null = null) {
     setNote(text)
@@ -64,6 +91,18 @@ export function QuickCheck({ placeId, placeLabel, items }: { placeId: string; pl
   function update(next: QuickAnswers) {
     setAnswers(next)
     store(KEY + placeId, encodeAnswers(items, next))
+    // 홈의 「최근 점검 이어 보기」가 읽는 로컬 기록 — 답을 하나라도 남겼을 때만 갱신한다
+    const doneNow = items.length - unanswered(items, next).length
+    if (doneNow > 0) {
+      writeRecent({
+        kind: 'quick',
+        href: `/quick/${placeId}`,
+        label: `${placeLabel} 안전 점검`,
+        done: doneNow,
+        total: items.length,
+        weekStart: weekStart ?? null,
+      })
+    }
     // 공유 링크로 연 뒤 답을 고치면 주소의 옛 답을 지운다
     if (window.location.search) window.history.replaceState(null, '', window.location.pathname)
   }
@@ -155,14 +194,23 @@ export function QuickCheck({ placeId, placeLabel, items }: { placeId: string; pl
             </span>
             <Icon name="info" size={14} />
           </button>
-          {item.basis ? (
+          {item.basis || sourceUrl ? (
             <div className="quick-basis-pop" id={`quick-basis-${item.id}`}>
-              <p className="quick-basis-title">{item.basis.title}</p>
-              <p className="quick-basis-req">{item.basis.requirement}</p>
-              <p className="quick-basis-authority">{item.basis.authority}</p>
-              <a className="quick-basis-src" href={item.basis.url} target="_blank" rel="noopener noreferrer">
-                {item.basis.sourceName} 원문 <Icon name="arrow-up-right" size={11} />
-              </a>
+              {item.basis ? (
+                <>
+                  <p className="quick-basis-title">{item.basis.title}</p>
+                  <p className="quick-basis-req">{item.basis.requirement}</p>
+                  <p className="quick-basis-authority">{item.basis.authority}</p>
+                  <a className="quick-basis-src" href={item.basis.url} target="_blank" rel="noopener noreferrer">
+                    {item.basis.sourceName} 원문 <Icon name="arrow-up-right" size={11} />
+                  </a>
+                </>
+              ) : null}
+              {sourceUrl ? (
+                <a className="quick-basis-src quick-basis-genrank" href={sourceUrl} target="_blank" rel="noopener noreferrer">
+                  출처: GenRank.com · {sourceName ?? placeLabel} 원문 보기 <Icon name="arrow-up-right" size={11} />
+                </a>
+              ) : null}
             </div>
           ) : null}
         </div>

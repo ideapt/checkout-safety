@@ -1,9 +1,11 @@
 import Link from 'next/link'
 import { ErrorPanel, PreviewBanner, SectionHead, SourceLine, StatusNotice } from './ui'
 import { Icon } from './Icons'
+import { WeeklyBadge } from './WeeklyBadge'
 import type { CategoryView } from '@/lib/views'
 import { standardsForTopic } from '@/lib/safety-standards'
 import { breadcrumbJsonLd, jsonLdString } from '@/lib/seo'
+import { genrankEntityLink, genrankQuestionLink } from '@/lib/genrank-links'
 
 function Dots({ mentioned, gaps, negated, total }: { mentioned: number; gaps: number; negated: number; total: number }) {
   const slots: Array<'ok' | 'neg' | 'gap' | 'none'> = []
@@ -99,7 +101,13 @@ export function CategoryPageView({ view }: { view: CategoryView }) {
             </span>
           )}
         </div>
-        <SourceLine weekStart={view.weekStart} href={view.genrankUrl} mode={view.mode} />
+        <SourceLine
+          weekStart={view.weekStart}
+          href={view.genrankUrl}
+          hrefLabel={`GenRank.com에서 ${view.name} 원문 보기`}
+          mode={view.mode}
+        />
+        <WeeklyBadge weekStart={view.weekStart} />
       </header>
 
       {view.preview ? <PreviewBanner /> : null}
@@ -135,9 +143,20 @@ export function CategoryPageView({ view }: { view: CategoryView }) {
                       </span>
                       <Link href={checkHref(q.slug)}>{q.text}</Link>
                       <br />
-                      <Link href={checkHref(q.slug)} className="q-open">
-                        점검표 열기 <Icon name="arrow-right" size={14} />
-                      </Link>
+                      <span className="q-links">
+                        <Link href={checkHref(q.slug)} className="q-open">
+                          점검표 열기 <Icon name="arrow-right" size={14} />
+                        </Link>
+                        <a
+                          href={genrankQuestionLink(q.slug)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="q-open q-open-ext genrank-inline"
+                          title={`GenRank.com 원문 질문: “${q.text}”`}
+                        >
+                          GenRank.com 원문 <Icon name="arrow-up-right" size={12} />
+                        </a>
+                      </span>
                     </div>
                     <div className="q-coverage">
                       {q.coverage ? (
@@ -177,6 +196,11 @@ export function CategoryPageView({ view }: { view: CategoryView }) {
           <aside>
             <div className="aside-block">
               <h2 className="aside-title">GenRank.com 상위 장소</h2>
+              <p className="aside-note" style={{ marginTop: -4, marginBottom: 8 }}>
+                <a href={view.genrankUrl} target="_blank" rel="noopener noreferrer" className="genrank-inline">
+                  출처: <strong>GenRank.com</strong> {view.name} 원문 <Icon name="arrow-up-right" size={11} />
+                </a>
+              </p>
               {view.rankings.length > 0 ? (
                 <ol className="rank-list">
                   {view.rankings.map((r, i) => (
@@ -184,6 +208,16 @@ export function CategoryPageView({ view }: { view: CategoryView }) {
                       <span className="rank-no">{String(r.rank ?? i + 1).padStart(2, '0')}</span>
                       <span className="rank-name">
                         <Link href={`/p/${r.slug}`}>{r.name}</Link>
+                        <a
+                          className="rank-src"
+                          href={genrankEntityLink(r.slug)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`GenRank.com에서 ${r.name} 원문 보기`}
+                          title={`GenRank.com에서 ${r.name} 원문 보기`}
+                        >
+                          <Icon name="arrow-up-right" size={12} />
+                        </a>
                       </span>
                       <span className="rank-score">{r.score !== null ? r.score.toFixed(1) : '예시'}</span>
                     </li>
