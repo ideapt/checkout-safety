@@ -1,0 +1,25 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# next
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# env — never commit keys (.env.example is the template only)
+.env*
+!.env.example
+
+# GenRank API response cache (contains data fetched with the key; rebuilds per week)
+/.genrank-cache/
+
+# verification screenshots, logs and raw evidence (kept locally; not published)
+/checks/
+
+# misc
+.DS_Store
+*.log
+/coverage

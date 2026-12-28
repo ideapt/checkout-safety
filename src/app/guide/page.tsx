@@ -1,0 +1,69 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { PlacePicker } from '@/components/PlacePicker'
+
+export const metadata: Metadata = {
+  title: '사용 설명서',
+  description: '퇴실 전 체크 사용법. 갈 곳을 고르고, 아는 것만 답하고, 버튼 하나로 업체에 물어볼 글을 복사합니다.',
+  alternates: { canonical: '/guide' },
+}
+
+const STEPS = [
+  ['갈 곳을 누릅니다', '숙소, 캠핑, 식당처럼 그림을 누르면 그곳에 맞는 점검표가 바로 열립니다.', 'step1.webp', '첫 화면에서 장소를 고르는 모습'],
+  ['아는 것만 답합니다', '‘예’나 ‘아니요’를 누르세요. 모르면 비워 둡니다. ‘아니요’를 누르면 대신 할 수 있는 일이 나옵니다. 잘못 눌렀으면 같은 버튼을 한 번 더 누르세요.', 'step2.webp', '점검표에서 예와 아니요를 고른 모습'],
+  ['맨 아래 주황 버튼을 누릅니다', '비워 둔 항목만 모은 글이 복사됩니다. 카카오톡이나 문자 입력칸을 길게 누르고 ‘붙여넣기’를 고르세요.', 'step3.webp', '문의 글이 복사된 모습'],
+]
+
+const FAQ = [
+  ['답을 받은 다음에는요?', '점검표로 돌아와 업체의 답대로 누르세요. 그다음 ‘가족에게 보낼 결과 복사’를 눌러 가족 대화방에 붙여넣습니다. 글에 든 링크를 열면 같은 답이 보입니다.'],
+  ['전화로 묻고 싶어요', '‘업체에 보낼 글’에서 ‘전화용’을 누르고 미리보기에 나온 말을 그대로 읽으세요.'],
+  ['글자가 작아요', '점검표 위쪽의 ‘글자 크게’를 누르세요. 다음에 열어도 유지됩니다.'],
+  ['복사가 안 돼요', '미리보기 글을 길게 눌러 ‘모두 선택’, ‘복사’를 차례로 누르세요.'],
+  ['답이 없어졌어요', '답은 쓰던 기기의 브라우저에만 저장됩니다. 시크릿 모드이거나 방문 기록을 지우면 사라집니다.'],
+  ['‘이 항목을 말한 답변 0건’은 무슨 뜻인가요?', 'GenRank.com이 모은 AI 답변에서 그 항목의 단어가 나온 답변 수입니다. 시설이 안전하거나 위험하다는 뜻은 아닙니다.'],
+]
+
+export default function GuidePage() {
+  return (
+    <div className="wrap quick-page">
+      <h1 className="page-title">사용 설명서</h1>
+      <p className="page-lede">급할 때는 두 번만 누르세요. 갈 곳을 누르고, 맨 아래 주황 버튼을 누르면 물어볼 글이 복사됩니다.</p>
+      <ol className="guide-steps">
+        {STEPS.map(([title, body, img, alt], i) => (
+          <li key={img}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`/guide/${img}`} alt={alt} width={390} height={760} loading="lazy" />
+            <h2>
+              {i + 1}. {title}
+            </h2>
+            <p>{body}</p>
+          </li>
+        ))}
+      </ol>
+      <section aria-labelledby="faq">
+        <h2 className="section-title" id="faq">자주 묻는 질문</h2>
+        {FAQ.map(([q, a]) => (
+          <details className="guide-faq" key={q}>
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </section>
+      <section aria-labelledby="start">
+        <h2 className="section-title" id="start">바로 시작하기</h2>
+        <PlacePicker />
+      </section>
+      <section aria-labelledby="deeper">
+        <h2 className="section-title" id="deeper">더 자세히 보고 싶다면</h2>
+        <ul className="quick-questions">
+          <li><Link href="/report">AI가 빠뜨린 안전 항목 리포트</Link></li>
+          <li><Link href="/#make">AI 질문별 답변 원문과 점검표</Link></li>
+          <li><Link href="/#standards">항목마다 참고한 공공 기준</Link></li>
+        </ul>
+        <p className="source-line">
+          출처: <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener noreferrer">GenRank.com</a>
+        </p>
+      </section>
+    </div>
+  )
+}

@@ -1,0 +1,107 @@
+/**
+ * quick-check.ts — 「빠른 점검표」(/quick/{유형})의 순수 함수.
+ *
+ * 항목과 순서는 리포트 스냅샷(GenRank.com 답변 집계)에서 나온다.
+ * AI가 가장 적게 말한 항목이 맨 위로 온다. 답은 '예/아니요' 둘뿐이고, 비워 둔 항목이 곧 물어볼 항목이다.
+ */
+
+import { TOPIC_BY_ID } from './safety-gap.ts'
+import { placeTypeById } from './place-types.ts'
+import type { SafetyReportSnapshot } from './safety-report.ts'
+
+export type QuickAnswer = 'y' | 'n'
+export type QuickAnswers = Record<string, QuickAnswer>
+
+export type QuickItem = {
+  id: string
+  /** 화면에 크게 보이는 이름 */
+  label: string
+  /** 업체에 그대로 보내는, 예/아니요로 답할 수 있는 질문 */
+  ask: string
+  /** '아니요'일 때 대신 할 수 있는 일 */
+  tip: string
+  /** 이 장소 유형의 AI 답변 수와, 그중 이 항목을 말한 답변 수 */
+  answers: number
+  mentioned: number
+}
+
+/** 항목별 [이름, 질문, '아니요'일 때 할 일] */
+export const QUICK_COPY: Record<string, [string, string, string]> = {
+  'fire-exit': ['막히지 않은 비상구', '비상구가 있고, 나가는 길이 막혀 있지 않나요?', '다른 곳을 먼저 알아보세요. 꼭 가야 한다면 출입문과 가까운 자리를 고르세요.'],
+  'fire-equipment': ['소화기와 화재경보기', '가까운 곳에 소화기와 화재경보기가 있나요?', '불을 쓰는 곳에서 떨어진 자리를 고르고, 119에 알릴 주소를 적어 두세요.'],
+  'evac-ladder': ['완강기', '객실에 완강기나 간이완강기가 있나요?', '비상계단과 가까운 낮은 층 객실을 요청하세요.'],
+  earthquake: ['지진 대피 장소', '지진이 났을 때 대피할 넓은 장소를 안내해 주시나요?', '아래 국민재난안전포털에서 가까운 옥외대피장소를 찾아 두세요.'],
+  hygiene: ['청소와 소독', '손님이 바뀔 때마다 청소와 소독을 하나요?', '도착해서 먼저 상태를 보고, 더러우면 교체나 환불을 요청하세요.'],
+  'food-safety': ['위생등급과 원산지 표시', '위생등급을 받았고 원산지를 표시하나요?', '위생등급은 원하는 업소만 받습니다. 원산지 표시가 없으면 직원에게 물어보세요.'],
+  allergy: ['알레르기 재료 안내', '음식에 든 알레르기 유발 재료를 알려 주실 수 있나요?', '알레르기가 있다면 그곳의 음식은 먹지 않는 것이 안전합니다.'],
+  accessibility: ['계단 없는 길', '입구부터 안까지 휠체어나 유모차로 갈 수 있나요?', '1층 자리를 요청하고, 도와줄 직원이 있는지 물어보세요.'],
+  parking: ['주차와 밤 출입', '주차할 수 있고, 밤에도 드나들 수 있나요?', '가까운 공영주차장을 미리 찾고, 밤 출입 방법을 받아 두세요.'],
+  cctv: ['밤에 연락되는 사람', '밤이나 비상시에 바로 연락되는 직원이 있나요?', '비상 연락처를 미리 받고, 받지 못하면 다른 곳과 비교하세요.'],
+  aed: ['응급 장비', '자동심장충격기(AED)나 구급함이 있나요?', '아래 링크나 119에서 가까운 AED 위치를 알아 두세요.'],
+  'gas-electric': ['일산화탄소 경보기', '일산화탄소 경보기가 있고 환기가 되나요?', '휴대용 경보기를 챙기세요. 텐트 안에서는 불을 피우지 마세요.'],
+  water: ['물놀이 안전요원', '물놀이 시설에 안전요원과 구명조끼가 있나요?', '아이만 물에 두지 말고, 몸에 맞는 구명조끼를 챙기세요.'],
+  child: ['아이 추락 방지', '창문과 난간에 아이가 떨어지지 않게 막는 장치가 있나요?', '창문 옆 의자와 침대를 치우고 아이 곁을 지키세요.'],
+  pet: ['반려동물 안전 규정', '목줄과 예방접종 같은 반려동물 안전 규정이 있나요?', '다른 동물과 떨어진 공간을 요청하고, 접종 기록을 챙기세요.'],
+}
+
+/** 장소 유형의 점검 항목. AI가 적게 말한 순서이며, 비율이 같으면 원래 항목 순서를 지킨다. */
+export function quickItems(snapshot: SafetyReportSnapshot, placeTypeId: string): QuickItem[] {
+  const place = placeTypeById(placeTypeId)
+  const row = snapshot.byPlaceType.find((p) => p.id === placeTypeId)
+  if (!place || !row) return []
+  return place.topicIds
+    .map((id) => {
+      const stat = row.byTopic.find((t) => t.topicId === id)
+      const copy = QUICK_COPY[id]
+      return {
+        id,
+        label: copy?.[0] ?? TOPIC_BY_ID[id].label,
+        ask: copy?.[1] ?? TOPIC_BY_ID[id].check,
+        tip: copy?.[2] ?? '',
+        answers: stat?.assessed ?? 0,
+        mentioned: stat?.mentioned ?? 0,
+      }
+    })
+    .sort((a, b) => a.mentioned / (a.answers || 1) - b.mentioned / (b.answers || 1))
+}
+
+export function unanswered(items: QuickItem[], answers: QuickAnswers): QuickItem[] {
+  return items.filter((i) => !answers[i.id])
+}
+
+/** 비워 둔 항목만 모은 문의 글. 물어볼 것이 없으면 빈 문자열 */
+export function quickMessage(items: QuickItem[], answers: QuickAnswers, mode: 'text' | 'call'): string {
+  const left = unanswered(items, answers)
+  if (left.length === 0) return ''
+  const lines = left.map((i, n) => `${n + 1}. ${i.ask}`).join('\n')
+  return mode === 'call'
+    ? `안녕하세요. 가기 전에 안전에 대해 ${left.length}가지만 여쭤볼게요.\n\n${lines}\n\n알려 주셔서 감사합니다.`
+    : `안녕하세요. 이용 전에 안전을 확인하고 싶어 여쭤봅니다.\n\n${lines}\n\n번호마다 예, 아니요로만 답해 주셔도 됩니다. 감사합니다.`
+}
+
+/** 가족에게 보내는 결과 글 */
+export function quickResult(items: QuickItem[], answers: QuickAnswers, placeLabel: string, url: string): string {
+  const part = (title: string, list: QuickItem[], tip = false) =>
+    list.length ? `\n\n[${title}]\n${list.map((i) => `- ${i.label}${tip ? `\n  → ${i.tip}` : ''}`).join('\n')}` : ''
+  return (
+    `${placeLabel} 안전 확인 결과` +
+    part('아니요', items.filter((i) => answers[i.id] === 'n'), true) +
+    part('아직 몰라요', unanswered(items, answers)) +
+    part('예', items.filter((i) => answers[i.id] === 'y')) +
+    `\n\n같은 점검표 열기: ${url}`
+  )
+}
+
+/** 공유 주소에 담는 답. 예: 'fire-exit.y,aed.n' */
+export function encodeAnswers(items: QuickItem[], answers: QuickAnswers): string {
+  return items.filter((i) => answers[i.id]).map((i) => `${i.id}.${answers[i.id]}`).join(',')
+}
+
+export function decodeAnswers(items: QuickItem[], raw: string | null | undefined): QuickAnswers {
+  const out: QuickAnswers = {}
+  for (const part of (raw ?? '').split(',')) {
+    const [id, v] = part.split('.')
+    if ((v === 'y' || v === 'n') && items.some((i) => i.id === id)) out[id] = v
+  }
+  return out
+}

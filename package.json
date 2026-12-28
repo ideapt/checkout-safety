@@ -1,0 +1,28 @@
+{
+  "name": "checkout-safety",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=20.9"
+  },
+  "description": "퇴실 전 체크 — GenRank.com API v2로 AI 추천에 빠진 안전·위생·대피 항목을 공공 기준과 대조하는 점검표",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start -p 3100",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "report": "node scripts/build-safety-report.mjs"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "0.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "typescript": "5.9.3"
+  }
+}

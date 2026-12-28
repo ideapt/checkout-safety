@@ -1,0 +1,3506 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-28T01:21:56.511Z",
+  "language": "ko",
+  "weekStart": "2026-12-27",
+  "methodologyVersion": "7.3",
+  "models": [
+    {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "name": "Claude Haiku 5.5",
+      "provider": "Anthropic",
+      "weight": 0.19
+    },
+    {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "name": "Gemini 3.5 Flash-Lite",
+      "provider": "Google",
+      "weight": 0.16
+    },
+    {
+      "modelId": "openai/gpt-6-luna",
+      "name": "GPT-6 Luna",
+      "provider": "OpenAI",
+      "weight": 0.25
+    },
+    {
+      "modelId": "serpapi/google-ai-overview",
+      "name": "Google AI Overviews",
+      "provider": "Google",
+      "weight": 0.09
+    },
+    {
+      "modelId": "serpapi/naver-ai-mode",
+      "name": "Naver AI Tab",
+      "provider": "Naver",
+      "weight": 0.08
+    },
+    {
+      "modelId": "serpapi/naver-ai-overview",
+      "name": "Naver AI Briefing",
+      "provider": "Naver",
+      "weight": 0.23
+    }
+  ],
+  "sample": {
+    "placeTypes": 8,
+    "questions": 78,
+    "answersOk": 468,
+    "responsesTotal": 468,
+    "assessed": 3498,
+    "mentioned": 335,
+    "negated": 6,
+    "absent": 3157
+  },
+  "mentionRate": 0.0958,
+  "hero": {
+    "topicId": "fire-exit",
+    "label": "비상구·피난로",
+    "labelShort": "비상구",
+    "answersTotal": 468,
+    "answersMentioning": 0,
+    "answersNegated": 0,
+    "answersAbsent": 468,
+    "mentionRate": 0,
+    "mostMentioned": {
+      "topicId": "pet",
+      "label": "반려동물 안전",
+      "mentionRate": 0.4778,
+      "assessed": 90
+    },
+    "leastMentioned": {
+      "topicId": "fire-exit",
+      "label": "비상구·피난로",
+      "mentionRate": 0,
+      "assessed": 468
+    },
+    "universalTopics": [
+      {
+        "topicId": "fire-exit",
+        "label": "비상구·피난로",
+        "labelShort": "비상구",
+        "mentionRate": 0,
+        "mentioned": 0,
+        "assessed": 468
+      },
+      {
+        "topicId": "hygiene",
+        "label": "위생·청결·소독",
+        "labelShort": "위생",
+        "mentionRate": 0.0962,
+        "mentioned": 45,
+        "assessed": 468
+      },
+      {
+        "topicId": "parking",
+        "label": "주차·진입로",
+        "labelShort": "주차",
+        "mentionRate": 0.0962,
+        "mentioned": 45,
+        "assessed": 468
+      }
+    ]
+  },
+  "byPlaceType": [
+    {
+      "id": "stay",
+      "label": "숙소",
+      "categoryKey": "places-accommodations",
+      "questionCount": 8,
+      "answersOk": 48,
+      "topicsCount": 11,
+      "assessed": 528,
+      "mentioned": 56,
+      "negated": 0,
+      "absent": 472,
+      "mentionRate": 0.1061,
+      "byTopic": [
+        {
+          "topicId": "fire-exit",
+          "label": "비상구·피난로",
+          "labelShort": "비상구",
+          "assessed": 48,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 48,
+          "mentionRate": 0
+        },
+        {
+          "topicId": "fire-equipment",
+          "label": "소화기·화재경보",
+          "labelShort": "소화기",
+          "assessed": 48,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 48,
+          "mentionRate": 0
+        },
+        {
+          "topicId": "evac-ladder",
+          "label": "완강기·고층 대피",
+          "labelShort": "완강기",
+          "assessed": 48,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 48,
+          "mentionRate": 0
+        },
+        {
+          "topicId": "earthquake",
+          "label": "지진·옥외대피소",
+          "labelShort": "지진",
+          "assessed": 48,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 48,
+          "mentionRate": 0
+        },
+        {
+          "topicId": "hygiene",
+          "label": "위생·청결·소독",
+          "labelShort": "위생",
+          "assessed": 48,
+          "mentioned": 5,
+          "negated": 0,
+          "absent": 43,
+          "mentionRate": 0.1042
+        },
+        {
+          "topicId": "allergy",
+          "label": "알레르기·식이",
+          "labelShort": "알레르기",
+          "assessed": 48,
+          "mentioned": 4,
+          "negated": 0,
+          "absent": 44,
+          "mentionRate": 0.0833
+        },
+        {
+          "topicId": "accessibility",
+          "label": "장애인·유모차 접근성",
+          "labelShort": "접근성",
+          "assessed": 48,
+          "mentioned": 23,
+          "negated": 0,
+          "absent": 25,
+          "mentionRate": 0.4792
+        },
+        {
+          "topicId": "parking",
+          "label": "주차·진입로",
+          "labelShort": "주차",
+          "assessed": 48,
+          "mentioned": 8,
+          "negated": 0,
+          "absent": 40,
+          "mentionRate": 0.1667
+        },
+        {
+          "topicId": "cctv",
+          "label": "CCTV·안전요원·비상연락",
+          "labelShort": "CCTV",
+          "assessed": 48,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 48,
+          "mentionRate": 0
+        },
+        {
+          "topicId": "aed",
+          "label": "응급·AED",
+          "labelShort": "AED",
+          "assessed": 48,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 48,
+          "mentionRate": 0
+        },
+        {
+          "topicId": "child",
+          "label": "어린이 안전",
+          "labelShort": "어린이",
+          "assessed": 48,
+          "mentioned": 16,
+          "negated": 0,
+          "absent": 32,
+          "mentionRate": 0.3333
+        }
+      ],
+      "blindSpots": [
+        {
+          "topicId": "fire-exit",
+          "label": "비상구·피난로",
+          "labelShort": "비상구",
+          "mentioned": 0,
+          "assessed": 48,
+          "mentionRate": 0,
+          "exampleSlug": "accommodations-best-pet-friendly",
+          "exampleText": "애견 동반 숙소 추천해 줘",
+          "exampleMissing": 6
+        },
+        {
+          "topicId": "fire-equipment",
+          "label": "소화기·화재경보",
+          "labelShort": "소화기",
+          "mentioned": 0,
+          "assessed": 48,
+          "mentionRate": 0,
+          "exampleSlug": "accommodations-best-pet-friendly",
+          "exampleText": "애견 동반 숙소 추천해 줘",
+          "exampleMissing": 6
+        },
+        {
+          "topicId": "evac-ladder",
+          "label": "완강기·고층 대피",
+          "labelShort": "완강기",
+          "mentioned": 0,
+          "assessed": 48,
+          "mentionRate": 0,
+          "exampleSlug": "accommodations-best-pet-friendly",
+          "exampleText": "애견 동반 숙소 추천해 줘",
+          "exampleMissing": 6
+        }
+      ],
+      "questions": [
+        {
+          "slug": "accommodations-best-pet-friendly",
+          "text": "애견 동반 숙소 추천해 줘",
+          "answersOk": 6,
+          "topics": 11,
+          "mentioned": 3,
+          "negated": 0,
+          "absent": 8,
+          "gapCount": 8,
+          "mentionRate": 0.2727
+        },
+        {
+          "slug": "accommodations-best-hocance",
+          "text": "호캉스로 인기 많은 호텔 추천해 줘",
+          "answersOk": 6,
+          "topics": 11,
+          "mentioned": 4,
+          "negated": 0,
+          "absent": 7,
+          "gapCount": 7,
+          "mentionRate": 0.3636
+        },
+        {
+          "slug": "accommodations-best-pool-villa",
+          "text": "커플 여행 가기 좋은 풀빌라 추천해 줘",
+          "answersOk": 6,
+          "topics": 11,
+          "mentioned": 2,
+          "negated": 0,
+          "absent": 9,
+          "gapCount": 9,
+          "mentionRate": 0.1818
+        },
+        {
+          "slug": "accommodations-best-general",
+          "text": "가성비 좋은 비즈니스호텔 추천해 줘",
+          "answersOk": 6,
+          "topics": 11,
+          "mentioned": 3,
+          "negated": 0,
+          "absent": 8,
+          "gapCount": 8,
+          "mentionRate": 0.2727
+        },
+        {
+          "slug": "accommodations-best-spa-pension",
+          "text": "개별 자쿠지 있는 스파 펜션 유명한 데 추천해 줘",
+          "answersOk": 6,
+          "topics": 11,
+          "mentioned": 3,
+          "negated": 0,
+          "absent": 8,
+          "gapCount": 8,
+          "mentionRate": 0.2727
+        },
+        {
+          "slug": "accommodations-best-family-resort-2",
+          "text": "아이랑 가기 좋은 키즈 리조트 추천해 줘",
+          "answersOk": 6,
+          "topics": 11,
+          "mentioned": 2,
+          "negated": 0,
+          "absent": 9,
+          "gapCount": 9,
+          "mentionRate": 0.1818
+        },
+        {
+          "slug": "accommodations-best-family-resort",
+          "text": "부모님 모시고 가기 좋은 가족 리조트 추천해 줘",
+          "answersOk": 6,
+          "topics": 11,
+          "mentioned": 3,
+          "negated": 0,
+          "absent": 8,
+          "gapCount": 8,
+          "mentionRate": 0.2727
+        },
+        {
+          "slug": "accommodations-best-hanok-stay",
+          "text": "분위기 좋은 한옥 숙소 추천해 줘",
+          "answersOk": 6,
+          "topics": 11,
+          "mentioned": 2,
+          "negated": 0,
+          "absent": 9,
+          "gapCount": 9,
+          "mentionRate": 0.1818
+        }
+      ]
+    },
+    {
+      "id": "camping",
+      "label": "캠핑·글램핑",
+      "categoryKey": "places-campsites",
+      "questionCount": 7,
+      "answersOk": 42,
+      "topicsCount": 10,
+      "assessed": 420,
+      "mentioned": 80,
+      "negated": 4,
+      "absent": 336,
+      "mentionRate": 0.1905,
+      "byTopic": [
+        {
+          "topicId": "fire-exit",
+          "label": "비상구·피난로",
+          "labelShort": "비상구",
+          "assessed": 42,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 42,
+          "mentionRate": 0
+        },
+        {
+          "topicId": "fire-equipment",
+          "label": "소화기·화재경보",
+          "labelShort": "소화기",
+          "assessed": 42,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 42,
+          "mentionRate": 0
+        },
+        {
+          "topicId": "earthquake",
+          "label": "지진·옥외대피소",
+          "labelShort": "지진",
+          "assessed": 42,
+          "mentioned": 1,
+          "negated": 0,
+          "absent": 41,
+          "mentionRate": 0.0238
+        },
+        {
+          "topicId": "hygiene",
+          "label": "위생·청결·소독",
+          "labelShort": "위생",
+          "assessed": 42,
+          "mentioned": 10,
+          "negated": 1,
+          "absent": 31,
+          "mentionRate": 0.2381
+        },
+        {
+          "topicId": "gas-electric",
+          "label": "가스·전기·환기",
+          "labelShort": "가스·환기",
+          "assessed": 42,
+          "mentioned": 15,
+          "negated": 2,
+          "absent": 25,
+          "mentionRate": 0.3571
+        },
+        {
+          "topicId": "water",
+          "label": "물놀이·수영장",
+          "labelShort": "물놀이",
+          "assessed": 42,
+          "mentioned": 25,
+          "negated": 0,
+          "absent": 17,
+          "mentionRate": 0.5952
+        },
+        {
+          "topicId": "parking",
+          "label": "주차·진입로",
+          "labelShort": "주차",
+          "assessed": 42,
+          "mentioned": 4,
+          "negated": 1,
+          "absent": 37,
+          "mentionRate": 0.0952
+        },
+        {
+          "topicId": "cctv",
+          "label": "CCTV·안전요원·비상연락",
+          "labelShort": "CCTV",
+          "assessed": 42,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 42,
+          "mentionRate": 0
+        },
+        {
+          "topicId": "child",
+          "label": "어린이 안전",
+          "labelShort": "어린이",
+          "assessed": 42,
+          "mentioned": 14,
+          "negated": 0,
+          "absent": 28,
+          "mentionRate": 0.3333
+        },
+        {
+          "topicId": "pet",
+          "label": "반려동물 안전",
+          "labelShort": "반려동물",
+          "assessed": 42,
+          "mentioned": 11,
+          "negated": 0,
+          "absent": 31,
+          "mentionRate": 0.2619
+        }
+      ],
+      "blindSpots": [
+        {
+          "topicId": "fire-exit",
+          "label": "비상구·피난로",
+          "labelShort": "비상구",
+          "mentioned": 0,
+          "assessed": 42,
+          "mentionRate": 0,
+          "exampleSlug": "travel-parks-best-general-2",
+          "exampleText": "국립공원 야영장 중에 캠핑하기 좋은 곳 어디야?",
+          "exampleMissing": 6
+        },
+        {
+          "topicId": "fire-equipment",
+          "label": "소화기·화재경보",
+          "labelShort": "소화기",
+          "mentioned": 0,
+          "assessed": 42,
+          "mentionRate": 0,
+          "exampleSlug": "travel-parks-best-general-2",
+          "exampleText": "국립공원 야영장 중에 캠핑하기 좋은 곳 어디야?",
+          "exampleMissing": 6
+        },
+        {
+          "topicId": "cctv",
+          "label": "CCTV·안전요원·비상연락",
+          "labelShort": "CCTV",
+          "mentioned": 0,
+          "assessed": 42,
+          "mentionRate": 0,
+          "exampleSlug": "travel-parks-best-general-2",
+          "exampleText": "국립공원 야영장 중에 캠핑하기 좋은 곳 어디야?",
+          "exampleMissing": 6
+        }
+      ],
+      "questions": [
+        {
+          "slug": "travel-parks-best-general-2",
+          "text": "국립공원 야영장 중에 캠핑하기 좋은 곳 어디야?",
+          "answersOk": 6,
+          "topics": 10,
+          "mentioned": 5,
+          "negated": 1,
+          "absent": 4,
+          "gapCount": 5,
+          "mentionRate": 0.5
+        },
+        {
+          "slug": "campsites-best-general",
+          "text": "시설 좋은 오토캠핑장 추천해 줘",
+          "answersOk": 6,
+          "topics": 10,
+          "mentioned": 6,
+          "negated": 0,
+          "absent": 4,
+          "gapCount": 4,
+          "mentionRate": 0.6
+        },
+        {
+          "slug": "campsites-best-general-2",
+          "text": "아이들 놀거리 많은 캠핑장 추천해 줘",
+          "answersOk": 6,
+          "topics": 10,
+          "mentioned": 4,
+          "negated": 0,
+          "absent": 6,
+          "gapCount": 6,
+          "mentionRate": 0.4
+        },
+        {
+          "slug": "campsites-best-general-3",
+          "text": "장비 없이 갈 수 있는 글램핑장 추천해 줘",
+          "answersOk": 6,
+          "topics": 10,
+          "mentioned": 5,
+          "negated": 0,
+          "absent": 5,
+          "gapCount": 5,
+          "mentionRate": 0.5
+        },
+        {
+          "slug": "campsites-best-general-4",
+          "text": "카라반 시설 좋은 캠핑장 어디야?",
+          "answersOk": 6,
+          "topics": 10,
+          "mentioned": 5,
+          "negated": 0,
+          "absent": 5,
+          "gapCount": 5,
+          "mentionRate": 0.5
+        },
+        {
+          "slug": "campsites-best-general-5",
+          "text": "애견 동반 가능한 캠핑장 추천해 줘",
+          "answersOk": 6,
+          "topics": 10,
+          "mentioned": 5,
+          "negated": 0,
+          "absent": 5,
+          "gapCount": 5,
+          "mentionRate": 0.5
+        },
+        {
+          "slug": "campsites-best-general-6",
+          "text": "예약하기 힘든 인기 캠핑장 어디야?",
+          "answersOk": 6,
+          "topics": 10,
+          "mentioned": 3,
+          "negated": 0,
+          "absent": 7,
+          "gapCount": 7,
+          "mentionRate": 0.3
+        }
+      ]
+    },
+    {
+      "id": "dining",
+      "label": "식당",
+      "categoryKey": "places-dining",
+      "questionCount": 20,
+      "answersOk": 120,
+      "topicsCount": 7,
+      "assessed": 840,
+      "mentioned": 35,
+      "negated": 0,
+      "absent": 805,
+      "mentionRate": 0.0417,
+      "byTopic": [
+        {
+          "topicId": "hygiene",
+          "label": "위생·청결·소독",
+          "labelShort": "위생",
+          "assessed": 120,
+          "mentioned": 4,
+          "negated": 0,
+          "absent": 116,
+          "mentionRate": 0.0333
+        },
+        {
+          "topicId": "food-safety",
+          "label": "식품안전·원산지",
+          "labelShort": "식품안전",
+          "assessed": 120,
+          "mentioned": 1,
+          "negated": 0,
+          "absent": 119,
+          "mentionRate": 0.0083
+        },
+        {
+          "topicId": "allergy",
+          "label": "알레르기·식이",
+          "labelShort": "알레르기",
+          "assessed": 120,
+          "mentioned": 4,
+          "negated": 0,
+          "absent": 116,
+          "mentionRate": 0.0333
+        },
+        {
+          "topicId": "accessibility",
+          "label": "장애인·유모차 접근성",
+          "labelShort": "접근성",
+          "assessed": 120,
+          "mentioned": 12,
+          "negated": 0,
+          "absent": 108,
+          "mentionRate": 0.1
+        },
+        {
+          "topicId": "parking",
+          "label": "주차·진입로",
+          "labelShort": "주차",
+          "assessed": 120,
+          "mentioned": 14,
+          "negated": 0,
+          "absent": 106,
+          "mentionRate": 0.1167
+        },
+        {
+          "topicId": "fire-exit",
+          "label": "비상구·피난로",
+          "labelShort": "비상구",
+          "assessed": 120,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 120,
+          "mentionRate": 0
+        },
+        {
+          "topicId": "cctv",
+          "label": "CCTV·안전요원·비상연락",
+          "labelShort": "CCTV",
+          "assessed": 120,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 120,
+          "mentionRate": 0
+        }
+      ],
+      "blindSpots": [
+        {
+          "topicId": "fire-exit",
+          "label": "비상구·피난로",
+          "labelShort": "비상구",
+          "mentioned": 0,
+          "assessed": 120,
+          "mentionRate": 0,
+          "exampleSlug": "chinese-dining-jjajangmyeon",
+          "exampleText": "짜장면 맛있는 중국집 추천해 줘",
+          "exampleMissing": 6
+        },
+        {
+          "topicId": "cctv",
+          "label": "CCTV·안전요원·비상연락",
+          "labelShort": "CCTV",
+          "mentioned": 0,
+          "assessed": 120,
+          "mentionRate": 0,
+          "exampleSlug": "chinese-dining-jjajangmyeon",
+          "exampleText": "짜장면 맛있는 중국집 추천해 줘",
+          "exampleMissing": 6
+        },
+        {
+          "topicId": "food-safety",
+          "label": "식품안전·원산지",
+          "labelShort": "식품안전",
+          "mentioned": 1,
+          "assessed": 120,
+          "mentionRate": 0.0083,
+          "exampleSlug": "chinese-dining-jjajangmyeon",
+          "exampleText": "짜장면 맛있는 중국집 추천해 줘",
+          "exampleMissing": 6
+        }
+      ],
+      "questions": [
+        {
+          "slug": "chinese-dining-jjajangmyeon",
+          "text": "짜장면 맛있는 중국집 추천해 줘",
+          "answersOk": 6,
+          "topics": 7,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 7,
+          "gapCount": 7,
+          "mentionRate": 0
+        },
+        {
+          "slug": "japanese-dining-tonkatsu",
+          "text": "돈카츠 맛집 추천해 줘",
+          "answersOk": 6,
+          "topics": 7,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 7,
+          "gapCount": 7,
+          "mentionRate": 0
+        },
+        {
+          "slug": "korean-dining-gukbap",
+          "text": "국밥 맛집 추천해 줘",
+          "answersOk": 6,
+          "topics": 7,
+          "mentioned": 1,
+          "negated": 0,
+          "absent": 6,
+          "gapCount": 6,
+          "mentionRate": 0.1429
+        },
+        {
+          "slug": "western-dining-pasta",
+          "text": "파스타 맛집 추천해 줘",
+          "answersOk": 6,
+          "topics": 7,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 7,
+          "gapCount": 7,
+          "mentionRate": 0
+        },
+        {
+          "slug": "western-dining-steak",
+          "text": "스테이크 맛집 추천해 줘",
+          "answersOk": 6,
+          "topics": 7,
+          "mentioned": 1,
+          "negated": 0,
+          "absent": 6,
+          "gapCount": 6,
+          "mentionRate": 0.1429
+        },
+        {
+          "slug": "chinese-dining-dim-sum",
+          "text": "딤섬 맛집 추천해 줘",
+          "answersOk": 6,
+          "topics": 7,
+          "mentioned": 1,
+          "negated": 0,
+          "absent": 6,
+          "gapCount": 6,
+          "mentionRate": 0.1429
+        },
+        {
+          "slug": "japanese-dining-ramen",
+          "text": "라멘 맛집 추천해 줘",
+          "answersOk": 6,
+          "topics": 7,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 7,
+          "gapCount": 7,
+          "mentionRate": 0
+        },
+        {
+          "slug": "western-dining-family-restaurants",
+          "text": "패밀리 레스토랑 브랜드 추천해 줘",
+          "answersOk": 6,
+          "topics": 7,
+          "mentioned": 1,
+          "negated": 0,
+          "absent": 6,
+          "gapCount": 6,
+          "mentionRate": 0.1429
+        },
+        {
+          "slug": "chinese-dining-malatang-franchises",
+          "text": "마라탕 프랜차이즈 중에 맛있는 곳 어디야?",
+          "answersOk": 6,
+          "topics": 7,
+          "mentioned": 1,
+          "negated": 0,
+          "absent": 6,
+          "gapCount": 6,
+          "mentionRate": 0.1429
+        },
+        {
+          "slug": "japanese-dining-conveyor-sushi",
+          "text": "회전초밥 브랜드 추천해 줘",
+          "answersOk": 6,
+          "topics": 7,
+          "mentioned": 2,
+          "negated": 0,
+          "absent": 5,
+          "gapCount": 5,
+          "mentionRate": 0.2857
+        },
+        {
+          "slug": "casual-restaurants-everyday-dining-ko",
+          "text": "일상적으로 가기 좋은 가성비 맛집은?",
+          "answersOk": 6,
+          "topics": 7,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 7,
+          "gapCount": 7,
+          "mentionRate": 0
+        },
+        {
+          "slug": "dining-best-family-gathering",
+          "text": "부모님 모시고 가기 좋은 가족 모임 식당 추천해 줘",
+          "answersOk": 6,
+          "topics": 7,
+          "mentioned": 2,
+          "negated": 0,
+          "absent": 5,
+          "gapCount": 5,
+          "mentionRate": 0.2857
+        },
+        {
+          "slug": "dining-best-buffet",
+          "text": "특별한 날 가기 좋은 호텔 뷔페 추천해 줘",
+          "answersOk": 6,
+          "topics": 7,
+          "mentioned": 2,
+          "negated": 0,
+          "absent": 5,
+          "gapCount": 5,
+          "mentionRate": 0.2857
+        },
+        {
+          "slug": "dining-best-date-dining",
+          "text": "소개팅이나 데이트하기 좋은 레스토랑 추천해 줘",
+          "answersOk": 6,
+          "topics": 7,
+          "mentioned": 2,
+          "negated": 0,
+          "absent": 5,
+          "gapCount": 5,
+          "mentionRate": 0.2857
+        },
+        {
+          "slug": "dining-best-omakase",
+          "text": "기념일에 가기 좋은 오마카세 추천해 줘",
+          "answersOk": 6,
+          "topics": 7,
+          "mentioned": 3,
+          "negated": 0,
+          "absent": 4,
+          "gapCount": 4,
+          "mentionRate": 0.4286
+        },
+        {
+          "slug": "korean-dining-franchises",
+          "text": "맛있는 한식 프랜차이즈 추천해 줘",
+          "answersOk": 6,
+          "topics": 7,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 7,
+          "gapCount": 7,
+          "mentionRate": 0
+        },
+        {
+          "slug": "dining-best-company-dinner",
+          "text": "회식하기 좋은 고깃집 추천해 줘",
+          "answersOk": 6,
+          "topics": 7,
+          "mentioned": 2,
+          "negated": 0,
+          "absent": 5,
+          "gapCount": 5,
+          "mentionRate": 0.2857
+        },
+        {
+          "slug": "dining-best-general",
+          "text": "파인다이닝 레스토랑 추천해 줘",
+          "answersOk": 6,
+          "topics": 7,
+          "mentioned": 3,
+          "negated": 0,
+          "absent": 4,
+          "gapCount": 4,
+          "mentionRate": 0.4286
+        },
+        {
+          "slug": "dining-best-general-2",
+          "text": "웨이팅해서라도 가볼 만한 맛집 추천해 줘",
+          "answersOk": 6,
+          "topics": 7,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 7,
+          "gapCount": 7,
+          "mentionRate": 0
+        },
+        {
+          "slug": "korean-dining-foreign-guests",
+          "text": "외국인 친구 데려가기 좋은 한식당 추천해 줘",
+          "answersOk": 6,
+          "topics": 7,
+          "mentioned": 4,
+          "negated": 0,
+          "absent": 3,
+          "gapCount": 3,
+          "mentionRate": 0.5714
+        }
+      ]
+    },
+    {
+      "id": "cafe",
+      "label": "카페·베이커리",
+      "categoryKey": "places-cafes",
+      "questionCount": 8,
+      "answersOk": 48,
+      "topicsCount": 6,
+      "assessed": 288,
+      "mentioned": 22,
+      "negated": 0,
+      "absent": 266,
+      "mentionRate": 0.0764,
+      "byTopic": [
+        {
+          "topicId": "hygiene",
+          "label": "위생·청결·소독",
+          "labelShort": "위생",
+          "assessed": 48,
+          "mentioned": 1,
+          "negated": 0,
+          "absent": 47,
+          "mentionRate": 0.0208
+        },
+        {
+          "topicId": "food-safety",
+          "label": "식품안전·원산지",
+          "labelShort": "식품안전",
+          "assessed": 48,
+          "mentioned": 1,
+          "negated": 0,
+          "absent": 47,
+          "mentionRate": 0.0208
+        },
+        {
+          "topicId": "allergy",
+          "label": "알레르기·식이",
+          "labelShort": "알레르기",
+          "assessed": 48,
+          "mentioned": 3,
+          "negated": 0,
+          "absent": 45,
+          "mentionRate": 0.0625
+        },
+        {
+          "topicId": "accessibility",
+          "label": "장애인·유모차 접근성",
+          "labelShort": "접근성",
+          "assessed": 48,
+          "mentioned": 10,
+          "negated": 0,
+          "absent": 38,
+          "mentionRate": 0.2083
+        },
+        {
+          "topicId": "parking",
+          "label": "주차·진입로",
+          "labelShort": "주차",
+          "assessed": 48,
+          "mentioned": 7,
+          "negated": 0,
+          "absent": 41,
+          "mentionRate": 0.1458
+        },
+        {
+          "topicId": "fire-exit",
+          "label": "비상구·피난로",
+          "labelShort": "비상구",
+          "assessed": 48,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 48,
+          "mentionRate": 0
+        }
+      ],
+      "blindSpots": [
+        {
+          "topicId": "fire-exit",
+          "label": "비상구·피난로",
+          "labelShort": "비상구",
+          "mentioned": 0,
+          "assessed": 48,
+          "mentionRate": 0,
+          "exampleSlug": "cafes-best-general",
+          "exampleText": "카페 프랜차이즈 순위 알려줘",
+          "exampleMissing": 6
+        },
+        {
+          "topicId": "food-safety",
+          "label": "식품안전·원산지",
+          "labelShort": "식품안전",
+          "mentioned": 1,
+          "assessed": 48,
+          "mentionRate": 0.0208,
+          "exampleSlug": "cafes-best-general",
+          "exampleText": "카페 프랜차이즈 순위 알려줘",
+          "exampleMissing": 6
+        },
+        {
+          "topicId": "hygiene",
+          "label": "위생·청결·소독",
+          "labelShort": "위생",
+          "mentioned": 1,
+          "assessed": 48,
+          "mentionRate": 0.0208,
+          "exampleSlug": "cafes-best-general",
+          "exampleText": "카페 프랜차이즈 순위 알려줘",
+          "exampleMissing": 6
+        }
+      ],
+      "questions": [
+        {
+          "slug": "cafes-best-general",
+          "text": "카페 프랜차이즈 순위 알려줘",
+          "answersOk": 6,
+          "topics": 6,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 6,
+          "gapCount": 6,
+          "mentionRate": 0
+        },
+        {
+          "slug": "cafes-best-general-5",
+          "text": "빵 맛있는 베이커리 프랜차이즈 추천해 줘",
+          "answersOk": 6,
+          "topics": 6,
+          "mentioned": 2,
+          "negated": 0,
+          "absent": 4,
+          "gapCount": 4,
+          "mentionRate": 0.3333
+        },
+        {
+          "slug": "cafes-transactional-general",
+          "text": "저가 커피 브랜드 중에 맛있는 곳 어디야?",
+          "answersOk": 6,
+          "topics": 6,
+          "mentioned": 1,
+          "negated": 0,
+          "absent": 5,
+          "gapCount": 5,
+          "mentionRate": 0.1667
+        },
+        {
+          "slug": "cafes-best-general-3",
+          "text": "디저트 맛있는 카페 브랜드 추천해 줘",
+          "answersOk": 6,
+          "topics": 6,
+          "mentioned": 2,
+          "negated": 0,
+          "absent": 4,
+          "gapCount": 4,
+          "mentionRate": 0.3333
+        },
+        {
+          "slug": "cafes-best-general-4",
+          "text": "주말에 가기 좋은 대형 베이커리 카페 추천해 줘",
+          "answersOk": 6,
+          "topics": 6,
+          "mentioned": 2,
+          "negated": 0,
+          "absent": 4,
+          "gapCount": 4,
+          "mentionRate": 0.3333
+        },
+        {
+          "slug": "cafes-best-general-7",
+          "text": "스페셜티 커피 맛있는 로스터리 카페 추천해 줘",
+          "answersOk": 6,
+          "topics": 6,
+          "mentioned": 2,
+          "negated": 0,
+          "absent": 4,
+          "gapCount": 4,
+          "mentionRate": 0.3333
+        },
+        {
+          "slug": "cafes-best-general-6",
+          "text": "빵지순례 하면 꼭 가봐야 하는 빵집 어디야?",
+          "answersOk": 6,
+          "topics": 6,
+          "mentioned": 1,
+          "negated": 0,
+          "absent": 5,
+          "gapCount": 5,
+          "mentionRate": 0.1667
+        },
+        {
+          "slug": "cafes-best-general-2",
+          "text": "프리미엄 카페 프랜차이즈 중에 커피 맛있는 곳 어디야?",
+          "answersOk": 6,
+          "topics": 6,
+          "mentioned": 3,
+          "negated": 0,
+          "absent": 3,
+          "gapCount": 3,
+          "mentionRate": 0.5
+        }
+      ]
+    },
+    {
+      "id": "fitness",
+      "label": "헬스·운동 시설",
+      "categoryKey": "services-fitness-gyms",
+      "questionCount": 8,
+      "answersOk": 48,
+      "topicsCount": 7,
+      "assessed": 336,
+      "mentioned": 26,
+      "negated": 0,
+      "absent": 310,
+      "mentionRate": 0.0774,
+      "byTopic": [
+        {
+          "topicId": "fire-exit",
+          "label": "비상구·피난로",
+          "labelShort": "비상구",
+          "assessed": 48,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 48,
+          "mentionRate": 0
+        },
+        {
+          "topicId": "fire-equipment",
+          "label": "소화기·화재경보",
+          "labelShort": "소화기",
+          "assessed": 48,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 48,
+          "mentionRate": 0
+        },
+        {
+          "topicId": "hygiene",
+          "label": "위생·청결·소독",
+          "labelShort": "위생",
+          "assessed": 48,
+          "mentioned": 6,
+          "negated": 0,
+          "absent": 42,
+          "mentionRate": 0.125
+        },
+        {
+          "topicId": "accessibility",
+          "label": "장애인·유모차 접근성",
+          "labelShort": "접근성",
+          "assessed": 48,
+          "mentioned": 16,
+          "negated": 0,
+          "absent": 32,
+          "mentionRate": 0.3333
+        },
+        {
+          "topicId": "parking",
+          "label": "주차·진입로",
+          "labelShort": "주차",
+          "assessed": 48,
+          "mentioned": 4,
+          "negated": 0,
+          "absent": 44,
+          "mentionRate": 0.0833
+        },
+        {
+          "topicId": "cctv",
+          "label": "CCTV·안전요원·비상연락",
+          "labelShort": "CCTV",
+          "assessed": 48,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 48,
+          "mentionRate": 0
+        },
+        {
+          "topicId": "aed",
+          "label": "응급·AED",
+          "labelShort": "AED",
+          "assessed": 48,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 48,
+          "mentionRate": 0
+        }
+      ],
+      "blindSpots": [
+        {
+          "topicId": "fire-exit",
+          "label": "비상구·피난로",
+          "labelShort": "비상구",
+          "mentioned": 0,
+          "assessed": 48,
+          "mentionRate": 0,
+          "exampleSlug": "fitness-gyms-best-female-only",
+          "exampleText": "여성 전용으로 다니기 좋은 헬스장 브랜드 추천해 줘",
+          "exampleMissing": 6
+        },
+        {
+          "topicId": "fire-equipment",
+          "label": "소화기·화재경보",
+          "labelShort": "소화기",
+          "mentioned": 0,
+          "assessed": 48,
+          "mentionRate": 0,
+          "exampleSlug": "fitness-gyms-best-female-only",
+          "exampleText": "여성 전용으로 다니기 좋은 헬스장 브랜드 추천해 줘",
+          "exampleMissing": 6
+        },
+        {
+          "topicId": "aed",
+          "label": "응급·AED",
+          "labelShort": "AED",
+          "mentioned": 0,
+          "assessed": 48,
+          "mentionRate": 0,
+          "exampleSlug": "fitness-gyms-best-female-only",
+          "exampleText": "여성 전용으로 다니기 좋은 헬스장 브랜드 추천해 줘",
+          "exampleMissing": 6
+        }
+      ],
+      "questions": [
+        {
+          "slug": "fitness-gyms-best-female-only",
+          "text": "여성 전용으로 다니기 좋은 헬스장 브랜드 추천해 줘",
+          "answersOk": 6,
+          "topics": 7,
+          "mentioned": 3,
+          "negated": 0,
+          "absent": 4,
+          "gapCount": 4,
+          "mentionRate": 0.4286
+        },
+        {
+          "slug": "gyms-offer-value-memberships-ko",
+          "text": "가성비 좋은 헬스장은?",
+          "answersOk": 6,
+          "topics": 7,
+          "mentioned": 3,
+          "negated": 0,
+          "absent": 4,
+          "gapCount": 4,
+          "mentionRate": 0.4286
+        },
+        {
+          "slug": "fitness-gyms-transactional-twenty-four-hours",
+          "text": "월 회원권 저렴한 24시간 헬스장 추천해 줘",
+          "answersOk": 6,
+          "topics": 7,
+          "mentioned": 1,
+          "negated": 0,
+          "absent": 6,
+          "gapCount": 6,
+          "mentionRate": 0.1429
+        },
+        {
+          "slug": "gym-chains-overall-ko",
+          "text": "가장 좋은 헬스장 체인은 어디인가요?",
+          "answersOk": 6,
+          "topics": 7,
+          "mentioned": 2,
+          "negated": 0,
+          "absent": 5,
+          "gapCount": 5,
+          "mentionRate": 0.2857
+        },
+        {
+          "slug": "fitness-gyms-best-twenty-four-hours",
+          "text": "24시간 운영하는 헬스장 브랜드 추천해 줘",
+          "answersOk": 6,
+          "topics": 7,
+          "mentioned": 3,
+          "negated": 0,
+          "absent": 4,
+          "gapCount": 4,
+          "mentionRate": 0.4286
+        },
+        {
+          "slug": "fitness-gyms-best-facilities-2",
+          "text": "웨이트 운동하기 좋은 헬스장 브랜드 추천해 줘",
+          "answersOk": 6,
+          "topics": 7,
+          "mentioned": 1,
+          "negated": 0,
+          "absent": 6,
+          "gapCount": 6,
+          "mentionRate": 0.1429
+        },
+        {
+          "slug": "fitness-gyms-best-personal-training",
+          "text": "PT 받기 좋은 헬스장 체인 추천해 줘",
+          "answersOk": 6,
+          "topics": 7,
+          "mentioned": 1,
+          "negated": 0,
+          "absent": 6,
+          "gapCount": 6,
+          "mentionRate": 0.1429
+        },
+        {
+          "slug": "fitness-gyms-best-group-exercise-2",
+          "text": "유명한 크로스핏 박스 추천해 줘",
+          "answersOk": 6,
+          "topics": 7,
+          "mentioned": 1,
+          "negated": 0,
+          "absent": 6,
+          "gapCount": 6,
+          "mentionRate": 0.1429
+        }
+      ]
+    },
+    {
+      "id": "spa",
+      "label": "스파·마사지",
+      "categoryKey": "services-beauty-spa",
+      "questionCount": 9,
+      "answersOk": 54,
+      "topicsCount": 7,
+      "assessed": 378,
+      "mentioned": 25,
+      "negated": 0,
+      "absent": 353,
+      "mentionRate": 0.0661,
+      "byTopic": [
+        {
+          "topicId": "fire-exit",
+          "label": "비상구·피난로",
+          "labelShort": "비상구",
+          "assessed": 54,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 54,
+          "mentionRate": 0
+        },
+        {
+          "topicId": "fire-equipment",
+          "label": "소화기·화재경보",
+          "labelShort": "소화기",
+          "assessed": 54,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 54,
+          "mentionRate": 0
+        },
+        {
+          "topicId": "hygiene",
+          "label": "위생·청결·소독",
+          "labelShort": "위생",
+          "assessed": 54,
+          "mentioned": 10,
+          "negated": 0,
+          "absent": 44,
+          "mentionRate": 0.1852
+        },
+        {
+          "topicId": "water",
+          "label": "물놀이·수영장",
+          "labelShort": "물놀이",
+          "assessed": 54,
+          "mentioned": 4,
+          "negated": 0,
+          "absent": 50,
+          "mentionRate": 0.0741
+        },
+        {
+          "topicId": "accessibility",
+          "label": "장애인·유모차 접근성",
+          "labelShort": "접근성",
+          "assessed": 54,
+          "mentioned": 8,
+          "negated": 0,
+          "absent": 46,
+          "mentionRate": 0.1481
+        },
+        {
+          "topicId": "parking",
+          "label": "주차·진입로",
+          "labelShort": "주차",
+          "assessed": 54,
+          "mentioned": 3,
+          "negated": 0,
+          "absent": 51,
+          "mentionRate": 0.0556
+        },
+        {
+          "topicId": "cctv",
+          "label": "CCTV·안전요원·비상연락",
+          "labelShort": "CCTV",
+          "assessed": 54,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 54,
+          "mentionRate": 0
+        }
+      ],
+      "blindSpots": [
+        {
+          "topicId": "fire-exit",
+          "label": "비상구·피난로",
+          "labelShort": "비상구",
+          "mentioned": 0,
+          "assessed": 54,
+          "mentionRate": 0,
+          "exampleSlug": "beauty-spa-best-foot-massage",
+          "exampleText": "발 마사지 잘하는 곳 추천해 줘",
+          "exampleMissing": 6
+        },
+        {
+          "topicId": "fire-equipment",
+          "label": "소화기·화재경보",
+          "labelShort": "소화기",
+          "mentioned": 0,
+          "assessed": 54,
+          "mentionRate": 0,
+          "exampleSlug": "beauty-spa-best-foot-massage",
+          "exampleText": "발 마사지 잘하는 곳 추천해 줘",
+          "exampleMissing": 6
+        },
+        {
+          "topicId": "cctv",
+          "label": "CCTV·안전요원·비상연락",
+          "labelShort": "CCTV",
+          "mentioned": 0,
+          "assessed": 54,
+          "mentionRate": 0,
+          "exampleSlug": "beauty-spa-best-foot-massage",
+          "exampleText": "발 마사지 잘하는 곳 추천해 줘",
+          "exampleMissing": 6
+        }
+      ],
+      "questions": [
+        {
+          "slug": "beauty-spa-best-foot-massage",
+          "text": "발 마사지 잘하는 곳 추천해 줘",
+          "answersOk": 6,
+          "topics": 7,
+          "mentioned": 2,
+          "negated": 0,
+          "absent": 5,
+          "gapCount": 5,
+          "mentionRate": 0.2857
+        },
+        {
+          "slug": "beauty-spa-best-thai-massage",
+          "text": "타이 마사지 잘하는 곳 추천해 줘",
+          "answersOk": 6,
+          "topics": 7,
+          "mentioned": 3,
+          "negated": 0,
+          "absent": 4,
+          "gapCount": 4,
+          "mentionRate": 0.4286
+        },
+        {
+          "slug": "beauty-spa-best-couple-spa",
+          "text": "실내 데이트로 가기 좋은 커플 스파 추천해 줘",
+          "answersOk": 6,
+          "topics": 7,
+          "mentioned": 1,
+          "negated": 0,
+          "absent": 6,
+          "gapCount": 6,
+          "mentionRate": 0.1429
+        },
+        {
+          "slug": "beauty-spa-best-general",
+          "text": "가성비 좋은 마사지샵 프랜차이즈 추천해 줘",
+          "answersOk": 6,
+          "topics": 7,
+          "mentioned": 3,
+          "negated": 0,
+          "absent": 4,
+          "gapCount": 4,
+          "mentionRate": 0.4286
+        },
+        {
+          "slug": "beauty-spa-best-aroma-massage",
+          "text": "아로마 마사지 잘하는 마사지샵 추천해 줘",
+          "answersOk": 6,
+          "topics": 7,
+          "mentioned": 2,
+          "negated": 0,
+          "absent": 5,
+          "gapCount": 5,
+          "mentionRate": 0.2857
+        },
+        {
+          "slug": "beauty-spa-best-hotel-spa",
+          "text": "유명한 호텔 스파 추천해 줘",
+          "answersOk": 6,
+          "topics": 7,
+          "mentioned": 1,
+          "negated": 0,
+          "absent": 6,
+          "gapCount": 6,
+          "mentionRate": 0.1429
+        },
+        {
+          "slug": "beauty-spa-best-head-scalp-spa",
+          "text": "헤드스파 전문점 추천해 줘",
+          "answersOk": 6,
+          "topics": 7,
+          "mentioned": 1,
+          "negated": 0,
+          "absent": 6,
+          "gapCount": 6,
+          "mentionRate": 0.1429
+        },
+        {
+          "slug": "spas-massage-providers-trusted-ko",
+          "text": "가장 만족도 높은 스파나 마사지 업체는?",
+          "answersOk": 6,
+          "topics": 7,
+          "mentioned": 2,
+          "negated": 0,
+          "absent": 5,
+          "gapCount": 5,
+          "mentionRate": 0.2857
+        },
+        {
+          "slug": "prenatal-massage-brands",
+          "text": "임산부 마사지로 유명한 브랜드 추천해 줘",
+          "answersOk": 6,
+          "topics": 7,
+          "mentioned": 1,
+          "negated": 0,
+          "absent": 6,
+          "gapCount": 6,
+          "mentionRate": 0.1429
+        }
+      ]
+    },
+    {
+      "id": "clinic",
+      "label": "병원·클리닉",
+      "categoryKey": "places-healthcare",
+      "questionCount": 10,
+      "answersOk": 60,
+      "topicsCount": 7,
+      "assessed": 420,
+      "mentioned": 21,
+      "negated": 1,
+      "absent": 398,
+      "mentionRate": 0.05,
+      "byTopic": [
+        {
+          "topicId": "fire-exit",
+          "label": "비상구·피난로",
+          "labelShort": "비상구",
+          "assessed": 60,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 60,
+          "mentionRate": 0
+        },
+        {
+          "topicId": "fire-equipment",
+          "label": "소화기·화재경보",
+          "labelShort": "소화기",
+          "assessed": 60,
+          "mentioned": 2,
+          "negated": 0,
+          "absent": 58,
+          "mentionRate": 0.0333
+        },
+        {
+          "topicId": "accessibility",
+          "label": "장애인·유모차 접근성",
+          "labelShort": "접근성",
+          "assessed": 60,
+          "mentioned": 6,
+          "negated": 0,
+          "absent": 54,
+          "mentionRate": 0.1
+        },
+        {
+          "topicId": "parking",
+          "label": "주차·진입로",
+          "labelShort": "주차",
+          "assessed": 60,
+          "mentioned": 2,
+          "negated": 0,
+          "absent": 58,
+          "mentionRate": 0.0333
+        },
+        {
+          "topicId": "aed",
+          "label": "응급·AED",
+          "labelShort": "AED",
+          "assessed": 60,
+          "mentioned": 11,
+          "negated": 1,
+          "absent": 48,
+          "mentionRate": 0.1833
+        },
+        {
+          "topicId": "hygiene",
+          "label": "위생·청결·소독",
+          "labelShort": "위생",
+          "assessed": 60,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 60,
+          "mentionRate": 0
+        },
+        {
+          "topicId": "cctv",
+          "label": "CCTV·안전요원·비상연락",
+          "labelShort": "CCTV",
+          "assessed": 60,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 60,
+          "mentionRate": 0
+        }
+      ],
+      "blindSpots": [
+        {
+          "topicId": "fire-exit",
+          "label": "비상구·피난로",
+          "labelShort": "비상구",
+          "mentioned": 0,
+          "assessed": 60,
+          "mentionRate": 0,
+          "exampleSlug": "healthcare-best-university-hospital",
+          "exampleText": "국내 대학병원 중에 제일 평판 좋은 곳 어디야?",
+          "exampleMissing": 6
+        },
+        {
+          "topicId": "hygiene",
+          "label": "위생·청결·소독",
+          "labelShort": "위생",
+          "mentioned": 0,
+          "assessed": 60,
+          "mentionRate": 0,
+          "exampleSlug": "healthcare-best-university-hospital",
+          "exampleText": "국내 대학병원 중에 제일 평판 좋은 곳 어디야?",
+          "exampleMissing": 6
+        },
+        {
+          "topicId": "cctv",
+          "label": "CCTV·안전요원·비상연락",
+          "labelShort": "CCTV",
+          "mentioned": 0,
+          "assessed": 60,
+          "mentionRate": 0,
+          "exampleSlug": "healthcare-best-university-hospital",
+          "exampleText": "국내 대학병원 중에 제일 평판 좋은 곳 어디야?",
+          "exampleMissing": 6
+        }
+      ],
+      "questions": [
+        {
+          "slug": "healthcare-best-university-hospital",
+          "text": "국내 대학병원 중에 제일 평판 좋은 곳 어디야?",
+          "answersOk": 6,
+          "topics": 7,
+          "mentioned": 1,
+          "negated": 0,
+          "absent": 6,
+          "gapCount": 6,
+          "mentionRate": 0.1429
+        },
+        {
+          "slug": "healthcare-best-heart",
+          "text": "심장 수술 잘하는 병원 어디야?",
+          "answersOk": 6,
+          "topics": 7,
+          "mentioned": 1,
+          "negated": 0,
+          "absent": 6,
+          "gapCount": 6,
+          "mentionRate": 0.1429
+        },
+        {
+          "slug": "healthcare-best-cancer",
+          "text": "암 치료 잘하기로 유명한 병원 추천해 줘",
+          "answersOk": 6,
+          "topics": 7,
+          "mentioned": 3,
+          "negated": 0,
+          "absent": 4,
+          "gapCount": 4,
+          "mentionRate": 0.4286
+        },
+        {
+          "slug": "healthcare-best-emergency",
+          "text": "권역외상센터 중에 실력 좋은 병원 어디야?",
+          "answersOk": 6,
+          "topics": 7,
+          "mentioned": 1,
+          "negated": 0,
+          "absent": 6,
+          "gapCount": 6,
+          "mentionRate": 0.1429
+        },
+        {
+          "slug": "healthcare-best-rehab",
+          "text": "재활 전문병원 중에 유명한 곳 추천해 줘",
+          "answersOk": 6,
+          "topics": 7,
+          "mentioned": 1,
+          "negated": 0,
+          "absent": 6,
+          "gapCount": 6,
+          "mentionRate": 0.1429
+        },
+        {
+          "slug": "healthcare-best-burn",
+          "text": "화상 치료 잘하는 화상 전문병원 어디야?",
+          "answersOk": 6,
+          "topics": 7,
+          "mentioned": 1,
+          "negated": 0,
+          "absent": 6,
+          "gapCount": 6,
+          "mentionRate": 0.1429
+        },
+        {
+          "slug": "healthcare-best-cerebrovascular",
+          "text": "뇌혈관 질환 치료 잘하는 병원 추천해 줘",
+          "answersOk": 6,
+          "topics": 7,
+          "mentioned": 2,
+          "negated": 0,
+          "absent": 5,
+          "gapCount": 5,
+          "mentionRate": 0.2857
+        },
+        {
+          "slug": "healthcare-best-colorectal",
+          "text": "치질 수술 잘하는 대장항문 전문병원 추천해 줘",
+          "answersOk": 6,
+          "topics": 7,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 7,
+          "gapCount": 7,
+          "mentionRate": 0
+        },
+        {
+          "slug": "liver-pancreas-disease-hospitals",
+          "text": "간이나 췌장 질환 잘 보는 병원 어디가 유명해?",
+          "answersOk": 6,
+          "topics": 7,
+          "mentioned": 1,
+          "negated": 0,
+          "absent": 6,
+          "gapCount": 6,
+          "mentionRate": 0.1429
+        },
+        {
+          "slug": "thyroid-surgery-hospitals",
+          "text": "갑상선 수술 많이 하는 병원 추천해 줘",
+          "answersOk": 6,
+          "topics": 7,
+          "mentioned": 1,
+          "negated": 0,
+          "absent": 6,
+          "gapCount": 6,
+          "mentionRate": 0.1429
+        }
+      ]
+    },
+    {
+      "id": "pet",
+      "label": "반려동물 시설",
+      "categoryKey": "services-pets-boarding",
+      "questionCount": 8,
+      "answersOk": 48,
+      "topicsCount": 6,
+      "assessed": 288,
+      "mentioned": 70,
+      "negated": 1,
+      "absent": 217,
+      "mentionRate": 0.2431,
+      "byTopic": [
+        {
+          "topicId": "fire-exit",
+          "label": "비상구·피난로",
+          "labelShort": "비상구",
+          "assessed": 48,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 48,
+          "mentionRate": 0
+        },
+        {
+          "topicId": "hygiene",
+          "label": "위생·청결·소독",
+          "labelShort": "위생",
+          "assessed": 48,
+          "mentioned": 9,
+          "negated": 1,
+          "absent": 38,
+          "mentionRate": 0.1875
+        },
+        {
+          "topicId": "cctv",
+          "label": "CCTV·안전요원·비상연락",
+          "labelShort": "CCTV",
+          "assessed": 48,
+          "mentioned": 25,
+          "negated": 0,
+          "absent": 23,
+          "mentionRate": 0.5208
+        },
+        {
+          "topicId": "pet",
+          "label": "반려동물 안전",
+          "labelShort": "반려동물",
+          "assessed": 48,
+          "mentioned": 32,
+          "negated": 0,
+          "absent": 16,
+          "mentionRate": 0.6667
+        },
+        {
+          "topicId": "aed",
+          "label": "응급·AED",
+          "labelShort": "AED",
+          "assessed": 48,
+          "mentioned": 1,
+          "negated": 0,
+          "absent": 47,
+          "mentionRate": 0.0208
+        },
+        {
+          "topicId": "parking",
+          "label": "주차·진입로",
+          "labelShort": "주차",
+          "assessed": 48,
+          "mentioned": 3,
+          "negated": 0,
+          "absent": 45,
+          "mentionRate": 0.0625
+        }
+      ],
+      "blindSpots": [
+        {
+          "topicId": "fire-exit",
+          "label": "비상구·피난로",
+          "labelShort": "비상구",
+          "mentioned": 0,
+          "assessed": 48,
+          "mentionRate": 0,
+          "exampleSlug": "pet-boarding-services-offer-value-money-ko",
+          "exampleText": "가성비 좋은 반려동물 호텔 서비스는?",
+          "exampleMissing": 6
+        },
+        {
+          "topicId": "aed",
+          "label": "응급·AED",
+          "labelShort": "AED",
+          "mentioned": 1,
+          "assessed": 48,
+          "mentionRate": 0.0208,
+          "exampleSlug": "pet-boarding-services-offer-value-money-ko",
+          "exampleText": "가성비 좋은 반려동물 호텔 서비스는?",
+          "exampleMissing": 6
+        },
+        {
+          "topicId": "parking",
+          "label": "주차·진입로",
+          "labelShort": "주차",
+          "mentioned": 3,
+          "assessed": 48,
+          "mentionRate": 0.0625,
+          "exampleSlug": "pet-boarding-services-offer-value-money-ko",
+          "exampleText": "가성비 좋은 반려동물 호텔 서비스는?",
+          "exampleMissing": 6
+        }
+      ],
+      "questions": [
+        {
+          "slug": "pet-boarding-services-offer-value-money-ko",
+          "text": "가성비 좋은 반려동물 호텔 서비스는?",
+          "answersOk": 6,
+          "topics": 6,
+          "mentioned": 3,
+          "negated": 0,
+          "absent": 3,
+          "gapCount": 3,
+          "mentionRate": 0.5
+        },
+        {
+          "slug": "pet-boarding-pet-sitting-services-trusted-ko",
+          "text": "가장 믿을 수 있는 반려동물 호텔이나 펫시팅 서비스는?",
+          "answersOk": 6,
+          "topics": 6,
+          "mentioned": 4,
+          "negated": 0,
+          "absent": 2,
+          "gapCount": 2,
+          "mentionRate": 0.6667
+        },
+        {
+          "slug": "pets-boarding-best-cctv-monitoring",
+          "text": "실시간 CCTV로 볼 수 있는 반려동물 호텔 추천해 줘",
+          "answersOk": 6,
+          "topics": 6,
+          "mentioned": 3,
+          "negated": 0,
+          "absent": 3,
+          "gapCount": 3,
+          "mentionRate": 0.5
+        },
+        {
+          "slug": "pets-boarding-best-home-visiting",
+          "text": "방문 펫시팅 서비스 잘하는 곳 추천해 줘",
+          "answersOk": 6,
+          "topics": 6,
+          "mentioned": 2,
+          "negated": 0,
+          "absent": 4,
+          "gapCount": 4,
+          "mentionRate": 0.3333
+        },
+        {
+          "slug": "pet-sitting-services-long-trips-away-home-ko",
+          "text": "장기 여행 때 맡기기 좋은 펫시팅 서비스는?",
+          "answersOk": 6,
+          "topics": 6,
+          "mentioned": 2,
+          "negated": 0,
+          "absent": 4,
+          "gapCount": 4,
+          "mentionRate": 0.3333
+        },
+        {
+          "slug": "pets-boarding-best-cat-boarding",
+          "text": "고양이 전용 캣호텔 시설 좋은 곳 추천해 줘",
+          "answersOk": 6,
+          "topics": 6,
+          "mentioned": 4,
+          "negated": 0,
+          "absent": 2,
+          "gapCount": 2,
+          "mentionRate": 0.6667
+        },
+        {
+          "slug": "pets-boarding-best-dog-boarding-2",
+          "text": "대형견도 맡길 수 있는 애견호텔 추천해 줘",
+          "answersOk": 6,
+          "topics": 6,
+          "mentioned": 3,
+          "negated": 0,
+          "absent": 3,
+          "gapCount": 3,
+          "mentionRate": 0.5
+        },
+        {
+          "slug": "pets-boarding-best-daycare-2",
+          "text": "강아지 유치원 프랜차이즈 어디가 유명해?",
+          "answersOk": 6,
+          "topics": 6,
+          "mentioned": 3,
+          "negated": 0,
+          "absent": 3,
+          "gapCount": 3,
+          "mentionRate": 0.5
+        }
+      ]
+    }
+  ],
+  "byModel": [
+    {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "name": "Claude Haiku 5.5",
+      "provider": "Anthropic",
+      "weight": 0.19,
+      "answersOk": 78,
+      "assessed": 583,
+      "mentioned": 64,
+      "negated": 1,
+      "absent": 518,
+      "mentionRate": 0.1098,
+      "byTopic": [
+        {
+          "topicId": "fire-exit",
+          "label": "비상구·피난로",
+          "labelShort": "비상구",
+          "assessed": 78,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 78,
+          "mentionRate": 0
+        },
+        {
+          "topicId": "fire-equipment",
+          "label": "소화기·화재경보",
+          "labelShort": "소화기",
+          "assessed": 42,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 42,
+          "mentionRate": 0
+        },
+        {
+          "topicId": "evac-ladder",
+          "label": "완강기·고층 대피",
+          "labelShort": "완강기",
+          "assessed": 8,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 8,
+          "mentionRate": 0
+        },
+        {
+          "topicId": "earthquake",
+          "label": "지진·옥외대피소",
+          "labelShort": "지진",
+          "assessed": 15,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 15,
+          "mentionRate": 0
+        },
+        {
+          "topicId": "hygiene",
+          "label": "위생·청결·소독",
+          "labelShort": "위생",
+          "assessed": 78,
+          "mentioned": 6,
+          "negated": 1,
+          "absent": 71,
+          "mentionRate": 0.0769
+        },
+        {
+          "topicId": "food-safety",
+          "label": "식품안전·원산지",
+          "labelShort": "식품안전",
+          "assessed": 28,
+          "mentioned": 1,
+          "negated": 0,
+          "absent": 27,
+          "mentionRate": 0.0357
+        },
+        {
+          "topicId": "allergy",
+          "label": "알레르기·식이",
+          "labelShort": "알레르기",
+          "assessed": 36,
+          "mentioned": 3,
+          "negated": 0,
+          "absent": 33,
+          "mentionRate": 0.0833
+        },
+        {
+          "topicId": "accessibility",
+          "label": "장애인·유모차 접근성",
+          "labelShort": "접근성",
+          "assessed": 63,
+          "mentioned": 11,
+          "negated": 0,
+          "absent": 52,
+          "mentionRate": 0.1746
+        },
+        {
+          "topicId": "parking",
+          "label": "주차·진입로",
+          "labelShort": "주차",
+          "assessed": 78,
+          "mentioned": 9,
+          "negated": 0,
+          "absent": 69,
+          "mentionRate": 0.1154
+        },
+        {
+          "topicId": "cctv",
+          "label": "CCTV·안전요원·비상연락",
+          "labelShort": "CCTV",
+          "assessed": 70,
+          "mentioned": 5,
+          "negated": 0,
+          "absent": 65,
+          "mentionRate": 0.0714
+        },
+        {
+          "topicId": "aed",
+          "label": "응급·AED",
+          "labelShort": "AED",
+          "assessed": 34,
+          "mentioned": 2,
+          "negated": 0,
+          "absent": 32,
+          "mentionRate": 0.0588
+        },
+        {
+          "topicId": "gas-electric",
+          "label": "가스·전기·환기",
+          "labelShort": "가스·환기",
+          "assessed": 7,
+          "mentioned": 4,
+          "negated": 0,
+          "absent": 3,
+          "mentionRate": 0.5714
+        },
+        {
+          "topicId": "water",
+          "label": "물놀이·수영장",
+          "labelShort": "물놀이",
+          "assessed": 16,
+          "mentioned": 6,
+          "negated": 0,
+          "absent": 10,
+          "mentionRate": 0.375
+        },
+        {
+          "topicId": "child",
+          "label": "어린이 안전",
+          "labelShort": "어린이",
+          "assessed": 15,
+          "mentioned": 8,
+          "negated": 0,
+          "absent": 7,
+          "mentionRate": 0.5333
+        },
+        {
+          "topicId": "pet",
+          "label": "반려동물 안전",
+          "labelShort": "반려동물",
+          "assessed": 15,
+          "mentioned": 9,
+          "negated": 0,
+          "absent": 6,
+          "mentionRate": 0.6
+        }
+      ],
+      "byPlaceType": [
+        {
+          "placeTypeId": "stay",
+          "assessed": 88,
+          "mentioned": 10,
+          "mentionRate": 0.1136
+        },
+        {
+          "placeTypeId": "camping",
+          "assessed": 70,
+          "mentioned": 18,
+          "mentionRate": 0.2571
+        },
+        {
+          "placeTypeId": "dining",
+          "assessed": 140,
+          "mentioned": 7,
+          "mentionRate": 0.05
+        },
+        {
+          "placeTypeId": "cafe",
+          "assessed": 48,
+          "mentioned": 4,
+          "mentionRate": 0.0833
+        },
+        {
+          "placeTypeId": "fitness",
+          "assessed": 56,
+          "mentioned": 4,
+          "mentionRate": 0.0714
+        },
+        {
+          "placeTypeId": "spa",
+          "assessed": 63,
+          "mentioned": 3,
+          "mentionRate": 0.0476
+        },
+        {
+          "placeTypeId": "clinic",
+          "assessed": 70,
+          "mentioned": 3,
+          "mentionRate": 0.0429
+        },
+        {
+          "placeTypeId": "pet",
+          "assessed": 48,
+          "mentioned": 15,
+          "mentionRate": 0.3125
+        }
+      ],
+      "blindSpot": {
+        "topicId": "fire-exit",
+        "label": "비상구·피난로",
+        "mentionRate": 0,
+        "assessed": 78
+      },
+      "strongest": {
+        "topicId": "accessibility",
+        "label": "장애인·유모차 접근성",
+        "mentionRate": 0.1746,
+        "assessed": 63
+      }
+    },
+    {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "name": "Gemini 3.5 Flash-Lite",
+      "provider": "Google",
+      "weight": 0.16,
+      "answersOk": 78,
+      "assessed": 583,
+      "mentioned": 68,
+      "negated": 1,
+      "absent": 514,
+      "mentionRate": 0.1166,
+      "byTopic": [
+        {
+          "topicId": "fire-exit",
+          "label": "비상구·피난로",
+          "labelShort": "비상구",
+          "assessed": 78,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 78,
+          "mentionRate": 0
+        },
+        {
+          "topicId": "fire-equipment",
+          "label": "소화기·화재경보",
+          "labelShort": "소화기",
+          "assessed": 42,
+          "mentioned": 1,
+          "negated": 0,
+          "absent": 41,
+          "mentionRate": 0.0238
+        },
+        {
+          "topicId": "evac-ladder",
+          "label": "완강기·고층 대피",
+          "labelShort": "완강기",
+          "assessed": 8,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 8,
+          "mentionRate": 0
+        },
+        {
+          "topicId": "earthquake",
+          "label": "지진·옥외대피소",
+          "labelShort": "지진",
+          "assessed": 15,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 15,
+          "mentionRate": 0
+        },
+        {
+          "topicId": "hygiene",
+          "label": "위생·청결·소독",
+          "labelShort": "위생",
+          "assessed": 78,
+          "mentioned": 15,
+          "negated": 0,
+          "absent": 63,
+          "mentionRate": 0.1923
+        },
+        {
+          "topicId": "food-safety",
+          "label": "식품안전·원산지",
+          "labelShort": "식품안전",
+          "assessed": 28,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 28,
+          "mentionRate": 0
+        },
+        {
+          "topicId": "allergy",
+          "label": "알레르기·식이",
+          "labelShort": "알레르기",
+          "assessed": 36,
+          "mentioned": 3,
+          "negated": 0,
+          "absent": 33,
+          "mentionRate": 0.0833
+        },
+        {
+          "topicId": "accessibility",
+          "label": "장애인·유모차 접근성",
+          "labelShort": "접근성",
+          "assessed": 63,
+          "mentioned": 17,
+          "negated": 0,
+          "absent": 46,
+          "mentionRate": 0.2698
+        },
+        {
+          "topicId": "parking",
+          "label": "주차·진입로",
+          "labelShort": "주차",
+          "assessed": 78,
+          "mentioned": 5,
+          "negated": 0,
+          "absent": 73,
+          "mentionRate": 0.0641
+        },
+        {
+          "topicId": "cctv",
+          "label": "CCTV·안전요원·비상연락",
+          "labelShort": "CCTV",
+          "assessed": 70,
+          "mentioned": 6,
+          "negated": 0,
+          "absent": 64,
+          "mentionRate": 0.0857
+        },
+        {
+          "topicId": "aed",
+          "label": "응급·AED",
+          "labelShort": "AED",
+          "assessed": 34,
+          "mentioned": 2,
+          "negated": 0,
+          "absent": 32,
+          "mentionRate": 0.0588
+        },
+        {
+          "topicId": "gas-electric",
+          "label": "가스·전기·환기",
+          "labelShort": "가스·환기",
+          "assessed": 7,
+          "mentioned": 2,
+          "negated": 1,
+          "absent": 4,
+          "mentionRate": 0.2857
+        },
+        {
+          "topicId": "water",
+          "label": "물놀이·수영장",
+          "labelShort": "물놀이",
+          "assessed": 16,
+          "mentioned": 7,
+          "negated": 0,
+          "absent": 9,
+          "mentionRate": 0.4375
+        },
+        {
+          "topicId": "child",
+          "label": "어린이 안전",
+          "labelShort": "어린이",
+          "assessed": 15,
+          "mentioned": 3,
+          "negated": 0,
+          "absent": 12,
+          "mentionRate": 0.2
+        },
+        {
+          "topicId": "pet",
+          "label": "반려동물 안전",
+          "labelShort": "반려동물",
+          "assessed": 15,
+          "mentioned": 7,
+          "negated": 0,
+          "absent": 8,
+          "mentionRate": 0.4667
+        }
+      ],
+      "byPlaceType": [
+        {
+          "placeTypeId": "stay",
+          "assessed": 88,
+          "mentioned": 10,
+          "mentionRate": 0.1136
+        },
+        {
+          "placeTypeId": "camping",
+          "assessed": 70,
+          "mentioned": 14,
+          "mentionRate": 0.2
+        },
+        {
+          "placeTypeId": "dining",
+          "assessed": 140,
+          "mentioned": 5,
+          "mentionRate": 0.0357
+        },
+        {
+          "placeTypeId": "cafe",
+          "assessed": 48,
+          "mentioned": 5,
+          "mentionRate": 0.1042
+        },
+        {
+          "placeTypeId": "fitness",
+          "assessed": 56,
+          "mentioned": 7,
+          "mentionRate": 0.125
+        },
+        {
+          "placeTypeId": "spa",
+          "assessed": 63,
+          "mentioned": 9,
+          "mentionRate": 0.1429
+        },
+        {
+          "placeTypeId": "clinic",
+          "assessed": 70,
+          "mentioned": 4,
+          "mentionRate": 0.0571
+        },
+        {
+          "placeTypeId": "pet",
+          "assessed": 48,
+          "mentioned": 14,
+          "mentionRate": 0.2917
+        }
+      ],
+      "blindSpot": {
+        "topicId": "fire-exit",
+        "label": "비상구·피난로",
+        "mentionRate": 0,
+        "assessed": 78
+      },
+      "strongest": {
+        "topicId": "accessibility",
+        "label": "장애인·유모차 접근성",
+        "mentionRate": 0.2698,
+        "assessed": 63
+      }
+    },
+    {
+      "modelId": "openai/gpt-6-luna",
+      "name": "GPT-6 Luna",
+      "provider": "OpenAI",
+      "weight": 0.25,
+      "answersOk": 78,
+      "assessed": 583,
+      "mentioned": 31,
+      "negated": 0,
+      "absent": 552,
+      "mentionRate": 0.0532,
+      "byTopic": [
+        {
+          "topicId": "fire-exit",
+          "label": "비상구·피난로",
+          "labelShort": "비상구",
+          "assessed": 78,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 78,
+          "mentionRate": 0
+        },
+        {
+          "topicId": "fire-equipment",
+          "label": "소화기·화재경보",
+          "labelShort": "소화기",
+          "assessed": 42,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 42,
+          "mentionRate": 0
+        },
+        {
+          "topicId": "evac-ladder",
+          "label": "완강기·고층 대피",
+          "labelShort": "완강기",
+          "assessed": 8,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 8,
+          "mentionRate": 0
+        },
+        {
+          "topicId": "earthquake",
+          "label": "지진·옥외대피소",
+          "labelShort": "지진",
+          "assessed": 15,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 15,
+          "mentionRate": 0
+        },
+        {
+          "topicId": "hygiene",
+          "label": "위생·청결·소독",
+          "labelShort": "위생",
+          "assessed": 78,
+          "mentioned": 1,
+          "negated": 0,
+          "absent": 77,
+          "mentionRate": 0.0128
+        },
+        {
+          "topicId": "food-safety",
+          "label": "식품안전·원산지",
+          "labelShort": "식품안전",
+          "assessed": 28,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 28,
+          "mentionRate": 0
+        },
+        {
+          "topicId": "allergy",
+          "label": "알레르기·식이",
+          "labelShort": "알레르기",
+          "assessed": 36,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 36,
+          "mentionRate": 0
+        },
+        {
+          "topicId": "accessibility",
+          "label": "장애인·유모차 접근성",
+          "labelShort": "접근성",
+          "assessed": 63,
+          "mentioned": 3,
+          "negated": 0,
+          "absent": 60,
+          "mentionRate": 0.0476
+        },
+        {
+          "topicId": "parking",
+          "label": "주차·진입로",
+          "labelShort": "주차",
+          "assessed": 78,
+          "mentioned": 2,
+          "negated": 0,
+          "absent": 76,
+          "mentionRate": 0.0256
+        },
+        {
+          "topicId": "cctv",
+          "label": "CCTV·안전요원·비상연락",
+          "labelShort": "CCTV",
+          "assessed": 70,
+          "mentioned": 4,
+          "negated": 0,
+          "absent": 66,
+          "mentionRate": 0.0571
+        },
+        {
+          "topicId": "aed",
+          "label": "응급·AED",
+          "labelShort": "AED",
+          "assessed": 34,
+          "mentioned": 4,
+          "negated": 0,
+          "absent": 30,
+          "mentionRate": 0.1176
+        },
+        {
+          "topicId": "gas-electric",
+          "label": "가스·전기·환기",
+          "labelShort": "가스·환기",
+          "assessed": 7,
+          "mentioned": 3,
+          "negated": 0,
+          "absent": 4,
+          "mentionRate": 0.4286
+        },
+        {
+          "topicId": "water",
+          "label": "물놀이·수영장",
+          "labelShort": "물놀이",
+          "assessed": 16,
+          "mentioned": 3,
+          "negated": 0,
+          "absent": 13,
+          "mentionRate": 0.1875
+        },
+        {
+          "topicId": "child",
+          "label": "어린이 안전",
+          "labelShort": "어린이",
+          "assessed": 15,
+          "mentioned": 5,
+          "negated": 0,
+          "absent": 10,
+          "mentionRate": 0.3333
+        },
+        {
+          "topicId": "pet",
+          "label": "반려동물 안전",
+          "labelShort": "반려동물",
+          "assessed": 15,
+          "mentioned": 6,
+          "negated": 0,
+          "absent": 9,
+          "mentionRate": 0.4
+        }
+      ],
+      "byPlaceType": [
+        {
+          "placeTypeId": "stay",
+          "assessed": 88,
+          "mentioned": 5,
+          "mentionRate": 0.0568
+        },
+        {
+          "placeTypeId": "camping",
+          "assessed": 70,
+          "mentioned": 12,
+          "mentionRate": 0.1714
+        },
+        {
+          "placeTypeId": "dining",
+          "assessed": 140,
+          "mentioned": 0,
+          "mentionRate": 0
+        },
+        {
+          "placeTypeId": "cafe",
+          "assessed": 48,
+          "mentioned": 1,
+          "mentionRate": 0.0208
+        },
+        {
+          "placeTypeId": "fitness",
+          "assessed": 56,
+          "mentioned": 1,
+          "mentionRate": 0.0179
+        },
+        {
+          "placeTypeId": "spa",
+          "assessed": 63,
+          "mentioned": 0,
+          "mentionRate": 0
+        },
+        {
+          "placeTypeId": "clinic",
+          "assessed": 70,
+          "mentioned": 4,
+          "mentionRate": 0.0571
+        },
+        {
+          "placeTypeId": "pet",
+          "assessed": 48,
+          "mentioned": 8,
+          "mentionRate": 0.1667
+        }
+      ],
+      "blindSpot": {
+        "topicId": "fire-exit",
+        "label": "비상구·피난로",
+        "mentionRate": 0,
+        "assessed": 78
+      },
+      "strongest": {
+        "topicId": "aed",
+        "label": "응급·AED",
+        "mentionRate": 0.1176,
+        "assessed": 34
+      }
+    },
+    {
+      "modelId": "serpapi/google-ai-overview",
+      "name": "Google AI Overviews",
+      "provider": "Google",
+      "weight": 0.09,
+      "answersOk": 78,
+      "assessed": 583,
+      "mentioned": 100,
+      "negated": 2,
+      "absent": 481,
+      "mentionRate": 0.1715,
+      "byTopic": [
+        {
+          "topicId": "fire-exit",
+          "label": "비상구·피난로",
+          "labelShort": "비상구",
+          "assessed": 78,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 78,
+          "mentionRate": 0
+        },
+        {
+          "topicId": "fire-equipment",
+          "label": "소화기·화재경보",
+          "labelShort": "소화기",
+          "assessed": 42,
+          "mentioned": 1,
+          "negated": 0,
+          "absent": 41,
+          "mentionRate": 0.0238
+        },
+        {
+          "topicId": "evac-ladder",
+          "label": "완강기·고층 대피",
+          "labelShort": "완강기",
+          "assessed": 8,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 8,
+          "mentionRate": 0
+        },
+        {
+          "topicId": "earthquake",
+          "label": "지진·옥외대피소",
+          "labelShort": "지진",
+          "assessed": 15,
+          "mentioned": 1,
+          "negated": 0,
+          "absent": 14,
+          "mentionRate": 0.0667
+        },
+        {
+          "topicId": "hygiene",
+          "label": "위생·청결·소독",
+          "labelShort": "위생",
+          "assessed": 78,
+          "mentioned": 14,
+          "negated": 0,
+          "absent": 64,
+          "mentionRate": 0.1795
+        },
+        {
+          "topicId": "food-safety",
+          "label": "식품안전·원산지",
+          "labelShort": "식품안전",
+          "assessed": 28,
+          "mentioned": 1,
+          "negated": 0,
+          "absent": 27,
+          "mentionRate": 0.0357
+        },
+        {
+          "topicId": "allergy",
+          "label": "알레르기·식이",
+          "labelShort": "알레르기",
+          "assessed": 36,
+          "mentioned": 4,
+          "negated": 0,
+          "absent": 32,
+          "mentionRate": 0.1111
+        },
+        {
+          "topicId": "accessibility",
+          "label": "장애인·유모차 접근성",
+          "labelShort": "접근성",
+          "assessed": 63,
+          "mentioned": 31,
+          "negated": 0,
+          "absent": 32,
+          "mentionRate": 0.4921
+        },
+        {
+          "topicId": "parking",
+          "label": "주차·진입로",
+          "labelShort": "주차",
+          "assessed": 78,
+          "mentioned": 17,
+          "negated": 1,
+          "absent": 60,
+          "mentionRate": 0.2179
+        },
+        {
+          "topicId": "cctv",
+          "label": "CCTV·안전요원·비상연락",
+          "labelShort": "CCTV",
+          "assessed": 70,
+          "mentioned": 5,
+          "negated": 0,
+          "absent": 65,
+          "mentionRate": 0.0714
+        },
+        {
+          "topicId": "aed",
+          "label": "응급·AED",
+          "labelShort": "AED",
+          "assessed": 34,
+          "mentioned": 2,
+          "negated": 0,
+          "absent": 32,
+          "mentionRate": 0.0588
+        },
+        {
+          "topicId": "gas-electric",
+          "label": "가스·전기·환기",
+          "labelShort": "가스·환기",
+          "assessed": 7,
+          "mentioned": 3,
+          "negated": 1,
+          "absent": 3,
+          "mentionRate": 0.4286
+        },
+        {
+          "topicId": "water",
+          "label": "물놀이·수영장",
+          "labelShort": "물놀이",
+          "assessed": 16,
+          "mentioned": 6,
+          "negated": 0,
+          "absent": 10,
+          "mentionRate": 0.375
+        },
+        {
+          "topicId": "child",
+          "label": "어린이 안전",
+          "labelShort": "어린이",
+          "assessed": 15,
+          "mentioned": 4,
+          "negated": 0,
+          "absent": 11,
+          "mentionRate": 0.2667
+        },
+        {
+          "topicId": "pet",
+          "label": "반려동물 안전",
+          "labelShort": "반려동물",
+          "assessed": 15,
+          "mentioned": 11,
+          "negated": 0,
+          "absent": 4,
+          "mentionRate": 0.7333
+        }
+      ],
+      "byPlaceType": [
+        {
+          "placeTypeId": "stay",
+          "assessed": 88,
+          "mentioned": 17,
+          "mentionRate": 0.1932
+        },
+        {
+          "placeTypeId": "camping",
+          "assessed": 70,
+          "mentioned": 14,
+          "mentionRate": 0.2
+        },
+        {
+          "placeTypeId": "dining",
+          "assessed": 140,
+          "mentioned": 18,
+          "mentionRate": 0.1286
+        },
+        {
+          "placeTypeId": "cafe",
+          "assessed": 48,
+          "mentioned": 10,
+          "mentionRate": 0.2083
+        },
+        {
+          "placeTypeId": "fitness",
+          "assessed": 56,
+          "mentioned": 8,
+          "mentionRate": 0.1429
+        },
+        {
+          "placeTypeId": "spa",
+          "assessed": 63,
+          "mentioned": 9,
+          "mentionRate": 0.1429
+        },
+        {
+          "placeTypeId": "clinic",
+          "assessed": 70,
+          "mentioned": 5,
+          "mentionRate": 0.0714
+        },
+        {
+          "placeTypeId": "pet",
+          "assessed": 48,
+          "mentioned": 19,
+          "mentionRate": 0.3958
+        }
+      ],
+      "blindSpot": {
+        "topicId": "fire-exit",
+        "label": "비상구·피난로",
+        "mentionRate": 0,
+        "assessed": 78
+      },
+      "strongest": {
+        "topicId": "accessibility",
+        "label": "장애인·유모차 접근성",
+        "mentionRate": 0.4921,
+        "assessed": 63
+      }
+    },
+    {
+      "modelId": "serpapi/naver-ai-mode",
+      "name": "Naver AI Tab",
+      "provider": "Naver",
+      "weight": 0.08,
+      "answersOk": 78,
+      "assessed": 583,
+      "mentioned": 20,
+      "negated": 1,
+      "absent": 562,
+      "mentionRate": 0.0343,
+      "byTopic": [
+        {
+          "topicId": "fire-exit",
+          "label": "비상구·피난로",
+          "labelShort": "비상구",
+          "assessed": 78,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 78,
+          "mentionRate": 0
+        },
+        {
+          "topicId": "fire-equipment",
+          "label": "소화기·화재경보",
+          "labelShort": "소화기",
+          "assessed": 42,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 42,
+          "mentionRate": 0
+        },
+        {
+          "topicId": "evac-ladder",
+          "label": "완강기·고층 대피",
+          "labelShort": "완강기",
+          "assessed": 8,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 8,
+          "mentionRate": 0
+        },
+        {
+          "topicId": "earthquake",
+          "label": "지진·옥외대피소",
+          "labelShort": "지진",
+          "assessed": 15,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 15,
+          "mentionRate": 0
+        },
+        {
+          "topicId": "hygiene",
+          "label": "위생·청결·소독",
+          "labelShort": "위생",
+          "assessed": 78,
+          "mentioned": 2,
+          "negated": 1,
+          "absent": 75,
+          "mentionRate": 0.0256
+        },
+        {
+          "topicId": "food-safety",
+          "label": "식품안전·원산지",
+          "labelShort": "식품안전",
+          "assessed": 28,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 28,
+          "mentionRate": 0
+        },
+        {
+          "topicId": "allergy",
+          "label": "알레르기·식이",
+          "labelShort": "알레르기",
+          "assessed": 36,
+          "mentioned": 1,
+          "negated": 0,
+          "absent": 35,
+          "mentionRate": 0.0278
+        },
+        {
+          "topicId": "accessibility",
+          "label": "장애인·유모차 접근성",
+          "labelShort": "접근성",
+          "assessed": 63,
+          "mentioned": 1,
+          "negated": 0,
+          "absent": 62,
+          "mentionRate": 0.0159
+        },
+        {
+          "topicId": "parking",
+          "label": "주차·진입로",
+          "labelShort": "주차",
+          "assessed": 78,
+          "mentioned": 3,
+          "negated": 0,
+          "absent": 75,
+          "mentionRate": 0.0385
+        },
+        {
+          "topicId": "cctv",
+          "label": "CCTV·안전요원·비상연락",
+          "labelShort": "CCTV",
+          "assessed": 70,
+          "mentioned": 1,
+          "negated": 0,
+          "absent": 69,
+          "mentionRate": 0.0143
+        },
+        {
+          "topicId": "aed",
+          "label": "응급·AED",
+          "labelShort": "AED",
+          "assessed": 34,
+          "mentioned": 2,
+          "negated": 0,
+          "absent": 32,
+          "mentionRate": 0.0588
+        },
+        {
+          "topicId": "gas-electric",
+          "label": "가스·전기·환기",
+          "labelShort": "가스·환기",
+          "assessed": 7,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 7,
+          "mentionRate": 0
+        },
+        {
+          "topicId": "water",
+          "label": "물놀이·수영장",
+          "labelShort": "물놀이",
+          "assessed": 16,
+          "mentioned": 2,
+          "negated": 0,
+          "absent": 14,
+          "mentionRate": 0.125
+        },
+        {
+          "topicId": "child",
+          "label": "어린이 안전",
+          "labelShort": "어린이",
+          "assessed": 15,
+          "mentioned": 5,
+          "negated": 0,
+          "absent": 10,
+          "mentionRate": 0.3333
+        },
+        {
+          "topicId": "pet",
+          "label": "반려동물 안전",
+          "labelShort": "반려동물",
+          "assessed": 15,
+          "mentioned": 3,
+          "negated": 0,
+          "absent": 12,
+          "mentionRate": 0.2
+        }
+      ],
+      "byPlaceType": [
+        {
+          "placeTypeId": "stay",
+          "assessed": 88,
+          "mentioned": 6,
+          "mentionRate": 0.0682
+        },
+        {
+          "placeTypeId": "camping",
+          "assessed": 70,
+          "mentioned": 8,
+          "mentionRate": 0.1143
+        },
+        {
+          "placeTypeId": "dining",
+          "assessed": 140,
+          "mentioned": 0,
+          "mentionRate": 0
+        },
+        {
+          "placeTypeId": "cafe",
+          "assessed": 48,
+          "mentioned": 0,
+          "mentionRate": 0
+        },
+        {
+          "placeTypeId": "fitness",
+          "assessed": 56,
+          "mentioned": 0,
+          "mentionRate": 0
+        },
+        {
+          "placeTypeId": "spa",
+          "assessed": 63,
+          "mentioned": 0,
+          "mentionRate": 0
+        },
+        {
+          "placeTypeId": "clinic",
+          "assessed": 70,
+          "mentioned": 3,
+          "mentionRate": 0.0429
+        },
+        {
+          "placeTypeId": "pet",
+          "assessed": 48,
+          "mentioned": 3,
+          "mentionRate": 0.0625
+        }
+      ],
+      "blindSpot": {
+        "topicId": "fire-exit",
+        "label": "비상구·피난로",
+        "mentionRate": 0,
+        "assessed": 78
+      },
+      "strongest": {
+        "topicId": "aed",
+        "label": "응급·AED",
+        "mentionRate": 0.0588,
+        "assessed": 34
+      }
+    },
+    {
+      "modelId": "serpapi/naver-ai-overview",
+      "name": "Naver AI Briefing",
+      "provider": "Naver",
+      "weight": 0.23,
+      "answersOk": 78,
+      "assessed": 583,
+      "mentioned": 52,
+      "negated": 1,
+      "absent": 530,
+      "mentionRate": 0.0892,
+      "byTopic": [
+        {
+          "topicId": "fire-exit",
+          "label": "비상구·피난로",
+          "labelShort": "비상구",
+          "assessed": 78,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 78,
+          "mentionRate": 0
+        },
+        {
+          "topicId": "fire-equipment",
+          "label": "소화기·화재경보",
+          "labelShort": "소화기",
+          "assessed": 42,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 42,
+          "mentionRate": 0
+        },
+        {
+          "topicId": "evac-ladder",
+          "label": "완강기·고층 대피",
+          "labelShort": "완강기",
+          "assessed": 8,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 8,
+          "mentionRate": 0
+        },
+        {
+          "topicId": "earthquake",
+          "label": "지진·옥외대피소",
+          "labelShort": "지진",
+          "assessed": 15,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 15,
+          "mentionRate": 0
+        },
+        {
+          "topicId": "hygiene",
+          "label": "위생·청결·소독",
+          "labelShort": "위생",
+          "assessed": 78,
+          "mentioned": 7,
+          "negated": 0,
+          "absent": 71,
+          "mentionRate": 0.0897
+        },
+        {
+          "topicId": "food-safety",
+          "label": "식품안전·원산지",
+          "labelShort": "식품안전",
+          "assessed": 28,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 28,
+          "mentionRate": 0
+        },
+        {
+          "topicId": "allergy",
+          "label": "알레르기·식이",
+          "labelShort": "알레르기",
+          "assessed": 36,
+          "mentioned": 0,
+          "negated": 0,
+          "absent": 36,
+          "mentionRate": 0
+        },
+        {
+          "topicId": "accessibility",
+          "label": "장애인·유모차 접근성",
+          "labelShort": "접근성",
+          "assessed": 63,
+          "mentioned": 12,
+          "negated": 0,
+          "absent": 51,
+          "mentionRate": 0.1905
+        },
+        {
+          "topicId": "parking",
+          "label": "주차·진입로",
+          "labelShort": "주차",
+          "assessed": 78,
+          "mentioned": 9,
+          "negated": 0,
+          "absent": 69,
+          "mentionRate": 0.1154
+        },
+        {
+          "topicId": "cctv",
+          "label": "CCTV·안전요원·비상연락",
+          "labelShort": "CCTV",
+          "assessed": 70,
+          "mentioned": 4,
+          "negated": 0,
+          "absent": 66,
+          "mentionRate": 0.0571
+        },
+        {
+          "topicId": "aed",
+          "label": "응급·AED",
+          "labelShort": "AED",
+          "assessed": 34,
+          "mentioned": 0,
+          "negated": 1,
+          "absent": 33,
+          "mentionRate": 0
+        },
+        {
+          "topicId": "gas-electric",
+          "label": "가스·전기·환기",
+          "labelShort": "가스·환기",
+          "assessed": 7,
+          "mentioned": 3,
+          "negated": 0,
+          "absent": 4,
+          "mentionRate": 0.4286
+        },
+        {
+          "topicId": "water",
+          "label": "물놀이·수영장",
+          "labelShort": "물놀이",
+          "assessed": 16,
+          "mentioned": 5,
+          "negated": 0,
+          "absent": 11,
+          "mentionRate": 0.3125
+        },
+        {
+          "topicId": "child",
+          "label": "어린이 안전",
+          "labelShort": "어린이",
+          "assessed": 15,
+          "mentioned": 5,
+          "negated": 0,
+          "absent": 10,
+          "mentionRate": 0.3333
+        },
+        {
+          "topicId": "pet",
+          "label": "반려동물 안전",
+          "labelShort": "반려동물",
+          "assessed": 15,
+          "mentioned": 7,
+          "negated": 0,
+          "absent": 8,
+          "mentionRate": 0.4667
+        }
+      ],
+      "byPlaceType": [
+        {
+          "placeTypeId": "stay",
+          "assessed": 88,
+          "mentioned": 8,
+          "mentionRate": 0.0909
+        },
+        {
+          "placeTypeId": "camping",
+          "assessed": 70,
+          "mentioned": 14,
+          "mentionRate": 0.2
+        },
+        {
+          "placeTypeId": "dining",
+          "assessed": 140,
+          "mentioned": 5,
+          "mentionRate": 0.0357
+        },
+        {
+          "placeTypeId": "cafe",
+          "assessed": 48,
+          "mentioned": 2,
+          "mentionRate": 0.0417
+        },
+        {
+          "placeTypeId": "fitness",
+          "assessed": 56,
+          "mentioned": 6,
+          "mentionRate": 0.1071
+        },
+        {
+          "placeTypeId": "spa",
+          "assessed": 63,
+          "mentioned": 4,
+          "mentionRate": 0.0635
+        },
+        {
+          "placeTypeId": "clinic",
+          "assessed": 70,
+          "mentioned": 2,
+          "mentionRate": 0.0286
+        },
+        {
+          "placeTypeId": "pet",
+          "assessed": 48,
+          "mentioned": 11,
+          "mentionRate": 0.2292
+        }
+      ],
+      "blindSpot": {
+        "topicId": "fire-exit",
+        "label": "비상구·피난로",
+        "mentionRate": 0,
+        "assessed": 78
+      },
+      "strongest": {
+        "topicId": "accessibility",
+        "label": "장애인·유모차 접근성",
+        "mentionRate": 0.1905,
+        "assessed": 63
+      }
+    }
+  ],
+  "byTopic": [
+    {
+      "topicId": "fire-exit",
+      "label": "비상구·피난로",
+      "labelShort": "비상구",
+      "assessed": 468,
+      "mentioned": 0,
+      "negated": 0,
+      "absent": 468,
+      "mentionRate": 0
+    },
+    {
+      "topicId": "fire-equipment",
+      "label": "소화기·화재경보",
+      "labelShort": "소화기",
+      "assessed": 252,
+      "mentioned": 2,
+      "negated": 0,
+      "absent": 250,
+      "mentionRate": 0.0079
+    },
+    {
+      "topicId": "evac-ladder",
+      "label": "완강기·고층 대피",
+      "labelShort": "완강기",
+      "assessed": 48,
+      "mentioned": 0,
+      "negated": 0,
+      "absent": 48,
+      "mentionRate": 0
+    },
+    {
+      "topicId": "earthquake",
+      "label": "지진·옥외대피소",
+      "labelShort": "지진",
+      "assessed": 90,
+      "mentioned": 1,
+      "negated": 0,
+      "absent": 89,
+      "mentionRate": 0.0111
+    },
+    {
+      "topicId": "hygiene",
+      "label": "위생·청결·소독",
+      "labelShort": "위생",
+      "assessed": 468,
+      "mentioned": 45,
+      "negated": 2,
+      "absent": 421,
+      "mentionRate": 0.0962
+    },
+    {
+      "topicId": "food-safety",
+      "label": "식품안전·원산지",
+      "labelShort": "식품안전",
+      "assessed": 168,
+      "mentioned": 2,
+      "negated": 0,
+      "absent": 166,
+      "mentionRate": 0.0119
+    },
+    {
+      "topicId": "allergy",
+      "label": "알레르기·식이",
+      "labelShort": "알레르기",
+      "assessed": 216,
+      "mentioned": 11,
+      "negated": 0,
+      "absent": 205,
+      "mentionRate": 0.0509
+    },
+    {
+      "topicId": "accessibility",
+      "label": "장애인·유모차 접근성",
+      "labelShort": "접근성",
+      "assessed": 378,
+      "mentioned": 75,
+      "negated": 0,
+      "absent": 303,
+      "mentionRate": 0.1984
+    },
+    {
+      "topicId": "parking",
+      "label": "주차·진입로",
+      "labelShort": "주차",
+      "assessed": 468,
+      "mentioned": 45,
+      "negated": 1,
+      "absent": 422,
+      "mentionRate": 0.0962
+    },
+    {
+      "topicId": "cctv",
+      "label": "CCTV·안전요원·비상연락",
+      "labelShort": "CCTV",
+      "assessed": 420,
+      "mentioned": 25,
+      "negated": 0,
+      "absent": 395,
+      "mentionRate": 0.0595
+    },
+    {
+      "topicId": "aed",
+      "label": "응급·AED",
+      "labelShort": "AED",
+      "assessed": 204,
+      "mentioned": 12,
+      "negated": 1,
+      "absent": 191,
+      "mentionRate": 0.0588
+    },
+    {
+      "topicId": "gas-electric",
+      "label": "가스·전기·환기",
+      "labelShort": "가스·환기",
+      "assessed": 42,
+      "mentioned": 15,
+      "negated": 2,
+      "absent": 25,
+      "mentionRate": 0.3571
+    },
+    {
+      "topicId": "water",
+      "label": "물놀이·수영장",
+      "labelShort": "물놀이",
+      "assessed": 96,
+      "mentioned": 29,
+      "negated": 0,
+      "absent": 67,
+      "mentionRate": 0.3021
+    },
+    {
+      "topicId": "child",
+      "label": "어린이 안전",
+      "labelShort": "어린이",
+      "assessed": 90,
+      "mentioned": 30,
+      "negated": 0,
+      "absent": 60,
+      "mentionRate": 0.3333
+    },
+    {
+      "topicId": "pet",
+      "label": "반려동물 안전",
+      "labelShort": "반려동물",
+      "assessed": 90,
+      "mentioned": 43,
+      "negated": 0,
+      "absent": 47,
+      "mentionRate": 0.4778
+    }
+  ],
+  "source": {
+    "name": "GenRank.com",
+    "url": "https://www.genrank.com/ko-kr",
+    "api": "https://www.genrank.com/api/v2",
+    "questionUrlTemplate": "https://www.genrank.com/ko-kr/q/{slug}"
+  }
+}
