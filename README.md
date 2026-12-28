@@ -24,6 +24,22 @@ GenRank.com API v2가 모은 AI 패널(한국어 지수 현재 6곳 — `/models
 
 ---
 
+## 빠른 시작 (로컬 실행 · 호출 경로)
+
+```bash
+git clone https://github.com/ideapt/checkout-safety.git && cd checkout-safety
+npm install
+echo "GENRANK_API_KEY=grk_…" > .env.local   # 서버 전용 키 (커밋 금지, .gitignore 제외)
+npm test                                   # 44 tests pass
+npm run build && npm start                 # http://localhost:3100 (또는 Vercel 배포)
+```
+
+- 호출하는 GenRank.com API v2 경로 — 모두 GET, `Authorization: Bearer $GENRANK_API_KEY`, `language=ko` (`src/lib/genrank.ts`, ETag·주간 TTL 캐시 `src/lib/cache.ts`):
+  `/categories` · `/categories/{key}` · `/categories/{key}/questions` · `/categories/{key}/rankings` · `/questions/{slug}/results` · `/questions/results` · `/regions` · `/entities/{slug}/overview` · `/entities/search` · `/runs` · `/models` · `/methodology`
+- 빈 결과·오류 안내: 검색 0건(`/search`), 질문이 없는 유형(`/c/{key}`), 지역 질문이 없는 지역(`/r/{region}`)을 각 화면에서 문장으로 알리고, API 오류(401·403·404·429·503·시간 초과)는 `ErrorPanel`(`src/components/ui.tsx`)로 원인과 다음 행동을 보여 줍니다. 키가 없을 때만 예시 프리뷰로 동작합니다.
+
+---
+
 ## 지금 상태 (2026-12-28 — 실데이터 연결 + 빠른 점검표·설명서 추가)
 
 - **`GENRANK_API_KEY` 연결됨.** GenRank.com API v2 실데이터로 홈·유형·점검표·장소·지역·찾기·리포트 화면이 모두 동작합니다.
