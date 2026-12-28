@@ -7,10 +7,20 @@
 
 import { TOPIC_BY_ID } from './safety-gap.ts'
 import { placeTypeById } from './place-types.ts'
+import { standardsForTopic } from './safety-standards.ts'
 import type { SafetyReportSnapshot } from './safety-report.ts'
 
 export type QuickAnswer = 'y' | 'n'
 export type QuickAnswers = Record<string, QuickAnswer>
+
+/** 항목 아래 ‘AI N/M 언급’을 누르면(또는 데스크톱에서 올리면) 보여 줄 짧은 공공 기준 */
+export type QuickBasis = {
+  title: string
+  authority: string
+  requirement: string
+  sourceName: string
+  url: string
+}
 
 export type QuickItem = {
   id: string
@@ -23,6 +33,25 @@ export type QuickItem = {
   /** 이 장소 유형의 AI 답변 수와, 그중 이 항목을 말한 답변 수 */
   answers: number
   mentioned: number
+  /** 이 항목을 확인해야 하는 공공 기준 한 줄. 기준이 없으면 null */
+  basis: QuickBasis | null
+}
+
+/** 기준 문장에서 첫 문장만 짧게 잘라 툴팁에 쓴다. 숫자 사이의 마침표(2026. 3. 1. 처럼)에서는 끊지 않는다. */
+export function shortBasis(text: string, max = 120): string {
+  let end = -1
+  for (let i = 0; i < text.length; i++) {
+    if (text[i] !== '.') continue
+    const prev = i > 0 ? text[i - 1] : ''
+    const next = i + 1 < text.length ? text[i + 1] : ''
+    if (/\d/.test(prev)) continue
+    if (next === '' || /\s/.test(next)) {
+      end = i + 1
+      break
+    }
+  }
+  const first = (end > 0 ? text.slice(0, end) : text).trim()
+  return first.length > max ? `${first.slice(0, max - 1).trimEnd()}…` : first
 }
 
 /** 항목별 [이름, 질문, '아니요'일 때 할 일] */
@@ -53,6 +82,7 @@ export function quickItems(snapshot: SafetyReportSnapshot, placeTypeId: string):
     .map((id) => {
       const stat = row.byTopic.find((t) => t.topicId === id)
       const copy = QUICK_COPY[id]
+      const std = standardsForTopic(id)[0]
       return {
         id,
         label: copy?.[0] ?? TOPIC_BY_ID[id].label,
@@ -60,6 +90,15 @@ export function quickItems(snapshot: SafetyReportSnapshot, placeTypeId: string):
         tip: copy?.[2] ?? '',
         answers: stat?.assessed ?? 0,
         mentioned: stat?.mentioned ?? 0,
+        basis: std
+          ? {
+              title: std.title,
+              authority: std.authority,
+              requirement: shortBasis(std.requirement),
+              sourceName: std.sourceName,
+              url: std.url,
+            }
+          : null,
       }
     })
     .sort((a, b) => a.mentioned / (a.answers || 1) - b.mentioned / (b.answers || 1))

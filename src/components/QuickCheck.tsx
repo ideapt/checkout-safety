@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { TopicIcon } from './Icons'
+import { Icon, TopicIcon } from './Icons'
 import {
   decodeAnswers, encodeAnswers, hasAnsweredBeyondTop, quickMessage, quickResult, restItems, scopedItems,
   topItems, unanswered,
@@ -35,6 +35,7 @@ export function QuickCheck({ placeId, placeLabel, items }: { placeId: string; pl
   const [mode, setMode] = useState<'text' | 'call'>('text')
   const [big, setBig] = useState(false)
   const [expanded, setExpanded] = useState(false)
+  const [openTip, setOpenTip] = useState<string | null>(null)
   const [note, setNote] = useState('')
   const [undo, setUndo] = useState<QuickAnswers | null>(null)
   const preview = useRef<HTMLTextAreaElement>(null)
@@ -71,6 +72,7 @@ export function QuickCheck({ placeId, placeLabel, items }: { placeId: string; pl
     const next = { ...answers }
     if (next[id] === value) delete next[id]
     else next[id] = value
+    setOpenTip(null)
     update(next)
   }
 
@@ -134,7 +136,34 @@ export function QuickCheck({ placeId, placeLabel, items }: { placeId: string; pl
           <TopicIcon id={item.id} size={24} />
           <span>{item.ask}</span>
         </h2>
-        <p className="quick-badge">AI {item.mentioned}/{item.answers} 언급</p>
+        <div className="quick-basis">
+          <button
+            type="button"
+            className="quick-badge quick-basis-trigger"
+            aria-expanded={openTip === item.id}
+            aria-controls={`quick-basis-${item.id}`}
+            aria-label={`${item.label}: AI 언급 ${item.mentioned}/${item.answers} — 공공 기준 보기`}
+            onClick={() => setOpenTip(openTip === item.id ? null : item.id)}
+            onKeyDown={(e) => {
+              if (e.key === 'Escape') setOpenTip(null)
+            }}
+          >
+            <span>
+              AI {item.mentioned}/{item.answers} 언급
+            </span>
+            <Icon name="info" size={14} />
+          </button>
+          {item.basis ? (
+            <div className="quick-basis-pop" id={`quick-basis-${item.id}`}>
+              <p className="quick-basis-title">{item.basis.title}</p>
+              <p className="quick-basis-req">{item.basis.requirement}</p>
+              <p className="quick-basis-authority">{item.basis.authority}</p>
+              <a className="quick-basis-src" href={item.basis.url} target="_blank" rel="noopener noreferrer">
+                {item.basis.sourceName} 원문 <Icon name="arrow-up-right" size={11} />
+              </a>
+            </div>
+          ) : null}
+        </div>
         <div className="quick-yn">
           <button
             type="button"

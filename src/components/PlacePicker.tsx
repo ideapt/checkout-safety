@@ -13,7 +13,7 @@ export function PlacePicker({ current, variant = 'grid' }: { current?: string; v
     <nav className={`place-picker place-picker-${variant}`} aria-label="점검할 장소 고르기">
       {PLACE_TYPES.map((p) => (
         <Link key={p.id} href={`/quick/${p.id}`} aria-current={p.id === current ? 'page' : undefined}>
-          <PlaceTypeIcon id={p.id} size={pills ? 20 : 28} />
+          <PlaceTypeIcon id={p.id} size={pills ? 18 : 28} />
           <span>{p.label.split(/[·\s]/)[0]}</span>
         </Link>
       ))}

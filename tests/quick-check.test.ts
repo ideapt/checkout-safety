@@ -5,7 +5,7 @@ import { PLACE_TYPES } from '../src/lib/place-types.ts'
 import { SAFETY_TOPICS } from '../src/lib/safety-gap.ts'
 import {
   QUICK_COPY, QUICK_TOP_COUNT, decodeAnswers, encodeAnswers, hasAnsweredBeyondTop, quickItems, quickMessage,
-  quickResult, restItems, scopedItems, topItems,
+  quickResult, restItems, scopedItems, shortBasis, topItems,
 } from '../src/lib/quick-check.ts'
 import type { SafetyReportSnapshot } from '../src/lib/safety-report.ts'
 
@@ -92,4 +92,24 @@ test('v4: 접힌 기본 화면의 문의 글은 상위 3개 중 비워 둔 항�
   const expanded = quickMessage(scopedItems(items, true), answered, 'text')
   assert.equal(expanded.match(/^\d+\. /gm)?.length, items.length - 1)
   assert.ok(expanded.includes(items[4].ask))
+})
+
+test('v4: 모든 빠른 점검 항목에 짧은 공공 기준(근거)이 붙는다', () => {
+  for (const p of PLACE_TYPES) {
+    for (const item of quickItems(snapshot, p.id)) {
+      assert.ok(item.basis, item.id)
+      assert.ok(item.basis.title.length > 0, item.id)
+      assert.ok(item.basis.authority.length > 0, item.id)
+      assert.ok(item.basis.requirement.length > 0 && item.basis.requirement.length <= 120, item.id)
+      assert.ok(item.basis.sourceName.length > 0, item.id)
+      assert.match(item.basis.url, /^https?:\/\//, item.id)
+    }
+  }
+})
+
+test('v4: 기준 문장은 첫 문장만 쓰고 숫자 사이 마침표에서는 끊지 않는다', () => {
+  assert.equal(shortBasis('(2026. 3. 1. 시행). 표 2.1.1의 기준이다. 다음 문장.'), '(2026. 3. 1. 시행).')
+  assert.equal(shortBasis('짧은 기준.'), '짧은 기준.')
+  assert.equal(shortBasis('가'.repeat(140)).length, 120)
+  assert.ok(shortBasis('가'.repeat(140)).endsWith('…'))
 })

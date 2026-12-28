@@ -206,38 +206,48 @@ export default async function CheckPage({ params, searchParams }: Props) {
                       {topic.check}
                     </div>
 
-                    {shown.length > 0 ? (
-                      <div className="ledger-evidence">
-                        {shown.map((e, i) => (
-                          <p className="evidence-item" key={`${e.modelId}-${i}`}>
-                            <span className="evidence-model">
-                              {e.modelName} · {stateLabel(e.state)}
-                            </span>
-                            “{e.snippet}”
-                          </p>
-                        ))}
-                        {ev.length > shown.length ? (
-                          <p className="evidence-item muted">그 밖에 {ev.length - shown.length}개 답변에서 언급</p>
-                        ) : null}
-                      </div>
-                    ) : state === 'absent' ? (
+                    {shown.length === 0 && state === 'absent' ? (
                       <p className="ledger-empty">AI 답변 어디에도 이 항목은 나오지 않았습니다.</p>
-                    ) : state === 'negated' ? (
+                    ) : shown.length === 0 && state === 'negated' ? (
                       <p className="ledger-empty">부정적인 표현으로만 나왔습니다. 현장에서 직접 확인하세요.</p>
                     ) : null}
 
-                    {standards.length > 0 ? (
-                      <p className="ledger-standard">
-                        <strong>근거</strong> {standards.map((s, i) => (
-                          <span key={s.id}>
-                            {i > 0 ? ' / ' : ''}
-                            {s.title} — {s.authority}{' '}
-                            <a href={s.url} target="_blank" rel="noopener noreferrer">
-                              원문 <Icon name="arrow-up-right" size={11} />
-                            </a>
-                          </span>
-                        ))}
-                      </p>
+                    {shown.length > 0 || standards.length > 0 ? (
+                      <details className="ledger-more">
+                        <summary>
+                          근거·원문 보기{ev.length > 0 ? ` (AI가 말한 문장 ${ev.length})` : ''}
+                        </summary>
+                        <div className="ledger-more-body">
+                          {shown.length > 0 ? (
+                            <div className="ledger-evidence">
+                              {shown.map((e, i) => (
+                                <p className="evidence-item" key={`${e.modelId}-${i}`}>
+                                  <span className="evidence-model">
+                                    {e.modelName} · {stateLabel(e.state)}
+                                  </span>
+                                  “{e.snippet}”
+                                </p>
+                              ))}
+                              {ev.length > shown.length ? (
+                                <p className="evidence-item muted">그 밖에 {ev.length - shown.length}개 답변에서 언급</p>
+                              ) : null}
+                            </div>
+                          ) : null}
+                          {standards.length > 0 ? (
+                            <p className="ledger-standard">
+                              <strong>근거</strong> {standards.map((s, i) => (
+                                <span key={s.id}>
+                                  {i > 0 ? ' / ' : ''}
+                                  {s.title} — {s.authority}{' '}
+                                  <a href={s.url} target="_blank" rel="noopener noreferrer">
+                                    원문 <Icon name="arrow-up-right" size={11} />
+                                  </a>
+                                </span>
+                              ))}
+                            </p>
+                          ) : null}
+                        </div>
+                      </details>
                     ) : null}
                   </div>
                 </li>
@@ -330,7 +340,12 @@ export default async function CheckPage({ params, searchParams }: Props) {
             {summarizeGap(report, view.topics.length)} · 체크 상태는 이 브라우저의 localStorage에만 저장되며 서버로 보내지
             않습니다.
           </p>
-          <VerifyLinks placeTypeId={view.placeTypeId} />
+          <details className="verify-fold">
+            <summary>공개 정보로 직접 확인하기</summary>
+            <div className="verify-fold-body">
+              <VerifyLinks placeTypeId={view.placeTypeId} />
+            </div>
+          </details>
         </aside>
       </div>
     </div>
