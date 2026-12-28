@@ -58,8 +58,8 @@ export default async function HomePage() {
       <div className="wrap home-v4">
         <section className="home-hero" aria-labelledby="home-title">
           <p className="eyebrow eyebrow-accent home-kicker">예약 전 10초 안전 점검</p>
-          <h1 className="home-title" id="home-title">
-            어디 가세요?
+          <h1 className="home-title" id="home-title" aria-label="어디 가세요?">
+            어디 <span className="home-title-em">가세요?</span>
           </h1>
           <p className="home-sub">누르면 바로 복사할 질문이 나옵니다.</p>
           <Link

@@ -131,10 +131,12 @@ export function QuickCheck({ placeId, placeLabel, items }: { placeId: string; pl
   function renderItem(item: QuickItem) {
     const a = answers[item.id]
     return (
-      <li key={item.id} className="quick-card">
+      <li key={item.id} className="quick-card" data-topic={item.id}>
         <h2 className="quick-ask">
-          <TopicIcon id={item.id} size={24} />
-          <span>{item.ask}</span>
+          <span className="quick-icon">
+            <TopicIcon id={item.id} size={22} />
+          </span>
+          <span className="quick-ask-text">{item.ask}</span>
         </h2>
         <div className="quick-basis">
           <button
