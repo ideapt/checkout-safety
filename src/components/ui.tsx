@@ -19,9 +19,7 @@ export function SiteHeader() {
           <span className="wordmark-text">퇴실 전 체크</span>
         </Link>
         <nav className="main-nav" aria-label="주요 메뉴">
-          <Link href="/quick/stay">점검표</Link>
           <Link href="/report">리포트</Link>
-          <Link href="/search">찾기</Link>
           <Link href="/guide">설명서</Link>
         </nav>
       </div>

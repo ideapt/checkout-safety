@@ -69,6 +69,29 @@ export function unanswered(items: QuickItem[], answers: QuickAnswers): QuickItem
   return items.filter((i) => !answers[i.id])
 }
 
+/** 처음에 크게 보여 주는 상위 항목 수. AI가 가장 적게 말한 항목이 앞에 온다. */
+export const QUICK_TOP_COUNT = 3
+
+/** 맨 처음 보여 줄 상위 항목(기본 3개) */
+export function topItems(items: QuickItem[], n = QUICK_TOP_COUNT): QuickItem[] {
+  return items.slice(0, Math.max(0, n))
+}
+
+/** 접혀 있는 나머지 항목(상위 3개 밖) */
+export function restItems(items: QuickItem[], n = QUICK_TOP_COUNT): QuickItem[] {
+  return items.slice(Math.max(0, n))
+}
+
+/** 접힌 나머지 항목 중 이미 답한 것이 있으면 펼쳐서 숨기지 않는다 */
+export function hasAnsweredBeyondTop(items: QuickItem[], answers: QuickAnswers, n = QUICK_TOP_COUNT): boolean {
+  return restItems(items, n).some((i) => Boolean(answers[i.id]))
+}
+
+/** 지금 화면에 보이는 범위의 항목 — 접혀 있으면 상위 3개만 */
+export function scopedItems(items: QuickItem[], expanded: boolean, n = QUICK_TOP_COUNT): QuickItem[] {
+  return expanded ? items : topItems(items, n)
+}
+
 /** 비워 둔 항목만 모은 문의 글. 물어볼 것이 없으면 빈 문자열 */
 export function quickMessage(items: QuickItem[], answers: QuickAnswers, mode: 'text' | 'call'): string {
   const left = unanswered(items, answers)

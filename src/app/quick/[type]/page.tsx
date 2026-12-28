@@ -41,6 +41,7 @@ export default async function QuickPage({ params }: Props) {
   const row = snapshot.byPlaceType.find((p) => p.id === type)
   if (!place || !row) notFound()
   const items = quickItems(snapshot, type)
+  const shortLabel = place.label.split('·')[0]
   const crumbs = breadcrumbJsonLd([
     { name: '홈', path: '/' },
     { name: `${place.label} 안전 점검표`, path: `/quick/${type}` },
@@ -49,13 +50,17 @@ export default async function QuickPage({ params }: Props) {
   return (
     <div className="wrap quick-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(crumbs) }} />
-      <h1 className="page-title">{place.label} 안전 점검표</h1>
-      <p className="page-lede">아는 것만 답하고 맨 아래 버튼을 누르세요. 비워 둔 항목은 업체에 물어볼 글이 됩니다.</p>
-      <PlacePicker current={type} />
+      <h1 className="page-title quick-title">{shortLabel} 안전 점검</h1>
+      <PlacePicker current={type} variant="pills" />
       <QuickCheck key={type} placeId={type} placeLabel={place.label} items={items} />
 
       <section>
-        <VerifyLinks placeTypeId={type} />
+        <details className="quick-fold quick-fold-page">
+          <summary>공공 정보로 직접 확인하기</summary>
+          <div className="quick-fold-body">
+            <VerifyLinks placeTypeId={type} />
+          </div>
+        </details>
       </section>
       <section aria-labelledby="quick-more">
         <h2 className="section-title" id="quick-more">AI는 실제로 뭐라고 했나요?</h2>

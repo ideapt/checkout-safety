@@ -2,14 +2,19 @@ import Link from 'next/link'
 import { PlaceTypeIcon } from './Icons'
 import { PLACE_TYPES } from '@/lib/place-types'
 
-/** 장소 유형 8개. 누르면 빠른 점검표가 바로 열린다. */
-export function PlacePicker({ current }: { current?: string }) {
+/**
+ * 장소 유형 8개. 누르면 빠른 점검표가 바로 열린다.
+ * - grid: 홈·설명서의 큰 4×2 버튼 (모바일 2×4)
+ * - pills: 점검표 위쪽의 가로 스크롤 전환 칩
+ */
+export function PlacePicker({ current, variant = 'grid' }: { current?: string; variant?: 'grid' | 'pills' }) {
+  const pills = variant === 'pills'
   return (
-    <nav className="place-picker" aria-label="점검할 장소 고르기">
+    <nav className={`place-picker place-picker-${variant}`} aria-label="점검할 장소 고르기">
       {PLACE_TYPES.map((p) => (
         <Link key={p.id} href={`/quick/${p.id}`} aria-current={p.id === current ? 'page' : undefined}>
-          <PlaceTypeIcon id={p.id} size={28} />
-          {p.label.split('·')[0]}
+          <PlaceTypeIcon id={p.id} size={pills ? 20 : 28} />
+          <span>{p.label.split(/[·\s]/)[0]}</span>
         </Link>
       ))}
     </nav>

@@ -4,7 +4,8 @@ import { readFileSync } from 'node:fs'
 import { PLACE_TYPES } from '../src/lib/place-types.ts'
 import { SAFETY_TOPICS } from '../src/lib/safety-gap.ts'
 import {
-  QUICK_COPY, decodeAnswers, encodeAnswers, quickItems, quickMessage, quickResult,
+  QUICK_COPY, QUICK_TOP_COUNT, decodeAnswers, encodeAnswers, hasAnsweredBeyondTop, quickItems, quickMessage,
+  quickResult, restItems, scopedItems, topItems,
 } from '../src/lib/quick-check.ts'
 import type { SafetyReportSnapshot } from '../src/lib/safety-report.ts'
 
@@ -57,4 +58,38 @@ test('결과 글은 아니요 항목에 대처법을 붙인다', () => {
   assert.ok(text.includes(`→ ${QUICK_COPY.allergy[2]}`))
   assert.ok(text.includes('[아직 몰라요]'))
   assert.ok(!text.includes('[예]'))
+})
+
+test('v4: 처음에는 AI가 가장 적게 말한 상위 3개만 보여 준다', () => {
+  for (const p of PLACE_TYPES) {
+    const items = quickItems(snapshot, p.id)
+    const top = topItems(items)
+    assert.equal(top.length, Math.min(QUICK_TOP_COUNT, items.length))
+    assert.deepEqual(top, items.slice(0, 3))
+    assert.deepEqual(restItems(items), items.slice(3))
+    assert.deepEqual(scopedItems(items, false), items.slice(0, 3))
+    assert.deepEqual(scopedItems(items, true), items)
+    if (items.length > 3) assert.ok(top[2].mentioned / top[2].answers <= restItems(items)[0].mentioned / restItems(items)[0].answers)
+  }
+})
+
+test('v4: 접힌 나머지 항목에 답이 있으면 펼쳐야 한다', () => {
+  const items = quickItems(snapshot, 'stay')
+  assert.equal(hasAnsweredBeyondTop(items, {}), false)
+  assert.equal(hasAnsweredBeyondTop(items, { [items[0].id]: 'y' }), false)
+  assert.equal(hasAnsweredBeyondTop(items, { [items[3].id]: 'n' }), true)
+  assert.equal(hasAnsweredBeyondTop(items.slice(0, 3), { [items[0].id]: 'y' }), false)
+})
+
+test('v4: 접힌 기본 화면의 문의 글은 상위 3개 중 비워 둔 항목만 담고 개수가 맞는다', () => {
+  const items = quickItems(snapshot, 'stay')
+  const visible = scopedItems(items, false)
+  const answered = { [visible[0].id]: 'y' as const }
+  const text = quickMessage(visible, answered, 'text')
+  assert.equal(text.match(/^\d+\. /gm)?.length, visible.length - 1)
+  assert.ok(!text.includes(visible[0].ask))
+  assert.ok(!text.includes(items[4].ask))
+  const expanded = quickMessage(scopedItems(items, true), answered, 'text')
+  assert.equal(expanded.match(/^\d+\. /gm)?.length, items.length - 1)
+  assert.ok(expanded.includes(items[4].ask))
 })

@@ -38,7 +38,6 @@ export function HomeSelector({ placeTypes, regions }: { placeTypes: HomePlaceTyp
   return (
     <form
       className="selector"
-      id="make"
       onSubmit={(e) => {
         e.preventDefault()
         go()
