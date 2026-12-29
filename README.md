@@ -2,6 +2,47 @@
 
 > **아이·부모님과 떠나는 가족이 숙소나 식당을 결제하기 직전, AI 추천에 빠진 안전 질문 3개를 뽑아 업체에 바로 보내는 도구.**
 
+## 빠른 실행 방법 (Quick Start)
+
+```bash
+git clone https://github.com/ideapt/checkout-safety.git
+cd checkout-safety
+npm ci                          # Node.js 20.9+ (npm test 는 22.6+)
+cp .env.example .env.local      # GENRANK_API_KEY=grk_… 자리에 본인 키 입력 (값은 커밋·문서에 적지 않는다)
+npm run dev                     # 개발 서버 http://localhost:3000
+npm test                        # 단위 테스트 66/66 통과
+npm run build                   # 프로덕션 빌드 (npm run start → http://localhost:3100)
+```
+
+- `GENRANK_API_KEY`: GenRank.com API v2 서버 전용 키. `.env.local` 또는 배포 환경변수에만 넣고 저장소·문서에는 값을 적지 않는다. 키가 없으면 예시 구조 프리뷰로 동작한다.
+- `.env.example` 환경변수: `GENRANK_API_KEY`, `NEXT_PUBLIC_SITE_URL`, `GENRANK_LANGUAGE`(기본 `ko`) — 자세한 표는 아래 「환경변수」.
+
+## 사용한 GenRank.com API 경로
+
+- **Base URL**: `https://www.genrank.com/api/v2` (`src/lib/genrank.ts`의 `GENRANK_BASE`)
+- **인증**: `Authorization: Bearer $GENRANK_API_KEY` — 서버 전용 환경변수만 사용(`import 'server-only'`), 요청은 모두 `GET`, 쿼리에 `language=ko`
+- **호출하는 엔드포인트 12개**:
+
+| 메서드 · 경로 | 용도 |
+| --- | --- |
+| `GET /categories` | 카테고리 목록·검색 (`q`, `limit`) |
+| `GET /categories/{key}` | 카테고리 상세·측정 주 |
+| `GET /categories/{key}/questions` | 카테고리 질문 목록 (`region_id`, `limit`) |
+| `GET /categories/{key}/rankings` | 에디션 순위 (`limit`, `week`) |
+| `GET /questions/{slug}/results` | 질문 하나의 AI별 답변 원문 (`region_id`, `week`) |
+| `GET /questions/results` | 여러 질문 결과 일괄 (`slugs`, `region_id`) — 리포트 스냅샷 50개씩 |
+| `GET /regions` | 지역 목록 |
+| `GET /entities/{id}/overview` | 장소 개요 (`region_id`) |
+| `GET /entities/search` | 장소 검색 (`q`, `limit`) |
+| `GET /runs` | 주별 실행 상태 (`weeks`, `scope`) |
+| `GET /models` | AI 패널·가중치 (`scope`) |
+| `GET /methodology` | 방법론 버전 |
+
+- **캐시·재요청**: 응답의 `ETag`를 저장해 다음 요청에 `If-None-Match`로 보내고 `304`면 저장본을 재사용한다. TTL은 다음 주 경계(일요일 00:05 KST)까지 최대 6시간, `/runs`만 60초. 메모리+파일 캐시(`.genrank-cache/`, `src/lib/cache.ts`). 429(한도 초과)·503이면 오류 패널 또는 저장된 스냅샷으로 동작한다.
+- 엔드포인트별 사용 화면은 아래 「사용한 GenRank.com API v2 경로」 표에 있다.
+
+---
+
 | 1. 갈 곳을 고른다 | 2. 질문 카드가 나온다 | 3. 받은 답을 적는다 |
 | --- | --- | --- |
 | ![휴대폰 첫 화면. 장소 8칸 아래 가로 탭(안전 질문·AI 사각지대·알림·기준)과 질문 티켓이 보인다](docs/screens/home-390.png) | ![아이와 숙소 가기 전 물어볼 질문 3개 티켓과 질문 카드·점검·공유·알림·기준 탭](docs/screens/card-390.png) | ![숙소 안전 점검표에서 예와 아니요로 답하는 화면](docs/screens/quick-390.png) |
@@ -177,19 +218,9 @@ v7.1 심사에서 “원문 링크가 데이터 옆으로 인정되지 않는다
 
 ---
 
-## 빠른 시작 (로컬 실행 · 호출 경로)
+## 빈 결과·오류 안내
 
-```bash
-git clone https://github.com/ideapt/checkout-safety.git && cd checkout-safety
-npm install
-echo "GENRANK_API_KEY=grk_…" > .env.local   # 서버 전용 키 (커밋 금지, .gitignore 제외)
-npm test                                   # 61 tests pass
-npm run build && npm start                 # http://localhost:3100 (또는 Vercel 배포)
-```
-
-- 호출하는 GenRank.com API v2 경로 — 모두 GET, `Authorization: Bearer $GENRANK_API_KEY`, `language=ko` (`src/lib/genrank.ts`, ETag·주간 TTL 캐시 `src/lib/cache.ts`):
-  `/categories` · `/categories/{key}` · `/categories/{key}/questions` · `/categories/{key}/rankings` · `/questions/{slug}/results` · `/questions/results` · `/regions` · `/entities/{slug}/overview` · `/entities/search` · `/runs` · `/models` · `/methodology`
-- 빈 결과·오류 안내: 검색 0건(`/search`), 질문이 없는 유형(`/c/{key}`), 지역 질문이 없는 지역(`/r/{region}`)을 각 화면에서 문장으로 알리고, API 오류(401·403·404·429·503·시간 초과)는 `ErrorPanel`(`src/components/ui.tsx`)로 원인과 다음 행동을 보여 줍니다. 키가 없을 때만 예시 프리뷰로 동작합니다.
+- 검색 0건(`/search`), 질문이 없는 유형(`/c/{key}`), 지역 질문이 없는 지역(`/r/{region}`)을 각 화면에서 문장으로 알리고, API 오류(401·403·404·429·503·시간 초과)는 `ErrorPanel`(`src/components/ui.tsx`)로 원인과 다음 행동을 보여 줍니다. 키가 없을 때만 예시 프리뷰로 동작합니다.
 
 ---
 
@@ -304,9 +335,9 @@ npm run build && npm start                 # http://localhost:3100 (또는 Verce
 
 ---
 
-## 사용한 GenRank.com API v2 경로
+## 사용한 GenRank.com API v2 경로 — 엔드포인트별 사용 화면
 
-Base `https://www.genrank.com/api/v2` · 모든 요청에 `language=ko` · `Authorization: Bearer $GENRANK_API_KEY` (서버에서만)
+Base `https://www.genrank.com/api/v2` · 모든 요청에 `language=ko` · `Authorization: Bearer $GENRANK_API_KEY` (서버에서만). 요약(인증·캐시·엔드포인트 목록)은 맨 위 「사용한 GenRank.com API 경로」.
 
 | 경로 | 사용처 |
 | --- | --- |
@@ -379,20 +410,7 @@ node scripts/build-safety-report.mjs --offline
 
 ## 로컬 실행
 
-요구: Node.js 20.9+ (앱 실행) / 22.6+ (`npm test` 의 TypeScript 실행, `build-safety-report.mjs` 는 Node 22.18+ 의 타입 스트리핑 사용). 개발·검증은 24.24.0 LTS
-
-```bash
-cd downloads/genrank-2027/checkout-safety
-npm install
-
-# (선택) 실제 GenRank.com 데이터로 연결
-cp .env.example .env.local
-# .env.local 에 GENRANK_API_KEY=grk_… 입력 (서버 전용, 커밋 금지)
-
-npm run dev          # 개발 서버 http://localhost:3000
-# 또는
-npm run build && npm run start   # 프로덕션 빌드 → http://localhost:3100
-```
+요구: Node.js 20.9+ (앱 실행) / 22.6+ (`npm test` 의 TypeScript 실행, `build-safety-report.mjs` 는 Node 22.18+ 의 타입 스트리핑 사용). 개발·검증은 24.24.0 LTS. 설치·실행 명령은 맨 위 「빠른 실행 방법 (Quick Start)」에 있다.
 
 | 스크립트 | 설명 |
 | --- | --- |
@@ -482,7 +500,7 @@ https://www.genrank.com/api/v2  (GET, Bearer, language=ko)
 ```bash
 cd downloads/genrank-2027/checkout-safety
 export GENRANK_API_KEY="$GENRANK_API_KEY"   # 또는 배포 플랫폼 환경변수. .env.local 에 적어도 git 제외
-npm test                                     # 61 tests pass
+npm test                                     # 66/66 pass
 node scripts/build-safety-report.mjs         # 스냅샷 재현(캐시 재사용 시 API 0회)
 npm run build                                # next build + TypeScript
 python3 scripts/v6_verify.py                 # 서버 기동 → 반응형·메타·OG·.ics·최근 점검→위 동작·스크린샷 확인
