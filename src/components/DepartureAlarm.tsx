@@ -8,7 +8,18 @@ import { addDaysYmd, buildDepartureAlarmIcs, icsFileName } from '@/lib/ics'
  * 출발 전날 안전 점검 알림 (.ics 1탭 다운로드).
  * 날짜를 고르면 브라우저 안에서만 캘린더 파일을 만들어 바로 내려받는다(로그인·서버 저장 없음).
  */
-export function DepartureAlarm({ label, pagePath, seed }: { label: string; pagePath: string; seed: string }) {
+export function DepartureAlarm({
+  label,
+  pagePath,
+  seed,
+  compact = false,
+}: {
+  label: string
+  pagePath: string
+  seed: string
+  /** 홈에서 쓰는 한 줄 모양 */
+  compact?: boolean
+}) {
   const [date, setDate] = useState('')
   const [note, setNote] = useState<string | null>(null)
   const [ok, setOk] = useState(false)
@@ -53,15 +64,16 @@ export function DepartureAlarm({ label, pagePath, seed }: { label: string; pageP
   }
 
   return (
-    <section className="alarm-box" aria-labelledby="alarm-title">
+    <section className={`alarm-box${compact ? ' is-compact' : ''}`} aria-labelledby="alarm-title">
       <div className="alarm-copy">
         <p className="alarm-title" id="alarm-title">
-          <Icon name="calendar" size={17} /> 출발 전날 안전 점검 알림
+          <Icon name="calendar" size={17} /> 출발 전날 저녁 8시에 다시 알려 드릴까요?
         </p>
-        <p className="alarm-desc">
-          출발일을 고르면 <strong>전날 저녁 8시</strong>에 이 점검표를 다시 열도록 알려 주는 캘린더 파일(.ics)을 바로 받습니다.
-          가족 캘린더에 넣어 두어도 됩니다. 로그인·앱 설치 없이 휴대폰 기본 캘린더에서 열립니다.
-        </p>
+        {compact ? null : (
+          <p className="alarm-desc">
+            출발일을 고르면 이 페이지를 다시 열어 주는 캘린더 파일(.ics)을 받습니다. 로그인이나 앱 설치는 필요 없습니다.
+          </p>
+        )}
       </div>
       <div className="alarm-form">
         <label className="alarm-field">
@@ -76,11 +88,11 @@ export function DepartureAlarm({ label, pagePath, seed }: { label: string; pageP
           />
         </label>
         <button type="button" className="btn btn-primary alarm-btn" onClick={download}>
-          <Icon name="download" size={17} /> 알림 .ics 받기
+          <Icon name="download" size={17} /> 알림 받기
         </button>
       </div>
       <p className={`alarm-note${ok ? ' is-ok' : ''}`} role="status" aria-live="polite">
-        {note ?? '출발일 전날 20:00(한국 시각)에 점검표를 열도록 알림이 울립니다 · 이 기기의 캘린더 앱에서 열어 추가하세요.'}
+        {note ?? (compact ? '' : '받은 파일을 휴대폰 캘린더에서 열어 추가하세요.')}
       </p>
     </section>
   )

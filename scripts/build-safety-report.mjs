@@ -392,6 +392,11 @@ async function main() {
   })
 
   await fs.mkdir(path.dirname(OUT), { recursive: true })
+  // 새 측정 주가 들어오면 앞 주를 남겨, 화면이 '지난주와 달라진 항목'을 계산할 수 있게 한다
+  const previous = await readJsonIfExists(OUT)
+  if (previous?.weekStart && previous.weekStart < snapshot.weekStart) {
+    await fs.writeFile(OUT.replace(/\.json$/, '.prev.json'), JSON.stringify(previous, null, 2) + '\n', 'utf8')
+  }
   await fs.writeFile(OUT, JSON.stringify(snapshot, null, 2) + '\n', 'utf8')
 
   /* --- 앱 캐시 예열 --- */

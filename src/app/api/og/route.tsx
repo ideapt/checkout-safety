@@ -1,7 +1,6 @@
 import { ImageResponse } from 'next/og'
-import { readFileSync } from 'node:fs'
-import { join } from 'node:path'
 import { OG_HEIGHT, OG_WIDTH, ogTitleFontSize, parseOgCard } from '@/lib/og'
+import { loadOgFont } from '@/lib/og-font'
 
 /**
  * GET /api/og — 페이지마다 다른 1200×630 공유 카드 PNG.
@@ -13,16 +12,6 @@ import { OG_HEIGHT, OG_WIDTH, ogTitleFontSize, parseOgCard } from '@/lib/og'
 
 export const runtime = 'nodejs'
 
-const FONT_PATH = join(process.cwd(), 'assets', 'fonts', 'NotoSansKR-Regular.og.ttf')
-
-let fontCache: ArrayBuffer | null = null
-function loadFont(): ArrayBuffer {
-  if (fontCache) return fontCache
-  const buf = readFileSync(FONT_PATH)
-  fontCache = buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength) as ArrayBuffer
-  return fontCache
-}
-
 function rateOf(stat: string): number | null {
   const m = /^(\d+(?:\.\d+)?)%$/.exec(stat.trim())
   if (!m) return null
@@ -33,7 +22,7 @@ function rateOf(stat: string): number | null {
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url)
   const card = parseOgCard(searchParams)
-  const font = loadFont()
+  const font = loadOgFont()
   const titleSize = ogTitleFontSize(card.title)
   const rate = rateOf(card.stat)
 
@@ -46,7 +35,7 @@ export async function GET(request: Request) {
           display: 'flex',
           flexDirection: 'column',
           padding: '46px 64px 40px',
-          background: 'linear-gradient(180deg, #FFF1E0 0%, #FAF8F4 44%, #FAF8F4 100%)',
+          background: '#FAF4E8',
           fontFamily: 'NotoKR',
           color: '#1c1917',
         }}
@@ -58,7 +47,7 @@ export async function GET(request: Request) {
               style={{
                 width: 50,
                 height: 50,
-                borderRadius: 14,
+                borderRadius: 4,
                 background: '#ea580c',
                 color: '#ffffff',
                 display: 'flex',
@@ -76,9 +65,7 @@ export async function GET(request: Request) {
               display: 'flex',
               alignItems: 'center',
               padding: '9px 18px',
-              borderRadius: 999,
-              border: '2px solid #f0c9a8',
-              background: '#ffffff',
+              border: '2px solid #c2410c',
               color: '#c2410c',
               fontSize: 21,
             }}
@@ -101,6 +88,7 @@ export async function GET(request: Request) {
                 lineHeight: 1.16,
                 letterSpacing: '-0.03em',
                 color: '#1c1917',
+                wordBreak: 'keep-all',
               }}
             >
               {card.title}
@@ -122,10 +110,7 @@ export async function GET(request: Request) {
                 width: 340,
                 flexShrink: 0,
                 padding: '28px 28px 26px',
-                borderRadius: 24,
-                background: '#ffffff',
-                border: '2px solid #efe9e1',
-                boxShadow: '0 10px 30px rgba(23,22,20,0.06)',
+                borderLeft: '3px dashed #1c1917',
               }}
             >
               <div
@@ -133,7 +118,7 @@ export async function GET(request: Request) {
                   display: 'flex',
                   fontSize: 104,
                   lineHeight: 1,
-                  color: rate !== null && rate < 30 ? '#ea580c' : '#047857',
+                  color: rate === null || rate < 30 ? '#ea580c' : '#047857',
                   letterSpacing: '-0.04em',
                 }}
               >
@@ -170,6 +155,7 @@ export async function GET(request: Request) {
                     lineHeight: 1.35,
                     color: '#1c1917',
                     textAlign: 'right',
+                    wordBreak: 'keep-all',
                     justifyContent: 'flex-end',
                   }}
                 >

@@ -8,9 +8,9 @@
 
 export const OG_WIDTH = 1200
 export const OG_HEIGHT = 630
-export const OG_VERSION = '6'
+export const OG_VERSION = '7'
 
-export const OG_KINDS = ['home', 'quick', 'check', 'category', 'place', 'region', 'search', 'guide', 'report'] as const
+export const OG_KINDS = ['home', 'quick', 'check', 'category', 'place', 'region', 'search', 'guide', 'report', 'card'] as const
 export type OgKind = (typeof OG_KINDS)[number]
 
 export type OgCard = {
@@ -25,7 +25,7 @@ export type OgCard = {
   statLabel: string
   /** 아래 보조 문장 */
   sub: string
-  /** 오른쪽 위 배지 — 예: '매주 갱신 · 2026-53주 실측' */
+  /** 오른쪽 위 배지 — 예: '매주 측정 · 2026-53주 실측' */
   badge: string
 }
 
@@ -39,9 +39,10 @@ const DEFAULT_KICKER: Record<OgKind, string> = {
   search: '질문·장소 찾기',
   guide: '사용 설명서',
   report: 'AI 안전 사각지대 리포트',
+  card: '예약 전 질문 카드',
 }
 
-const DEFAULT_BADGE = '매주 갱신 · 2026-53주 실측'
+const DEFAULT_BADGE = '매주 측정 · GenRank.com'
 
 /** 공백 정리 + 제어문자 제거 + 길이 제한. 길면 말줄임표로 자른다. */
 export function clampOgText(value: unknown, max: number): string {

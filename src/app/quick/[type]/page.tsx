@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     stat: first ? `${((first.mentionRate ?? 0) * 100).toFixed(1)}%` : '',
     statLabel: first ? `‘${first.labelShort}’ 언급률 · ${first.mentioned}/${first.assessed}` : '',
     sub: `안전 항목 ${place.topicIds.length}개 · 질문 ${row?.questionCount ?? place.topicIds.length}개 · 출발 전날 알림(.ics) 포함`,
-    badge: `매주 갱신 · ${weekLabel(snapshot.weekStart)} 실측`,
+    badge: `매주 측정 · ${weekLabel(snapshot.weekStart)} 실측`,
   })
   return {
     title,
@@ -82,7 +82,6 @@ export default async function QuickPage({ params }: Props) {
         </span>
       </p>
       <PlacePicker current={type} variant="pills" />
-      <DepartureAlarm label={place.label} pagePath={`/quick/${type}`} seed={`quick-${type}`} />
       <QuickCheck
         key={type}
         placeId={type}
@@ -92,6 +91,11 @@ export default async function QuickPage({ params }: Props) {
         sourceName={row.label}
         weekStart={snapshot.weekStart}
       />
+      <p className="card-next">
+        가족과 함께 가세요? <Link href={`/card?t=${type}&w=kid`}>아이와 갈 때 물어볼 3가지</Link>
+        <Link href={`/card?t=${type}&w=parent`}>부모님과 갈 때 물어볼 3가지</Link>
+      </p>
+      <DepartureAlarm label={place.label} pagePath={`/quick/${type}`} seed={`quick-${type}`} />
 
       <section>
         <details className="quick-fold quick-fold-page">

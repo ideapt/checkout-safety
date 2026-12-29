@@ -5619,3 +5619,798 @@ body:has(.home-v4) .site-footer {
     justify-content: center;
   }
 }
+
+/* ============================================================
+   v7 — 안전 티켓
+   여행 티켓과 종이 점검표에서 가져온 모양. 상자마다 그림자를 두르는 대신
+   먹선(ink rule)으로 칸을 나누고, 절취선은 '업체에 떼어 보내는 부분'에만 쓴다.
+   주황은 누를 것과 AI 답변을 센 숫자에만 쓴다.
+   글자 단계: 제목 34~64 / 숫자 30~44 / 질문 17~19 / 본문 14~16 / 출처 12
+   기준 폭: 360(8칸이 4×2로 들어감) · 390(첫 화면에 8칸과 막대) · 768(티켓 가로 절취선이 세로로) · 1440(본문 860 고정)
+   ============================================================ */
+:root {
+  --paper: #faf4e8;
+  --accent: #c2410c; /* 글자로도 쓰므로 크림 바탕에서 명도 대비 4.5:1 을 넘긴다 */
+  --paper-sunken: #efe5d2;
+  --line: 1.5px solid var(--ink);
+  --shadow-card: none;
+  --shadow-card-hover: none;
+  --shadow-orange: none;
+}
+
+/* ---------- 공통: 둥근 카드와 그림자를 걷어낸다 ---------- */
+.site-header {
+  border-bottom: var(--line);
+  background: var(--paper);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.wordmark-mark,
+.header-inner .wordmark-mark {
+  border-radius: 3px;
+  background: #ea580c;
+  box-shadow: none;
+}
+.main-nav a {
+  border-radius: 0;
+}
+.main-nav a:hover {
+  background: none;
+  color: var(--accent-lo);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.home-fold,
+.home-fold:last-of-type,
+.quick-fold,
+.verify-fold,
+.selector,
+.checklist-card,
+.blind-card,
+.coverage-strip,
+.inquiry-card,
+.report-cta,
+.stat-band,
+.heat-scroll,
+.notice,
+.error-panel,
+.preview-banner,
+.guide-steps img {
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  box-shadow: none;
+}
+.type-card,
+.selector-region select,
+.search-form input,
+.btn,
+.btn-primary,
+.btn-primary:hover,
+.region-chip,
+.place-chip,
+.place-chip-src,
+.genrank-chip,
+.stamp,
+.report-callout,
+.ledger-check,
+.ledger-more > summary,
+.quick-preview,
+.alarm-field input {
+  border-radius: 3px;
+  box-shadow: none;
+}
+.home-fold > summary::after,
+.quick-fold > summary::after,
+.verify-fold > summary::after,
+.guide-faq summary::after {
+  border-radius: 0;
+  background: none;
+}
+.btn-primary,
+.btn-primary:hover,
+.quick-go,
+.quick-go:hover {
+  background: var(--accent-lo);
+  box-shadow: none;
+}
+
+/* ---------- 홈 ---------- */
+.home-hero {
+  padding: 26px 0 0;
+}
+.home-kicker {
+  display: block;
+  margin-bottom: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--accent-lo);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.home-kicker::before {
+  content: none;
+}
+.home-title-em {
+  color: var(--accent-lo);
+}
+.home-sub {
+  margin-top: 8px;
+}
+
+/* 장소 색인: 8칸이 한 장의 표. 칸마다 AI가 말하지 않은 항목 수를 적는다 */
+.home-v4 .place-picker-grid,
+.place-picker-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  margin-top: 18px;
+  border-top: var(--line);
+  border-left: var(--line);
+}
+.place-picker a.place-card,
+.home-v4 .place-picker a.place-card {
+  position: relative;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 112px;
+  padding: 12px 12px 10px;
+  border: 0;
+  border-right: var(--line);
+  border-bottom: var(--line);
+  border-radius: 0;
+  background: var(--paper);
+  box-shadow: none;
+  text-align: left;
+  transition: background 0.12s ease;
+}
+.place-picker a.place-card:hover,
+.home-v4 .place-picker a.place-card:hover {
+  background: var(--accent-soft);
+  transform: none;
+  box-shadow: none;
+}
+.place-picker a.place-card:active,
+.home-v4 .place-picker a.place-card:active {
+  background: var(--accent-soft);
+  transform: none;
+  box-shadow: none;
+}
+.place-picker a.place-card:focus-visible {
+  z-index: 1;
+}
+.place-card .place-icon,
+.place-picker a.place-card:hover .place-icon {
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  transform: none;
+}
+.place-picker a.place-card svg {
+  color: var(--ink);
+}
+.place-gap {
+  position: absolute;
+  top: 9px;
+  right: 11px;
+  color: var(--ink-3);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+.place-gap strong {
+  color: var(--accent-lo);
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.place-note {
+  margin-top: 7px;
+  color: var(--ink-3);
+  font-size: 13px;
+}
+
+/* 미니 비교 바 · 이어 보기 · 알림: 상자 대신 위아래 선 */
+.recent-bar {
+  margin: 12px 0 0;
+  padding: 10px 0;
+  border-radius: 0;
+}
+.recent-bar.is-empty {
+  border: 0;
+  border-top: 1px solid var(--rule-strong);
+}
+.recent-bar.is-active {
+  padding: 12px 14px;
+  border: 0;
+  border-left: 5px solid var(--accent-lo);
+  background: var(--accent-soft);
+  box-shadow: none;
+}
+.blindbar {
+  margin-top: 0;
+  padding: 12px 0 14px;
+  border: 0;
+  border-top: var(--line);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.blindbar-track {
+  height: 10px;
+  border-radius: 0;
+}
+.blindbar-track > span,
+.blindbar-row.is-zero .blindbar-track::before {
+  border-radius: 0;
+}
+.blindbar-value strong,
+.blindbar-row.is-zero .blindbar-value strong {
+  color: var(--accent-lo);
+}
+.alarm-box {
+  margin: 22px 0 0;
+  padding: 16px 0 12px;
+  border: 0;
+  border-top: var(--line);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.alarm-title {
+  font-size: 17px;
+}
+.alarm-desc,
+.alarm-note {
+  font-size: 14px;
+}
+.alarm-field {
+  font-size: 13px;
+}
+.alarm-field input {
+  border-color: var(--ink);
+}
+.alarm-note:empty {
+  display: none;
+}
+.weekly-badge {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-size: 14px;
+}
+.weekly-line {
+  font-size: 14px;
+}
+.home-links a {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.home-links {
+  gap: 4px 22px;
+}
+
+/* ---------- 티켓 ---------- */
+.ticket {
+  position: relative;
+  margin-top: 18px;
+  border: var(--line);
+  border-radius: 3px;
+  background: #fffdf7;
+}
+.ticket-head {
+  padding: 18px 20px 14px;
+}
+.ticket-title {
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.ticket-title a {
+  color: inherit;
+  text-decoration: none;
+}
+.ticket-title a:hover {
+  color: var(--accent-lo);
+}
+.ticket-meta {
+  margin-top: 5px;
+  color: var(--ink-3);
+  font-size: 13.5px;
+}
+.ticket-row {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  margin: 0 20px;
+  padding: 15px 0;
+  border-top: 1px solid var(--ink);
+}
+.ticket-num {
+  display: flex;
+  align-items: baseline;
+  color: var(--accent-lo);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ticket-num strong {
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+.ticket-num span {
+  font-size: 16px;
+  font-weight: 700;
+}
+.card-image {
+  width: 100%;
+  height: auto;
+}
+.rank-src {
+  min-width: 24px;
+  min-height: 24px;
+  justify-content: center;
+}
+.ticket-reason strong {
+  color: var(--ink);
+}
+.ticket-reason {
+  color: var(--ink-3);
+  font-size: 13px;
+}
+.ticket-ask {
+  margin-top: 2px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.025em;
+  word-break: keep-all;
+}
+/* 절취선: 양끝 반원은 바탕색으로 티켓 테두리를 파낸다 */
+.ticket-stub,
+.ticket-pick {
+  position: relative;
+  border-top: 2px dashed var(--ink);
+}
+.ticket-stub::before,
+.ticket-stub::after,
+.ticket-pick::before,
+.ticket-pick::after {
+  content: '';
+  position: absolute;
+  top: -11px;
+  width: 11px;
+  height: 20px;
+  border: var(--line);
+  background: var(--paper);
+}
+.ticket-stub::before,
+.ticket-pick::before {
+  left: -2px;
+  border-left-color: var(--paper);
+  border-radius: 0 11px 11px 0;
+}
+.ticket-stub::after,
+.ticket-pick::after {
+  right: -2px;
+  border-right-color: var(--paper);
+  border-radius: 11px 0 0 11px;
+}
+.ticket-stub {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 16px;
+  padding: 13px 20px 14px;
+  color: var(--ink-3);
+  font-size: 13px;
+}
+.ticket-stub a {
+  color: var(--accent-lo);
+  font-weight: 700;
+}
+.ticket-main {
+  padding: 16px 18px 12px;
+}
+.ticket-home .ticket-title {
+  font-size: 20px;
+}
+.ticket-short {
+  margin-top: 8px;
+}
+.ticket-short li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0;
+  border-top: 1px solid var(--rule-strong);
+  font-size: 16px;
+  font-weight: 700;
+}
+.ticket-short-num {
+  flex: none;
+  color: var(--ink-3);
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.ticket-short-num strong {
+  color: var(--accent-lo);
+  font-size: 15px;
+}
+.ticket-pick {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 13px 18px 16px;
+}
+.ticket-pick p {
+  grid-column: 1 / -1;
+  font-size: 15px;
+  font-weight: 700;
+}
+.ticket-pick a,
+.card-choice a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  border: var(--line);
+  border-radius: 3px;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.ticket-pick a:hover,
+.card-choice a:hover {
+  background: var(--accent-soft);
+}
+
+/* ---------- /card ---------- */
+.card-lede {
+  margin-top: -6px;
+  color: var(--ink-2);
+  font-size: 16px;
+}
+.card-choice {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: 16px;
+}
+.card-choice-places {
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 8px;
+}
+.card-choice-places a {
+  min-height: 46px;
+  font-size: 15px;
+}
+.card-choice a[aria-current='true'] {
+  background: var(--ink);
+  color: #fff;
+}
+.card-hint {
+  margin-top: 7px;
+  color: var(--ink-3);
+  font-size: 13.5px;
+}
+.card-actions {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+.card-actions .quick-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.card-actions .quick-fold {
+  margin-top: 0;
+}
+.card-note {
+  color: var(--forest);
+  font-size: 14.5px;
+  font-weight: 700;
+}
+.card-note:empty {
+  display: none;
+}
+.card-next {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 18px;
+  font-size: 15.5px;
+}
+.card-next a {
+  color: var(--accent-lo);
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+.gap-list {
+  margin-top: 14px;
+  border-top: var(--line);
+}
+.gap-list li {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 8px;
+  border-bottom: 1px solid var(--rule-strong);
+}
+.gap-list .is-chosen {
+  background: var(--accent-soft);
+}
+.gap-label {
+  font-size: 15.5px;
+  font-weight: 700;
+}
+.gap-boxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.gap-boxes i {
+  width: 13px;
+  height: 13px;
+  border: 1.5px solid var(--ink);
+  background: var(--ink);
+}
+.gap-boxes .is-empty {
+  border-color: var(--accent-lo);
+  background: none;
+}
+.gap-num {
+  color: var(--ink-3);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.gap-num strong {
+  color: var(--accent-lo);
+  font-size: 19px;
+}
+
+/* ---------- 빠른 점검표: 카드 더미 대신 한 장의 목록 ---------- */
+.place-picker-pills a,
+.place-picker-pills a:hover {
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  background: none;
+  box-shadow: none;
+  transform: none;
+}
+.place-picker-pills a svg,
+.place-picker-pills .place-icon {
+  color: inherit;
+}
+.place-picker-pills a[aria-current='page'],
+.place-picker-pills a[aria-current='page']:hover,
+.quick-big-toggle[aria-pressed='true'],
+.quick-modes .quick-btn[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  box-shadow: none;
+}
+.quick-big-toggle {
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  background: none;
+  box-shadow: none;
+}
+.quick-list {
+  gap: 0;
+  border-top: var(--line);
+}
+.quick-list-rest {
+  margin-top: 0;
+}
+.quick-list li.quick-card {
+  padding: 18px 0;
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.quick-icon,
+.quick-icon svg,
+.quick-ask .quick-icon svg {
+  width: 24px;
+  background: none;
+  color: var(--accent-lo);
+}
+.quick-badge,
+.quick-basis-trigger:hover,
+.quick-basis-trigger[aria-expanded='true'] {
+  border-radius: 3px;
+  box-shadow: none;
+}
+.quick-basis-pop {
+  border: var(--line);
+  border-radius: 3px;
+}
+.quick-btn,
+.quick-yn .quick-btn,
+.quick-expand,
+.quick-go,
+.quick-go:hover {
+  border-radius: 3px;
+  box-shadow: none;
+}
+.quick-btn,
+.quick-expand {
+  border: var(--line);
+  background: #fffdf7;
+}
+.quick-go,
+.quick-go:hover {
+  border: 0;
+  background: var(--accent-lo);
+}
+.quick-tip {
+  border: 0;
+  border-left: 5px solid var(--accent-lo);
+  border-radius: 0;
+  background: var(--accent-soft);
+}
+.quick-dock {
+  border-top: var(--line);
+  background: var(--paper);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+/* 휴대폰: 390×844 첫 화면에 장소 8칸이 모두 들어온다 */
+@media (max-width: 720px) {
+  .alarm-form {
+    align-items: flex-end;
+  }
+  .home-hero {
+    padding-top: 18px;
+  }
+  .home-kicker {
+    margin-bottom: 4px;
+  }
+  .home-sub {
+    font-size: 15.5px;
+  }
+  .home-v4 .place-picker-grid,
+  .place-picker-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    margin-top: 14px;
+  }
+  .place-picker a.place-card,
+  .home-v4 .place-picker a.place-card {
+    min-height: 92px;
+    padding: 9px 8px 8px;
+    border-radius: 0;
+    font-size: 15px;
+  }
+  .place-card .place-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+  .place-gap {
+    top: 8px;
+    right: 7px;
+    font-size: 12px;
+  }
+  .place-gap strong {
+    font-size: 24px;
+  }
+  .quick-list li.quick-card {
+    padding: 16px 0;
+    border-radius: 0;
+  }
+  .ticket-row {
+    grid-template-columns: 82px minmax(0, 1fr);
+    gap: 10px;
+    margin: 0 16px;
+  }
+  .ticket-head {
+    padding: 16px 16px 12px;
+  }
+  .ticket-num strong {
+    font-size: 35px;
+  }
+  .ticket-num span {
+    font-size: 13.5px;
+  }
+  .ticket-ask {
+    font-size: 17px;
+  }
+}
+@media (max-width: 375px) {
+  .place-picker a.place-card,
+  .home-v4 .place-picker a.place-card {
+    padding: 8px 6px 7px;
+    font-size: 14px;
+  }
+  .place-gap {
+    right: 5px;
+    font-size: 11px;
+  }
+  .place-gap strong {
+    font-size: 21px;
+  }
+}
+
+/* 태블릿 이상: 홈 티켓의 절취선이 세로로 선다 */
+@media (min-width: 768px) {
+  .ticket-home {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 210px;
+  }
+  .ticket-main {
+    padding: 20px 24px 14px;
+  }
+  .ticket-pick {
+    grid-template-columns: 1fr;
+    align-content: center;
+    padding: 16px 20px;
+    border-top: 0;
+    border-left: 2px dashed var(--ink);
+  }
+  .ticket-pick::before,
+  .ticket-pick::after {
+    left: -11px;
+    right: auto;
+    width: 20px;
+    height: 11px;
+  }
+  .ticket-pick::before {
+    top: -2px;
+    border: var(--line);
+    border-top-color: var(--paper);
+    border-radius: 0 0 11px 11px;
+  }
+  .ticket-pick::after {
+    top: auto;
+    bottom: -2px;
+    border: var(--line);
+    border-bottom-color: var(--paper);
+    border-radius: 11px 11px 0 0;
+  }
+  .alarm-box.is-compact {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 20px;
+  }
+  .alarm-box.is-compact .alarm-form {
+    margin-top: 0;
+  }
+  .alarm-box.is-compact .alarm-note {
+    flex-basis: 100%;
+    margin-top: 0;
+  }
+  .card-page {
+    max-width: 720px;
+  }
+}

@@ -5,6 +5,7 @@ import { ChecklistPanel, type ChecklistItem } from '@/components/ChecklistPanel'
 import { ModelCoverageStrip } from '@/components/ModelCoverageStrip'
 import { VerifyLinks } from '@/components/VerifyLinks'
 import { DepartureAlarm } from '@/components/DepartureAlarm'
+import { findSavedCheck, SavedCheck } from '@/components/SavedCheck'
 import { WeeklyBadge } from '@/components/WeeklyBadge'
 import { ErrorPanel, PreviewBanner, SourceLine, StateStamp, StatusNotice } from '@/components/ui'
 import { Icon, TopicIcon } from '@/components/Icons'
@@ -28,11 +29,12 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const { slug } = await params
   const { r } = await searchParams
   const view = await loadCheckView(slug, r)
-  const title = view.questionText
+  // API 가 응답하지 않아도 저장된 집계에 있는 질문이면 주소 대신 질문 문장을 제목으로 쓴다
+  const title = view.report ? view.questionText : (findSavedCheck(slug)?.row.text ?? view.questionText)
   const gaps = view.report ? view.report.absentCount + view.report.negatedCount : 0
   const description = view.report
     ? `"${view.questionText}"에 대한 AI 답변에서 안전 항목 ${view.topics.length}개 중 ${gaps}개가 언급되지 않았거나 부정적으로만 나왔습니다. 현장에서 확인할 점검표로 저장·공유하세요. 측정 주 ${weekLabel(view.weekStart)}. 데이터 출처: GenRank.com`
-    : `"${view.questionText}"에 대한 AI 답변의 안전·위생·대피 언급을 공공 기준과 대조하는 현장 점검표. 데이터 출처: GenRank.com`
+    : `"${title}"에 대한 AI 답변의 안전·위생·대피 언급을 공공 기준과 대조하는 현장 점검표. 데이터 출처: GenRank.com`
   const url = `/check/${slug}`
   const og = ogImageEntry({
     kind: 'check',
@@ -43,7 +45,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
     sub: view.report
       ? `AI가 말한 것 ${view.report.mentionedCount}개 · 말하지 않은 것 ${gaps}개 · 측정 주 ${weekLabel(view.weekStart)}`
       : 'AI 답변에서 빠진 안전·위생·대피 항목을 공공 기준과 대조합니다',
-    badge: `매주 갱신 · ${weekLabel(view.weekStart)} 실측`,
+    badge: `매주 측정 · ${weekLabel(view.weekStart)} 실측`,
   })
   return {
     title: `${title} — 퇴실 전 점검표`,
@@ -64,9 +66,10 @@ export default async function CheckPage({ params, searchParams }: Props) {
   const { r } = await searchParams
   const view = await loadCheckView(slug, r)
 
-  if (!view.report && view.error && !view.preview) {
-    // 지수에 없는 슬러그는 404 페이지로 정직하게 처리한다(오류 패널은 401·429·503 같은 연결 문제에만)
-    if (view.errorKind === 'NOT_FOUND') notFound()
+  if (!view.report) {
+    const saved = findSavedCheck(slug)
+    // 저장된 집계에도 없는 슬러그는 404 로 처리한다(오류 패널은 401·429·503 같은 연결 문제에만)
+    if (!view.error || (!saved && (view.preview || view.errorKind === 'NOT_FOUND'))) notFound()
     return (
       <div className="wrap">
         <header className="page-head">
@@ -77,10 +80,11 @@ export default async function CheckPage({ params, searchParams }: Props) {
           </nav>
           <p className="eyebrow eyebrow-accent">퇴실 전 점검표</p>
           <h1 className="page-title" style={{ marginTop: 8 }}>
-            점검표를 불러오지 못했습니다
+            {saved?.row.text ?? '점검표를 불러오지 못했습니다'}
           </h1>
           <SourceLine weekStart={null} href={view.genrankUrl} mode={view.mode} />
         </header>
+        <SavedCheck slug={slug} />
         <ErrorPanel error={view.error} genrankUrl={view.genrankUrl} />
         <p style={{ marginTop: 16 }}>
           <Link href="/" className="link-btn">
@@ -89,11 +93,6 @@ export default async function CheckPage({ params, searchParams }: Props) {
         </p>
       </div>
     )
-  }
-
-  if (!view.report) {
-    // 예시 프리뷰에 없는 슬러그 등 — 404 로 정직하게 처리
-    notFound()
   }
 
   const report = view.report

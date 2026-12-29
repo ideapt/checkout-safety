@@ -1,11 +1,13 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { HomeSelector } from '@/components/HomeSelector'
-import { PlacePicker } from '@/components/PlacePicker'
+import { GenrankRow, PlacePicker } from '@/components/PlacePicker'
 import { BlindSpotBar } from '@/components/BlindSpotBar'
+import { DepartureAlarm } from '@/components/DepartureAlarm'
+import { HomeTicket } from '@/components/HomeTicket'
 import { RecentCheckBar } from '@/components/RecentCheckBar'
 import { WeeklyBadge } from '@/components/WeeklyBadge'
-import { ErrorPanel, PreviewBanner, SourceLine } from '@/components/ui'
+import { PreviewBanner, SourceLine, StatusNotice } from '@/components/ui'
 import { Icon, TopicIcon } from '@/components/Icons'
 import { loadHomeView } from '@/lib/views'
 import { weekLabel } from '@/lib/format'
@@ -14,6 +16,7 @@ import { SAFETY_STANDARDS } from '@/lib/safety-standards'
 import { topicsByIds } from '@/lib/safety-gap'
 import { PLACE_TYPES } from '@/lib/place-types'
 import { genrankHomeLink } from '@/lib/genrank-links'
+import { silentTopics } from '@/lib/question-card'
 import reportJson from '@/data/safety-report.json'
 import type { SafetyReportSnapshot } from '@/lib/safety-report'
 
@@ -22,6 +25,7 @@ export const revalidate = 3600
 const reportSnapshot = reportJson as unknown as SafetyReportSnapshot
 
 const homeWeek = weekLabel(reportSnapshot.weekStart)
+const heroLine = `AI 답변 ${reportSnapshot.hero.answersTotal}건 중 ‘${reportSnapshot.hero.labelShort}’를 말한 답변은 ${reportSnapshot.hero.answersMentioning}건.`
 const homeCard = {
   kind: 'home' as const,
   kicker: '예약 전 10초 안전 점검',
@@ -29,13 +33,13 @@ const homeCard = {
   stat: `${((reportSnapshot.hero.mentionRate ?? 0) * 100).toFixed(1)}%`,
   statLabel: `‘${reportSnapshot.hero.labelShort}’를 말한 AI 답변 · ${reportSnapshot.hero.answersMentioning}/${reportSnapshot.hero.answersTotal}`,
   sub: '장소 유형 8개를 누르면 바로 복사할 안전 질문이 나옵니다',
-  badge: `매주 갱신 · ${homeWeek} 실측`,
+  badge: `매주 측정 · ${homeWeek} 실측`,
 }
 
 export const metadata: Metadata = {
   title: '퇴실 전 체크 — AI 추천에 빠진 안전·위생·대피를 예약 전에 확인',
   description:
-    '예약 버튼 10분 전, AI가 추천한 숙소·식당·시설의 답변에서 비상구·완강기·소화기·지진 대피·위생·알레르기 언급이 빠진 항목을 소방청·행안부·식약처 기준과 대조해 현장 점검표로 만듭니다. 데이터 출처: GenRank.com',
+    '아이·부모님과 떠나는 가족이 결제하기 직전에 쓰는 점검표. AI가 추천한 숙소·식당·시설의 답변에서 비상구·완강기·소화기·지진 대피·위생·알레르기 언급이 빠진 항목을 소방청·행안부·식약처 기준과 대조합니다. 데이터 출처: GenRank.com',
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
@@ -44,13 +48,13 @@ export const metadata: Metadata = {
     url: '/',
     title: '퇴실 전 체크 — AI 추천에 빠진 안전을 예약 전에 확인',
     description:
-      'AI 답변 468건 중 ‘비상구’를 말한 답변은 0건. AI가 추천한 곳의 답변에서 빠진 안전·위생·대피 항목을 공공 기준과 대조해 점검표로 만듭니다. 데이터 출처: GenRank.com',
+      `${heroLine} 아이·부모님과 떠나기 전에 물어볼 안전 질문을 골라 줍니다. 데이터 출처: GenRank.com`,
     images: [ogImageEntry(homeCard)],
   },
   twitter: {
     card: 'summary_large_image',
     title: '퇴실 전 체크 — AI 추천에 빠진 안전을 예약 전에 확인',
-    description: 'AI 답변 468건 중 ‘비상구’를 말한 답변은 0건. 예약 전에 확인할 안전 점검표. 출처: GenRank.com',
+    description: `${heroLine} 예약 전에 확인할 안전 점검표. 출처: GenRank.com`,
     images: [ogImageEntry(homeCard).url],
   },
 }
@@ -58,7 +62,6 @@ export const metadata: Metadata = {
 export default async function HomePage() {
   const view = await loadHomeView()
   const snap = reportSnapshot
-  const heroStat = snap.hero
 
   const serviceTopics = Array.from(new Set(PLACE_TYPES.flatMap((p) => p.topicIds)))
   const topicStandards = serviceTopics
@@ -89,36 +92,22 @@ export default async function HomePage() {
 
       <div className="wrap home-v4">
         <section className="home-hero" aria-labelledby="home-title">
-          <p className="eyebrow eyebrow-accent home-kicker">예약 전 10초 안전 점검</p>
+          <p className="eyebrow eyebrow-accent home-kicker">아이·부모님과 떠나기 전, 결제 직전 10초</p>
           <h1 className="home-title" id="home-title" aria-label="어디 가세요?">
             어디 <span className="home-title-em">가세요?</span>
           </h1>
-          <p className="home-sub">누르면 바로 복사할 질문이 나옵니다.</p>
+          <p className="home-sub">AI 추천에 빠진 안전 질문을 골라 드립니다.</p>
 
+          <PlacePicker silent={silentTopics(snap)} />
+          <p className="place-note">숫자는 AI가 한 번도 말하지 않은 안전 항목 수입니다.</p>
+
+          <RecentCheckBar currentWeek={snap.weekStart} />
           <BlindSpotBar hero={snap.hero} snapshot={snap} />
-
-          <PlacePicker sourceRow />
         </section>
 
-        <RecentCheckBar />
-
-        {view.preview ? <PreviewBanner /> : null}
-        {view.error ? <ErrorPanel error={view.error} /> : null}
-
-        <section className="home-strip" aria-label="AI 안전 리포트 요약">
-          <Link href="/report" className="home-strip-link">
-            <span>
-              AI 답변 <strong>{heroStat.answersTotal.toLocaleString('ko-KR')}건</strong>
-            </span>
-            <span className="home-strip-dot" aria-hidden="true">
-              ·
-            </span>
-            <span>
-              {heroStat.labelShort} 언급 <strong>{heroStat.answersMentioning.toLocaleString('ko-KR')}건</strong>
-            </span>
-            <span className="home-strip-more">리포트 보기 →</span>
-          </Link>
-        </section>
+        <HomeTicket snapshot={snap} />
+        <DepartureAlarm label="가족 여행" pagePath="/card" seed="home" compact />
+        <GenrankRow />
 
         <WeeklyBadge weekStart={snap.weekStart} className="home-weekly" />
 
@@ -130,6 +119,17 @@ export default async function HomePage() {
         <details className="home-fold" id="make">
           <summary>질문·지역별로 자세히 찾아보기</summary>
           <div className="home-fold-body">
+            {/* 위쪽 화면은 저장된 집계로 그리므로, 실시간 목록의 상태는 이 안에서만 알린다 */}
+            {view.preview ? <PreviewBanner /> : null}
+            {view.error ? (
+              <StatusNotice
+                notice={{
+                  tone: 'info',
+                  title: view.error.title,
+                  body: '지금은 실시간 질문 목록만 볼 수 없습니다. 위의 점검표와 질문 카드는 그대로 쓸 수 있습니다.',
+                }}
+              />
+            ) : null}
             <HomeSelector placeTypes={view.placeTypes} regions={view.regions} />
             <p className="home-fold-more">
               <Link href="/search">

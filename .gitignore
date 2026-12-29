@@ -24,3 +24,6 @@ next-env.d.ts
 *.log
 /coverage
 .vercel
+
+# README 첫 화면에 쓰는 캡처. 반드시 커밋한다 (위 규칙이 바뀌어도 제외되지 않게)
+!/docs/screens/

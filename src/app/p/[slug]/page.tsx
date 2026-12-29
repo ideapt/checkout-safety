@@ -38,7 +38,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
     stat: view.report ? `${view.report.absentCount + view.report.negatedCount}/${view.topics.length}` : '',
     statLabel: view.report ? `안전 항목 중 직접 확인 필요 · 이 장소를 언급한 답변 ${view.report.answersOk}곳` : '',
     sub: view.usedQuestion ? `“${view.usedQuestion.text}” 답변 재대조 · 측정 주 ${weekLabel(view.weekStart)}` : '장소가 언급된 AI 답변을 안전 항목과 대조합니다',
-    badge: `매주 갱신 · ${weekLabel(view.weekStart)} 실측`,
+    badge: `매주 측정 · ${weekLabel(view.weekStart)} 실측`,
   })
   return {
     title,

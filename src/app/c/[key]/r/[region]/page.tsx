@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     stat: lowest ? `${lowest.coverage!.gaps}/${lowest.coverage!.topics}` : '',
     statLabel: lowest ? '안전 항목 중 직접 확인 필요' : '',
     sub: `${place} 지역 질문 ${view.questionCount ?? '—'}개 대조 · 측정 주 ${weekLabel(view.weekStart)}`,
-    badge: `매주 갱신 · ${weekLabel(view.weekStart)} 실측`,
+    badge: `매주 측정 · ${weekLabel(view.weekStart)} 실측`,
   })
   return {
     title,

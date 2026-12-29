@@ -8,7 +8,7 @@
 
 export const RECENT_KEY = 'precheck:recent:v1'
 
-export type RecentCheckKind = 'quick' | 'check' | 'place'
+export type RecentCheckKind = 'quick' | 'check' | 'place' | 'card'
 
 export type RecentCheck = {
   kind: RecentCheckKind
@@ -26,7 +26,7 @@ export type RecentCheck = {
   weekStart?: string | null
 }
 
-const KINDS: RecentCheckKind[] = ['quick', 'check', 'place']
+const KINDS: RecentCheckKind[] = ['quick', 'check', 'place', 'card']
 
 function cleanText(value: unknown, max: number): string {
   if (typeof value !== 'string') return ''
@@ -89,6 +89,7 @@ export function writeRecent(record: Omit<RecentCheck, 'updatedAt'> & { updatedAt
 /** "3/11 답함" 처럼 한 줄 진행 문구 */
 export function recentProgressText(r: Pick<RecentCheck, 'done' | 'total' | 'kind'>): string {
   if (r.total <= 0) return '진행 기록 없음'
+  if (r.kind === 'card') return `질문 ${r.total}개 보냄`
   const verb = r.kind === 'quick' ? '답함' : '확인함'
   return `${r.done}/${r.total} ${verb}`
 }

@@ -31,7 +31,7 @@ const reportCard = {
   stat: `${((snapshot.hero.mentionRate ?? 0) * 100).toFixed(1)}%`,
   statLabel: `‘${snapshot.hero.labelShort}’ 언급률 · ${snapshot.hero.answersMentioning}/${snapshot.hero.answersTotal}`,
   sub: `8개 장소 유형 · 질문 ${snapshot.sample.questions}개 · AI ${snapshot.models.length}곳 답변 ${snapshot.sample.answersOk}건을 15개 안전 항목과 대조`,
-  badge: `매주 갱신 · ${weekText} 실측`,
+  badge: `매주 측정 · ${weekText} 실측`,
 }
 
 export const metadata: Metadata = {
@@ -298,7 +298,7 @@ export default function ReportPage() {
           </div>
 
           <p className="heat-scroll-hint">← 좌우로 밀면 15개 안전 항목을 모두 볼 수 있습니다 →</p>
-          <div className="heat-scroll">
+          <div className="heat-scroll" tabIndex={0}>
             <table className="heat-table heat-place">
               <thead>
                 <HeatHeader />
@@ -386,7 +386,7 @@ export default function ReportPage() {
           </div>
 
           <p className="heat-scroll-hint">← 좌우로 밀면 15개 안전 항목을 모두 볼 수 있습니다 →</p>
-          <div className="heat-scroll">
+          <div className="heat-scroll" tabIndex={0}>
             <table className="heat-table heat-model">
               <thead>
                 <HeatHeader />

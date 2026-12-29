@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { Icon, TopicIcon } from './Icons'
+import { TOPIC_BY_ID } from '@/lib/safety-gap'
 import {
   decodeAnswers, encodeAnswers, hasAnsweredBeyondTop, quickMessage, quickResult, restItems, scopedItems,
   topItems, unanswered,
@@ -183,14 +184,14 @@ export function QuickCheck({
             className="quick-badge quick-basis-trigger"
             aria-expanded={openTip === item.id}
             aria-controls={`quick-basis-${item.id}`}
-            aria-label={`${item.label}: AI 언급 ${item.mentioned}/${item.answers} — 공공 기준 보기`}
+            aria-label={`${TOPIC_BY_ID[item.id].label}: AI 언급 ${item.mentioned}/${item.answers} — 공공 기준 보기`}
             onClick={() => setOpenTip(openTip === item.id ? null : item.id)}
             onKeyDown={(e) => {
               if (e.key === 'Escape') setOpenTip(null)
             }}
           >
             <span>
-              AI {item.mentioned}/{item.answers} 언급
+              ‘{TOPIC_BY_ID[item.id].labelShort}’ 언급 AI {item.mentioned}/{item.answers}
             </span>
             <Icon name="info" size={14} />
           </button>

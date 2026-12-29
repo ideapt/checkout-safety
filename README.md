@@ -1,26 +1,58 @@
 # 퇴실 전 체크
 
-> **예약 버튼을 누르기 직전, AI가 추천한 곳의 답변에서 빠진 안전·위생·대피 항목을 공공 기준과 대조해 현장 점검표로 남기는 도구.**
+> **아이·부모님과 떠나는 가족이 숙소나 식당을 결제하기 직전, AI 추천에 빠진 안전 질문 3개를 뽑아 업체에 바로 보내는 도구.**
 
-GenRank.com 개발·영상 공모전 2027 **개발 트랙** 출품작입니다 (참가번호 0904).
-GenRank.com API v2가 모은 AI 패널(한국어 지수 현재 6곳 — `/models` 실측)의 실제 답변 원문을 읽고, 그 답변이 **말하지 않은** 안전·위생·대피 항목(비상구, 완강기, 소화기, 지진 옥외대피소, 위생, 알레르기, 접근성 등)을 소방청·행정안전부·식약처 기준과 대조해 체크리스트로 만듭니다.
+| 1. 갈 곳을 고른다 | 2. 질문 카드가 나온다 | 3. 받은 답을 적는다 |
+| --- | --- | --- |
+| ![휴대폰 첫 화면. 장소 8칸마다 AI가 한 번도 말하지 않은 안전 항목 수가 적혀 있다](docs/screens/home-390.png) | ![아이와 숙소 가기 전 물어볼 질문 3개가 티켓 모양 카드에 있다](docs/screens/card-390.png) | ![숙소 안전 점검표에서 예와 아니요로 답하는 화면](docs/screens/quick-390.png) |
 
-- 데이터 출처: **GenRank.com** (API v2, 한국어 지수, 주간 측정 — 측정 주는 일요일 00:00 KST 시작)
-- 대시보드·차트·AI 비교표가 아닙니다. 결과물은 저장·공유·인쇄할 수 있는 **점검표 하나** — 그리고 그 점검표들이 어디가 비었는지 모은 주간 **「AI 안전 사각지대 리포트」(`/report`)** 입니다.
+| 가족 대화방에 보내는 이미지 (`/api/card`) | 데스크톱 첫 화면 (1440px) |
+| --- | --- |
+| ![아이·부모님과 숙소·식당에 갈 때의 질문 카드 이미지](docs/screens/share-card.png) | ![데스크톱 첫 화면](docs/screens/home-1440.png) |
+
+- 공개 주소: https://checkout-safety.vercel.app · 시연 영상: https://youtu.be/O9qTabTmy1M
+- GenRank.com 개발·영상 공모전 2027 **개발 트랙** 출품작 (참가번호 0904)
+- 데이터 출처: **GenRank.com** (API v2, 한국어 지수, 주간 측정. 측정 주는 일요일 00:00 KST 시작)
 - GenRank.com은 이 서비스의 운영사가 아니며, 이 서비스를 보증하지 않습니다.
 
----
+## 실제 결과 예시: 아이와 숙소에 갈 때
 
-## v6 심사위원 5초 요약 (코드·문서만 읽어도 보이는 네 가지)
+`/card?t=stay&w=kid` 화면이 내놓는 결과입니다. GenRank.com 측정 주 2026-12-27(2026-53주), 숙소 질문 8개에 대한 AI 답변 48건에서 셌습니다.
 
-1. **독창성 — 역방향 안전 감사(순위가 아니라 ‘AI가 말하지 않은 것’을 검출)**
-   GenRank.com 순위를 다시 그리지 않습니다. AI 답변 468건에서 **비상구 언급 0건(0.0%) · 위생 9.6% · 주차 9.6%** 처럼 빠진 항목을 찾아, 소방청·행안부·식약처 공공 기준과 대조한 「퇴실 전 점검표」로 바꿉니다. 홈 첫 화면의 **실측 사각지대 미니 비교 바**(`src/components/BlindSpotBar.tsx`)가 이 발상을 1초에 보여 줍니다.
-2. **재방문·알림 장치 — `.ics` 출발 전날 알림 + 최근 점검 이어 보기 + 주간 갱신 배지**
-   `/quick/{유형}`·`/check/{질문}`에서 출발일을 고르면 **출발 전날 20:00 KST** 알림이 담긴 `.ics` 파일을 브라우저에서 바로 내려받습니다(`src/lib/ics.ts`, RFC 5545 이스케이프·75옥텟 접기·VALARM, 서버·로그인 불필요). 답·체크 진행은 `localStorage`(`precheck:recent:v1`)에 남아 홈의 **「최근 점검 이어 보기」** 바(`src/components/RecentCheckBar.tsx`)로 이어집니다. 「매주 갱신 · 현재 2026-53주 실측」 배지와 다음 주에 다시 볼 이유 한 줄(`src/components/WeeklyBadge.tsx`)이 홈·점검표에 있습니다.
-3. **자료별 GenRank.com 원문 링크 매핑**
-   모든 데이터에 그 자료의 GenRank.com 공개 원문 페이지가 붙습니다 — 표는 `src/lib/genrank-links.ts` 의 `GENRANK_LINK_MAP`. 카테고리 `https://www.genrank.com/ko-kr/c/{categoryKey}` · 지역 카테고리 `/ko-kr/c/{categoryKey}/r/{regionSlug}` · 질문 `/ko-kr/q/{questionSlug}` · 장소 `/ko-kr/e/{entitySlug}`. 홈(미니 바 3항목의 대표 질문 + 장소 카드 아래 8개 유형 원문 칩) · `/quick/{type}` · `/check/{slug}`(항목별 행·서비스 비교·장소 칩·답변 원문) · `/c/{key}`(질문 행·상위 장소) · `/p/{slug}`(질문·분류) · `/r/{region}` · `/search` · `/report`(히트맵 유형 행·사각지대 카드·질문별 표)에 빠짐없이 노출합니다.
-4. **페이지별 SEO 메타 + 동적 OG 이미지(1200×630 PNG)**
-   모든 라우트(`/`, `/quick/{type}`, `/check/{slug}`, `/c/{key}`, `/c/{key}/r/{region}`, `/p/{slug}`, `/r/{region}`, `/search`, `/guide`, `/report`)가 `generateMetadata` 로 고유한 `title`·`description`·`alternates.canonical`·`openGraph.images` 를 설정합니다. 공유 카드는 `src/app/api/og/route.tsx`(`next/og` `ImageResponse`)가 페이지마다 다른 제목·실측 수치·막대로 그리며, 한글 깨짐을 막기 위해 Noto Sans KR 부분집합 TTF(OFL, `assets/fonts/`)를 직접 읽습니다. 주소·문구 생성은 `src/lib/og.ts`.
+| 답변에서 센 항목 | 단어가 나온 답변 | 업체에 보낼 질문 | 뽑힌 이유 |
+| --- | --- | --- | --- |
+| 어린이 안전 | 16/48 | 창문과 난간에 아이가 떨어지지 않게 막는 장치가 있나요? | 아이에게 필요 |
+| 비상구·피난로 | 0/48 | 비상구가 있고, 나가는 길이 막혀 있지 않나요? | AI가 적게 말함 |
+| 소화기·화재경보 | 0/48 | 가까운 곳에 소화기와 화재경보기가 있나요? | AI가 적게 말함 |
+
+숫자는 항목별 단어 목록([`src/lib/safety-gap.ts`](src/lib/safety-gap.ts))이 나온 답변 수입니다. 질문은 그 항목에서 꼭 확인할 것을 하나 고른 것입니다. 예를 들어 어린이 안전 16건에는 "키즈", "어린이", "난간" 같은 단어가 나온 답변이 모두 들어가며, 추락 방지를 말한 답변이 16건이라는 뜻은 아닙니다.
+
+숫자는 화면이 열릴 때 [`src/data/safety-report.json`](src/data/safety-report.json)에서 계산합니다. 이 표가 스냅샷과 달라지면 [`tests/v7.test.ts`](tests/v7.test.ts)의 "README 결과 예시" 테스트가 실패합니다. 원문은 [GenRank.com 숙소 카테고리](https://www.genrank.com/ko-kr/c/places-accommodations)에서 볼 수 있습니다.
+
+질문을 고르는 규칙은 [`src/lib/question-card.ts`](src/lib/question-card.ts)에 있습니다.
+
+1. 함께 가는 사람에게 필요한 항목을 하나씩 넣습니다. 아이는 어린이 안전·물놀이·알레르기, 부모님은 접근성·응급 장비 순서입니다. 헬스·병원·반려동물 시설처럼 아이 전용 항목이 없는 곳에서는 화면에 그렇게 알립니다.
+2. 남은 자리는 고른 장소에서 AI 답변이 적게 말한 안전 항목 순서로 채웁니다. 편의에 가까운 주차와 반려동물 규정은 뺍니다.
+
+## 5초 요약
+
+1. **누가 언제 쓰나**: 아이나 부모님과 떠나는 가족이 결제 버튼을 누르기 직전에 씁니다. 로그인은 없습니다.
+2. **무엇이 다른가**: 순위를 다시 보여 주지 않고, AI 답변이 **말하지 않은** 안전 항목을 찾아 업체에 보낼 질문으로 바꿉니다. AI 답변 468건 가운데 비상구를 말한 답변은 0건입니다.
+3. **다음 행동**: 질문 카드를 글이나 이미지로 보내고, 답을 점검표에 적고, 출발 전날 저녁 8시 알림(`.ics`)을 받습니다. 하던 점검은 첫 화면에서 이어집니다.
+4. **다시 올 이유**: GenRank.com 측정은 매주 바뀝니다. 스냅샷을 새 주로 갱신하면 앞 주를 `safety-report.prev.json`으로 남기고, 달라진 항목을 화면에 적습니다. 지금은 첫 주라 비교할 앞 주가 없습니다.
+5. **원문 확인**: 장소·질문·카테고리마다 GenRank.com 원문 링크가 붙습니다. 주소 규칙은 [`src/lib/genrank-links.ts`](src/lib/genrank-links.ts)에 모았습니다.
+6. **검색 노출**: 화면 라우트 11개가 고유한 제목·설명·공유 이미지를 갖습니다. 이미지는 `/api/og`가 그립니다.
+
+### v7에서 바뀐 것
+
+| 항목 | 바뀐 것 | 코드 |
+| --- | --- | --- |
+| 예약 전 질문 카드 | 누구와, 어디(두 곳까지) 가는지 고르면 질문 3개. 조합은 108가지 | `src/app/card`, `src/lib/question-card.ts` |
+| 이미지 공유 | 1080×1350 PNG. 주소에는 장소와 사람만 받고 수치는 서버가 다시 계산 | `src/app/api/card/route.tsx` |
+| 장소별 빈칸 비교 | 장소마다 AI가 한 번도 말하지 않은 항목 수 (숙소 11개 중 6개, 식당 7개 중 2개) | `silentTopics()` |
+| 디자인 | 그림자 카드 대신 먹선 표와 절취선 티켓. 360·390·768·1440px 기준과 이유를 주석에 적음 | `src/app/globals.css` v7 블록 |
+| 지난주 비교 | 앞 주 집계가 있을 때만 달라진 항목을 표시 | `src/lib/week-change.ts` |
+| API 한도 초과 | 첫 화면과 저장된 질문의 점검표가 오류 화면 대신 저장된 집계로 동작 | `src/app/page.tsx`, `src/components/SavedCheck.tsx` |
 
 ---
 
@@ -30,7 +62,7 @@ GenRank.com API v2가 모은 AI 패널(한국어 지수 현재 6곳 — `/models
 git clone https://github.com/ideapt/checkout-safety.git && cd checkout-safety
 npm install
 echo "GENRANK_API_KEY=grk_…" > .env.local   # 서버 전용 키 (커밋 금지, .gitignore 제외)
-npm test                                   # 44 tests pass
+npm test                                   # 56 tests pass
 npm run build && npm start                 # http://localhost:3100 (또는 Vercel 배포)
 ```
 
@@ -49,9 +81,9 @@ npm run build && npm start                 # http://localhost:3100 (또는 Verce
 - 키가 **없을 때만** "예시 구조 프리뷰"(가상 이름 `예시 …`, 답변 `예시 답변(가상)`, 상단 배너)를 보여 줍니다. 키가 있는데 API가 실패하면(401·429·503 등) 프리뷰로 대체하지 않고 원인을 정직하게 표시합니다.
 - 키는 서버 환경변수(또는 배포 플랫폼의 환경변수)로만 넣습니다. `.env*`·`.genrank-cache/` 는 `.gitignore` 제외, 키 값은 어떤 파일·로그·리포트에도 기록하지 않습니다.
 
-### v6 변경 요약 (2026-12-28 — 1차 AI 심사 52.9/80 의 ‘놓친 조건’ 반영)
+### v6 변경 요약
 
-| 심사 지적 | v6 반영 |
+| 항목 | v6 반영 |
 | --- | --- |
 | **GenRank.com 연결 +4.2** — “홈·설명서 링크뿐, 자료별 원문 링크 없음” | `src/lib/genrank-links.ts` 매핑표 + 홈·`/quick/{type}`·`/check/{slug}`·`/c/{key}`·`/c/{key}/r/{region}`·`/p/{slug}`·`/r/{region}`·`/search`·`/report` 모든 카드·표에 원문 딥링크. 샘플 URL 5개는 브라우저로 실제 페이지 열림 확인(카테고리 `/ko-kr/c/places-accommodations`, 질문 `/ko-kr/q/accommodations-best-pet-friendly`, 장소 `/ko-kr/e/signiel-seoul` 등) |
 | **사용자와 문제 +3.3** — “재방문 이유·알림 장치가 안 보임” | `.ics` 출발 전날 알림(`DepartureAlarm` + `lib/ics.ts`) · `localStorage` 최근 점검 이어 보기(`RecentCheckBar` + `lib/recent-check.ts`) · 주간 갱신 배지(`WeeklyBadge`) |
@@ -75,12 +107,6 @@ npm run build && npm start                 # http://localhost:3100 (또는 Verce
 
 > 위 수치는 `scripts/build-safety-report.mjs` 가 GenRank.com API v2 응답 원문(468건)을 점검표와 같은 판정 함수(`src/lib/safety-gap.ts`)로 다시 세어 만든 `src/data/safety-report.json` 스냅샷에서 나옵니다. 합계·분모는 `tests/safety-report.test.ts` 가 검사합니다. 판정은 키워드 기반이며 **AI 답변이 그 항목을 말했는지**만 뜻하고 실제 시설의 안전 상태를 뜻하지 않습니다.
 
-### 화면 (빠른 점검표, 390px)
-
-| 1. 갈 곳을 고른다 | 2. 아는 것만 답한다 | 3. 물어볼 글을 복사한다 |
-| --- | --- | --- |
-| ![장소 고르기](public/guide/step1.webp) | ![예·아니요 답하기](public/guide/step2.webp) | ![문의 글 복사](public/guide/step3.webp) |
-
 > 아래에서 말하는 `checks/` 폴더(이전 검증 기록과 캡처)는 이 묶음에 들어 있지 않습니다.
 
 ---
@@ -89,7 +115,8 @@ npm run build && npm start                 # http://localhost:3100 (또는 Verce
 
 | 화면 | URL | 하는 일 |
 | --- | --- | --- |
-| 홈 | `/` | 한 줄 문제 정의 + **이번 주 실측 수치(468건 중 ‘비상구’ 0건)** + **장소 유형(8종) · 지역 선택 → 점검표 만들기**. 공공 기준 목록 |
+| 홈 | `/` | 장소 8칸(칸마다 AI가 말하지 않은 항목 수) · 이어 보기 · 실측 막대 · 질문 카드 미리 보기 · 전날 알림. 질문·지역별 찾기와 공공 기준은 접어 둠 |
+| **예약 전 질문 카드** | `/card?t={장소}&w={사람}` | 장소 두 곳까지, 사람은 `kid`·`parent`. 질문 3개를 글이나 이미지로 보낸다 |
 | **빠른 점검표** | `/quick/{유형}` | 유형 8종. AI가 적게 말한 항목부터 보여 준다. 예·아니요로 답하고, 비워 둔 항목만 문의 글(문자용·전화용)로 복사한다. ‘아니요’에는 대처법, 가족 공유 링크(`?a=`), 글자 크게. 항목과 순서는 리포트 스냅샷에서 나온다 (`src/lib/quick-check.ts`) |
 | 사용 설명서 | `/guide` | 3단계 화면 안내와 자주 묻는 질문 |
 | **AI 안전 사각지대 리포트** | `/report` | **v2 신규.** 이번 주 78개 질문·AI 6곳 답변 468건을 **AI 서비스 × 안전 항목**, **장소 유형 × 안전 항목** 교차표(히트맵)로 집계. 유형별 사각지대와 예시 질문, 질문별 판정 78개, 방법과 한계. 「리포트 요약 복사」 |
@@ -198,7 +225,7 @@ Base `https://www.genrank.com/api/v2` · 모든 요청에 `language=ko` · `Auth
 - `src/lib/verify-links.ts` — 장소 유형별 공식 확인 링크.
 - `src/lib/seo.ts` — `BreadcrumbList` JSON-LD·절대 주소.
 
-단위 테스트(29건 — 안전 빈칸 14건 + 리포트 집계·문의 스크립트·커밋 스냅샷 무결성 10건 + 빠른 점검표 5건):
+단위 테스트(56건: 안전 빈칸 14 · 리포트 집계 10 · 빠른 점검표 10 · 알림·원문 링크·공유 이미지·이어 보기 10 · 질문 카드·문서 수치 12):
 
 ```bash
 npm test
@@ -251,7 +278,7 @@ npm run build && npm run start   # 프로덕션 빌드 → http://localhost:3100
 | `npm run dev` | 개발 서버 |
 | `npm run build` | 프로덕션 빌드(타입 검사 포함) |
 | `npm run start` | 프로덕션 서버 (포트 3100) |
-| `npm test` | `safety-gap`·주차 라벨·리포트 집계·문의 스크립트·스냅샷 무결성 유닛 테스트와 빠른 점검표 테스트 (29건) |
+| `npm test` | `safety-gap`·주차 라벨·리포트 집계·문의 스크립트·스냅샷 무결성 유닛 테스트, 빠른 점검표, 질문 카드, README 수치 일치 테스트 (56건) |
 | `npm run report` | `scripts/build-safety-report.mjs` — 리포트 스냅샷 생성/갱신 |
 | `GENRANK_API_KEY=… python3 scripts/screenshot_v2.py` | **v2 검증**: 빌드된 서버를 띄워 11개 라우트 200·키 유출 0·`/report` 지표·복사·체크 동작·모바일 넘침 0 확인 → `checks/v2_*.png`·`checks/v2-check-report.json` 후 서버 종료 |
 | `GENRANK_API_KEY=… python3 scripts/screenshot_live.py` | 1차 실데이터 검증: 12개 라우트 HTTP 상태·실데이터 표시 확인 → `checks/live_*.png`·`checks/live-check-report.json` |
@@ -285,10 +312,10 @@ Next.js 16 App Router (Node)  ── ISR revalidate 1h (/, /report, /c/*, /check
 https://www.genrank.com/api/v2  (GET, Bearer, language=ko)
 ```
 
-- **키 미설정** → `load*` 가 `lib/preview.ts` 의 가상 예시를 사용하고 모든 페이지에 프리뷰 배너를 붙임. (`/report` 는 커밋된 실측 스냅샷을 그대로 보여 주고, 측정 주·출처를 명시)
+- **키 미설정** → `load*` 가 `lib/preview.ts` 의 가상 예시를 사용하고 그 예시가 보이는 자리에 프리뷰 배너를 붙임. 홈·`/quick`·`/card` 는 키와 상관없이 저장된 실측 집계로 그림. (`/report` 는 커밋된 실측 스냅샷을 그대로 보여 주고, 측정 주·출처를 명시)
 - **키 설정** → 같은 `load*` 가 API 응답을 정규화. 실패 시 `errorCopy()` 로 원인·힌트 표시(프리뷰로 대체 안 함).
 - **장소 유형 감지**: 질문 `categories[]` 또는 카테고리 key를 `place-types.ts` 정규식으로 매핑.
-- **리포트**: `/report` 는 스냅샷 JSON 만 읽는 정적 페이지(ISR 1h). 홈 히어로 수치도 같은 스냅샷을 읽되, 스냅샷의 측정 주와 홈의 측정 주가 다르면 수치를 숨기고 이유를 적습니다.
+- **리포트**: `/report` 는 스냅샷 JSON 만 읽는 정적 페이지(ISR 1h). 홈의 수치도 같은 스냅샷을 읽습니다.
 - **배포**: Vercel(환경변수만 설정) / Cloudflare(`@opennextjs/cloudflare`) / 자체 서버(`next start`). 배포별 캐시 특성은 설계서 §10.
 
 ### SEO · GEO (검색 노출 · GenRank.com 연결)
@@ -310,7 +337,7 @@ https://www.genrank.com/api/v2  (GET, Bearer, language=ko)
 
 ### 디자인
 
-종이 점검표·현장 안전 매뉴얼에서 가져온 에디토리얼 타이포그래피 — 미색 종이 `#F6F3EC`, 먹색 잉크 `#171614`, 소방 주황 `#B8421B`, 딥 포레스트 `#1E4D3B`, Noto Serif KR 헤드라인 + Pretendard 본문, 직접 그린 24px SVG 선 아이콘, 390px 모바일 우선. 리포트의 히트맵은 라이브러리 없이 CSS 그리드·표(세로쓰기 항목명, 0%는 소방 주황 블록·30% 이상은 딥 포레스트 블록, 각 칸에 정확한 수치와 접근성 라벨). 그라데이션·이모지·유리 효과·의미 없는 수식어를 쓰지 않습니다.
+여행 티켓과 종이 점검표에서 가져왔습니다. 크림 바탕 `#FAF4E8`, 먹색 `#1C1917`, 주황 `#C2410C`를 쓰고 글꼴은 Pretendard입니다. 칸은 그림자 대신 먹선으로 나누고, 절취선은 업체에 보내는 카드에만 씁니다. 주황은 누를 것과 AI 답변을 센 숫자에 씁니다. 휴대폰 390×844 첫 화면에 장소 8칸이 모두 들어오고, 768px부터 홈 티켓의 절취선이 세로로 섭니다. 아이콘은 직접 그린 24px SVG입니다.
 
 ---
 
@@ -334,7 +361,7 @@ https://www.genrank.com/api/v2  (GET, Bearer, language=ko)
 ```bash
 cd downloads/genrank-2027/checkout-safety
 export GENRANK_API_KEY="$GENRANK_API_KEY"   # 또는 배포 플랫폼 환경변수. .env.local 에 적어도 git 제외
-npm test                                     # 44 tests pass (v6: .ics·원문 링크·OG·최근 점검 10건 추가)
+npm test                                     # 56 tests pass
 node scripts/build-safety-report.mjs         # 스냅샷 재현(캐시 재사용 시 API 0회)
 npm run build                                # next build + TypeScript
 python3 scripts/v6_verify.py                 # 서버 기동 → 반응형·메타·OG·.ics·최근 점검→위 동작·스크린샷 확인
@@ -357,7 +384,7 @@ v2 검증 결과는 `checks/v2-check-report.json`, 1차 실검증 결과는 `che
 
 ## AI 도구 활용 범위 (사람이 정한 것 · AI가 구현·검증한 것)
 
-공모전 심사(AI 심사위원 + CEO)에서 “무엇을 AI가 했고 무엇을 사람이 정했는가”가 드러나도록 투명하게 적습니다.
+AI가 한 일과 사람이 정한 일을 나눠 적습니다.
 
 | 구분 | 내용 |
 | --- | --- |
@@ -365,17 +392,12 @@ v2 검증 결과는 `checks/v2-check-report.json`, 1차 실검증 결과는 `che
 | AI 도구가 구현·설계한 것 | Claude(코딩 AI)가 코드·CSS·테스트·문서의 초안 작성과 리팩터링, 한국어 문장 다듬기, `/quick`·`/guide`와 그 테스트 5건 작성·병합. Pickle(AI 어시스턴트)이 15개 안전 항목과 키워드 사전·오탐 가드, 공공 기준 매핑, 8개 장소 유형 ↔ GenRank.com 카테고리 연결, 판정 규칙(부정 언급은 언급으로 세지 않음·‘답변 × 적용 항목’을 분모로), 히어로 수치로 **8개 유형 공통 항목(비상구)** 을 고른 판단, 화면 설계(히트맵·사각지대 카드·문의 스크립트), v3 통합과 공공 기준 문구 보수 수정 |
 | AI 도구가 검증한 것 | GenRank.com API v2 실응답(측정 주 2026-12-27)으로 **78개 질문 · 468건 답변 · 3,498개 판정 칸** 수집과 캐시 원문 교차 재집계(비상구 0/468, 완강기 0/48), 키워드 오탐 확인(소화기내과·119·영유아 동반·사우나), **NFTC 301(2026. 3. 1. 시행)·안전신문고 운영 기관(행정안전부)** 공식 원문 확인, 공식 확인 링크 HTTP 응답 확인, **`npm test` 29/29 통과 · `npm run build` 성공**, 로컬 프로덕션 서버에서 실데이터 라우트 200·프리뷰 배너 0·콘솔 오류 0, 복사·localStorage·공유 링크·되돌리기·글자 크게·인쇄, 데스크톱(1440px)과 모바일 에뮬레이션 390px·360px 가로 넘침 0, 키 유출 0 |
 | 빠른 점검표·설명서 (`/quick`, `/guide`) | 페이지와 단위 테스트 5건은 Claude(AI)가 작성해 병합했고, Pickle(AI 어시스턴트)이 실데이터 연결 상태에서 위 수치로 교차 검증했다. **실제 휴대폰 기기(물리 스마트폰)에서의 현장 테스트는 아직 하지 않았으며, 배포 후 실제 기기에서 한 번 더 확인하는 것을 권장한다** |
+| v7 (질문 카드·디자인) | Claude(AI)가 사용자의 요청(가족 대상, 티켓 디자인, 질문 카드, 실측 데이터만 사용)을 받아 설계·코드·테스트·문서를 작성했다. API 키가 없는 환경에서 저장된 스냅샷으로 확인했으며, 키를 연결한 화면과 실제 휴대폰은 확인하지 않았다 |
 | 숫자의 출처 | 모든 수치는 `scripts/build-safety-report.mjs` → `src/data/safety-report.json` 에서만 나오며, 스냅샷 무결성 테스트가 합계·분모를 검사합니다. 판정이 키워드 기반이라는 한계와 실제 시설 안전을 보증하지 않는다는 점을 화면·README·`/llms.txt` 에 함께 적습니다 |
 | 저장소에서 제외한 것 | `checks/` 스크린샷·검증 로그·원문 증거, `.genrank-cache/` API 응답 원시 캐시, `.env*`(키)는 공개 저장소 정리와 API 키 안전을 위해 저장소에 담지 않는다(`.env.example` 만 포함) |
 
 ---
 
-## 제출 전 남은 일
+## 매주 갱신
 
-- GitHub **공개** 저장소 `ideapt/checkout-safety` 생성·푸시 — 로컬 `main` 커밋 완료(68개 파일, `.env*`·`.genrank-cache/`·`checks/` 제외). 저장소 생성 후 `origin main` 푸시 대기 중
-- 공개 배포 (Vercel 등) + `GENRANK_API_KEY`·`NEXT_PUBLIC_SITE_URL` 환경변수 설정, 배포 URL 에서 실데이터·`/report` 재확인 — 배포 플랫폼 로그인 후 진행 (저장소는 공개되어 있어 가져오기만 하면 됨)
-- 시연 영상(YouTube) — 예: “아이랑 가기 좋은 키즈 리조트” 검색 → 점검표 → AI 서비스 비교 → 문의 스크립트 복사 → 체크 → 공유 링크 → 인쇄 → `/report` 사각지대 리포트
-- 공모전 제출 양식의 추가 문구·설명(선택)
-
-키 연결·라우트·스크린샷 검증 체크리스트는 [`docs/API_SPEC_AND_ARCHITECTURE.md`](docs/API_SPEC_AND_ARCHITECTURE.md) §11·§13.
-GitHub 공개 저장소(`ideapt/checkout-safety`) 생성·푸시와 외부 배포는 저장소 생성·배포 플랫폼 로그인 후 진행합니다.
+`node scripts/build-safety-report.mjs`를 새 측정 주(일요일)에 실행하고 `safety-report.json`과 `safety-report.prev.json`을 함께 커밋합니다. 이때 README의 결과 예시 표도 새 수치로 고쳐야 테스트가 통과합니다.

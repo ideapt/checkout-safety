@@ -19,7 +19,7 @@ import {
   genrankQuestionLink,
   representativeQuestionForTopic,
 } from '../src/lib/genrank-links.ts'
-import { ogImageEntry, ogImageUrl, parseOgCard } from '../src/lib/og.ts'
+import { OG_VERSION, ogImageEntry, ogImageUrl, parseOgCard } from '../src/lib/og.ts'
 import {
   RECENT_KEY,
   parseRecent,
@@ -160,7 +160,7 @@ test('OG: 페이지 카드 → /api/og 주소 → 같은 카드로 되읽힌다'
   assert.ok(url.startsWith('/api/og?'))
   const qs = new URLSearchParams(url.split('?')[1])
   assert.equal(qs.get('k'), 'quick')
-  assert.equal(qs.get('v'), '6')
+  assert.equal(qs.get('v'), OG_VERSION)
   const back = parseOgCard(qs)
   assert.equal(back.kind, 'quick')
   assert.equal(back.kicker, '숙소 안전 점검표')
@@ -181,7 +181,7 @@ test('OG: 알 수 없는 kind 는 home 으로, 제어문자·꺾쇠는 지우고
   assert.equal(card.title.includes('>'), false)
   assert.ok([...card.title].length <= 96)
   assert.ok(card.title.endsWith('…'))
-  assert.equal(card.badge, '매주 갱신 · 2026-53주 실측')
+  assert.equal(card.badge, '매주 측정 · GenRank.com')
   // 페이지마다 주소가 다르다 (kind·제목·수치)
   const a = ogImageUrl({ kind: 'quick', title: '숙소 안전 점검표' })
   const b = ogImageUrl({ kind: 'quick', title: '식당 안전 점검표' })

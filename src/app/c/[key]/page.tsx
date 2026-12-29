@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     stat: lowest ? `${lowest.coverage!.gaps}/${lowest.coverage!.topics}` : view.questionCount !== null ? `${view.questionCount}` : '',
     statLabel: lowest ? '안전 항목 중 직접 확인 필요' : 'GenRank.com 질문',
     sub: `질문 ${view.questionCount ?? '—'}개 · 장소 ${view.brandCount !== null ? view.brandCount.toLocaleString('ko-KR') : '—'}곳 대조 · 측정 주 ${weekLabel(view.weekStart)}`,
-    badge: `매주 갱신 · ${weekLabel(view.weekStart)} 실측`,
+    badge: `매주 측정 · ${weekLabel(view.weekStart)} 실측`,
   })
   return {
     title,
