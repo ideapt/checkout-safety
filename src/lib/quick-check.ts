@@ -35,6 +35,9 @@ export type QuickItem = {
   mentioned: number
   /** 이 항목을 확인해야 하는 공공 기준 한 줄. 기준이 없으면 null */
   basis: QuickBasis | null
+  /** 이 항목을 말하지 않은 답변이 가장 많은 실제 GenRank.com 질문 — 항목 카드 옆 원문 링크용 */
+  exampleSlug: string | null
+  exampleText: string | null
 }
 
 /** 기준 문장에서 첫 문장만 짧게 잘라 툴팁에 쓴다. 숫자 사이의 마침표(2026. 3. 1. 처럼)에서는 끊지 않는다. */
@@ -83,6 +86,7 @@ export function quickItems(snapshot: SafetyReportSnapshot, placeTypeId: string):
       const stat = row.byTopic.find((t) => t.topicId === id)
       const copy = QUICK_COPY[id]
       const std = standardsForTopic(id)[0]
+      const ex = row.topicExamples?.[id] ?? null
       return {
         id,
         label: copy?.[0] ?? TOPIC_BY_ID[id].label,
@@ -90,6 +94,8 @@ export function quickItems(snapshot: SafetyReportSnapshot, placeTypeId: string):
         tip: copy?.[2] ?? '',
         answers: stat?.assessed ?? 0,
         mentioned: stat?.mentioned ?? 0,
+        exampleSlug: ex?.slug ?? null,
+        exampleText: ex?.text ?? null,
         basis: std
           ? {
               title: std.title,

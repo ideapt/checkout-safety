@@ -101,7 +101,14 @@ export type ReportPlaceTypeRow = {
   byTopic: ReportTopicRow[]
   blindSpots: ReportBlindSpot[]
   questions: ReportQuestionRow[]
+  /**
+   * 항목별 대표 질문 — 그 항목을 말하지 않은 답변이 가장 많은 질문(동률이면 먼저 만난 질문).
+   * 데이터 행(항목·수치) 옆에 붙는 GenRank.com 원문 링크의 주소로 쓴다. 빠뜨린 답변이 없으면 없다.
+   */
+  topicExamples: Record<string, ReportTopicExample>
 }
+
+export type ReportTopicExample = { slug: string; text: string; missing: number }
 
 export type ReportModelPlaceTypeCell = {
   placeTypeId: PlaceTypeId
@@ -439,6 +446,7 @@ export function aggregateSafetyReport(params: {
       byTopic,
       blindSpots,
       questions: acc.questions,
+      topicExamples: Object.fromEntries(acc.examples),
     }
   })
 

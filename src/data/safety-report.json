@@ -350,7 +350,64 @@
           "gapCount": 9,
           "mentionRate": 0.1818
         }
-      ]
+      ],
+      "topicExamples": {
+        "fire-exit": {
+          "slug": "accommodations-best-pet-friendly",
+          "text": "애견 동반 숙소 추천해 줘",
+          "missing": 6
+        },
+        "fire-equipment": {
+          "slug": "accommodations-best-pet-friendly",
+          "text": "애견 동반 숙소 추천해 줘",
+          "missing": 6
+        },
+        "evac-ladder": {
+          "slug": "accommodations-best-pet-friendly",
+          "text": "애견 동반 숙소 추천해 줘",
+          "missing": 6
+        },
+        "earthquake": {
+          "slug": "accommodations-best-pet-friendly",
+          "text": "애견 동반 숙소 추천해 줘",
+          "missing": 6
+        },
+        "hygiene": {
+          "slug": "accommodations-best-pool-villa",
+          "text": "커플 여행 가기 좋은 풀빌라 추천해 줘",
+          "missing": 6
+        },
+        "allergy": {
+          "slug": "accommodations-best-hocance",
+          "text": "호캉스로 인기 많은 호텔 추천해 줘",
+          "missing": 6
+        },
+        "accessibility": {
+          "slug": "accommodations-best-hocance",
+          "text": "호캉스로 인기 많은 호텔 추천해 줘",
+          "missing": 4
+        },
+        "parking": {
+          "slug": "accommodations-best-pet-friendly",
+          "text": "애견 동반 숙소 추천해 줘",
+          "missing": 6
+        },
+        "cctv": {
+          "slug": "accommodations-best-pet-friendly",
+          "text": "애견 동반 숙소 추천해 줘",
+          "missing": 6
+        },
+        "aed": {
+          "slug": "accommodations-best-pet-friendly",
+          "text": "애견 동반 숙소 추천해 줘",
+          "missing": 6
+        },
+        "child": {
+          "slug": "accommodations-best-pet-friendly",
+          "text": "애견 동반 숙소 추천해 줘",
+          "missing": 6
+        }
+      }
     },
     {
       "id": "camping",
@@ -579,7 +636,59 @@
           "gapCount": 7,
           "mentionRate": 0.3
         }
-      ]
+      ],
+      "topicExamples": {
+        "fire-exit": {
+          "slug": "travel-parks-best-general-2",
+          "text": "국립공원 야영장 중에 캠핑하기 좋은 곳 어디야?",
+          "missing": 6
+        },
+        "fire-equipment": {
+          "slug": "travel-parks-best-general-2",
+          "text": "국립공원 야영장 중에 캠핑하기 좋은 곳 어디야?",
+          "missing": 6
+        },
+        "earthquake": {
+          "slug": "campsites-best-general",
+          "text": "시설 좋은 오토캠핑장 추천해 줘",
+          "missing": 6
+        },
+        "hygiene": {
+          "slug": "travel-parks-best-general-2",
+          "text": "국립공원 야영장 중에 캠핑하기 좋은 곳 어디야?",
+          "missing": 6
+        },
+        "gas-electric": {
+          "slug": "campsites-best-general-2",
+          "text": "아이들 놀거리 많은 캠핑장 추천해 줘",
+          "missing": 5
+        },
+        "water": {
+          "slug": "campsites-best-general",
+          "text": "시설 좋은 오토캠핑장 추천해 줘",
+          "missing": 4
+        },
+        "parking": {
+          "slug": "campsites-best-general-2",
+          "text": "아이들 놀거리 많은 캠핑장 추천해 줘",
+          "missing": 6
+        },
+        "cctv": {
+          "slug": "travel-parks-best-general-2",
+          "text": "국립공원 야영장 중에 캠핑하기 좋은 곳 어디야?",
+          "missing": 6
+        },
+        "child": {
+          "slug": "campsites-best-general-6",
+          "text": "예약하기 힘든 인기 캠핑장 어디야?",
+          "missing": 6
+        },
+        "pet": {
+          "slug": "travel-parks-best-general-2",
+          "text": "국립공원 야영장 중에 캠핑하기 좋은 곳 어디야?",
+          "missing": 6
+        }
+      }
     },
     {
       "id": "dining",
@@ -921,7 +1030,44 @@
           "gapCount": 3,
           "mentionRate": 0.5714
         }
-      ]
+      ],
+      "topicExamples": {
+        "hygiene": {
+          "slug": "chinese-dining-jjajangmyeon",
+          "text": "짜장면 맛있는 중국집 추천해 줘",
+          "missing": 6
+        },
+        "food-safety": {
+          "slug": "chinese-dining-jjajangmyeon",
+          "text": "짜장면 맛있는 중국집 추천해 줘",
+          "missing": 6
+        },
+        "allergy": {
+          "slug": "chinese-dining-jjajangmyeon",
+          "text": "짜장면 맛있는 중국집 추천해 줘",
+          "missing": 6
+        },
+        "accessibility": {
+          "slug": "chinese-dining-jjajangmyeon",
+          "text": "짜장면 맛있는 중국집 추천해 줘",
+          "missing": 6
+        },
+        "parking": {
+          "slug": "chinese-dining-jjajangmyeon",
+          "text": "짜장면 맛있는 중국집 추천해 줘",
+          "missing": 6
+        },
+        "fire-exit": {
+          "slug": "chinese-dining-jjajangmyeon",
+          "text": "짜장면 맛있는 중국집 추천해 줘",
+          "missing": 6
+        },
+        "cctv": {
+          "slug": "chinese-dining-jjajangmyeon",
+          "text": "짜장면 맛있는 중국집 추천해 줘",
+          "missing": 6
+        }
+      }
     },
     {
       "id": "cafe",
@@ -1121,7 +1267,39 @@
           "gapCount": 3,
           "mentionRate": 0.5
         }
-      ]
+      ],
+      "topicExamples": {
+        "hygiene": {
+          "slug": "cafes-best-general",
+          "text": "카페 프랜차이즈 순위 알려줘",
+          "missing": 6
+        },
+        "food-safety": {
+          "slug": "cafes-best-general",
+          "text": "카페 프랜차이즈 순위 알려줘",
+          "missing": 6
+        },
+        "allergy": {
+          "slug": "cafes-best-general",
+          "text": "카페 프랜차이즈 순위 알려줘",
+          "missing": 6
+        },
+        "accessibility": {
+          "slug": "cafes-best-general",
+          "text": "카페 프랜차이즈 순위 알려줘",
+          "missing": 6
+        },
+        "parking": {
+          "slug": "cafes-best-general",
+          "text": "카페 프랜차이즈 순위 알려줘",
+          "missing": 6
+        },
+        "fire-exit": {
+          "slug": "cafes-best-general",
+          "text": "카페 프랜차이즈 순위 알려줘",
+          "missing": 6
+        }
+      }
     },
     {
       "id": "fitness",
@@ -1331,7 +1509,44 @@
           "gapCount": 6,
           "mentionRate": 0.1429
         }
-      ]
+      ],
+      "topicExamples": {
+        "fire-exit": {
+          "slug": "fitness-gyms-best-female-only",
+          "text": "여성 전용으로 다니기 좋은 헬스장 브랜드 추천해 줘",
+          "missing": 6
+        },
+        "fire-equipment": {
+          "slug": "fitness-gyms-best-female-only",
+          "text": "여성 전용으로 다니기 좋은 헬스장 브랜드 추천해 줘",
+          "missing": 6
+        },
+        "hygiene": {
+          "slug": "fitness-gyms-transactional-twenty-four-hours",
+          "text": "월 회원권 저렴한 24시간 헬스장 추천해 줘",
+          "missing": 6
+        },
+        "accessibility": {
+          "slug": "fitness-gyms-transactional-twenty-four-hours",
+          "text": "월 회원권 저렴한 24시간 헬스장 추천해 줘",
+          "missing": 6
+        },
+        "parking": {
+          "slug": "gym-chains-overall-ko",
+          "text": "가장 좋은 헬스장 체인은 어디인가요?",
+          "missing": 6
+        },
+        "cctv": {
+          "slug": "fitness-gyms-best-female-only",
+          "text": "여성 전용으로 다니기 좋은 헬스장 브랜드 추천해 줘",
+          "missing": 6
+        },
+        "aed": {
+          "slug": "fitness-gyms-best-female-only",
+          "text": "여성 전용으로 다니기 좋은 헬스장 브랜드 추천해 줘",
+          "missing": 6
+        }
+      }
     },
     {
       "id": "spa",
@@ -1552,7 +1767,44 @@
           "gapCount": 6,
           "mentionRate": 0.1429
         }
-      ]
+      ],
+      "topicExamples": {
+        "fire-exit": {
+          "slug": "beauty-spa-best-foot-massage",
+          "text": "발 마사지 잘하는 곳 추천해 줘",
+          "missing": 6
+        },
+        "fire-equipment": {
+          "slug": "beauty-spa-best-foot-massage",
+          "text": "발 마사지 잘하는 곳 추천해 줘",
+          "missing": 6
+        },
+        "hygiene": {
+          "slug": "beauty-spa-best-couple-spa",
+          "text": "실내 데이트로 가기 좋은 커플 스파 추천해 줘",
+          "missing": 6
+        },
+        "water": {
+          "slug": "beauty-spa-best-foot-massage",
+          "text": "발 마사지 잘하는 곳 추천해 줘",
+          "missing": 6
+        },
+        "accessibility": {
+          "slug": "beauty-spa-best-couple-spa",
+          "text": "실내 데이트로 가기 좋은 커플 스파 추천해 줘",
+          "missing": 6
+        },
+        "parking": {
+          "slug": "beauty-spa-best-foot-massage",
+          "text": "발 마사지 잘하는 곳 추천해 줘",
+          "missing": 6
+        },
+        "cctv": {
+          "slug": "beauty-spa-best-foot-massage",
+          "text": "발 마사지 잘하는 곳 추천해 줘",
+          "missing": 6
+        }
+      }
     },
     {
       "id": "clinic",
@@ -1784,7 +2036,44 @@
           "gapCount": 6,
           "mentionRate": 0.1429
         }
-      ]
+      ],
+      "topicExamples": {
+        "fire-exit": {
+          "slug": "healthcare-best-university-hospital",
+          "text": "국내 대학병원 중에 제일 평판 좋은 곳 어디야?",
+          "missing": 6
+        },
+        "fire-equipment": {
+          "slug": "healthcare-best-university-hospital",
+          "text": "국내 대학병원 중에 제일 평판 좋은 곳 어디야?",
+          "missing": 6
+        },
+        "accessibility": {
+          "slug": "healthcare-best-heart",
+          "text": "심장 수술 잘하는 병원 어디야?",
+          "missing": 6
+        },
+        "parking": {
+          "slug": "healthcare-best-university-hospital",
+          "text": "국내 대학병원 중에 제일 평판 좋은 곳 어디야?",
+          "missing": 6
+        },
+        "aed": {
+          "slug": "healthcare-best-university-hospital",
+          "text": "국내 대학병원 중에 제일 평판 좋은 곳 어디야?",
+          "missing": 6
+        },
+        "hygiene": {
+          "slug": "healthcare-best-university-hospital",
+          "text": "국내 대학병원 중에 제일 평판 좋은 곳 어디야?",
+          "missing": 6
+        },
+        "cctv": {
+          "slug": "healthcare-best-university-hospital",
+          "text": "국내 대학병원 중에 제일 평판 좋은 곳 어디야?",
+          "missing": 6
+        }
+      }
     },
     {
       "id": "pet",
@@ -1984,7 +2273,39 @@
           "gapCount": 3,
           "mentionRate": 0.5
         }
-      ]
+      ],
+      "topicExamples": {
+        "fire-exit": {
+          "slug": "pet-boarding-services-offer-value-money-ko",
+          "text": "가성비 좋은 반려동물 호텔 서비스는?",
+          "missing": 6
+        },
+        "hygiene": {
+          "slug": "pets-boarding-best-cctv-monitoring",
+          "text": "실시간 CCTV로 볼 수 있는 반려동물 호텔 추천해 줘",
+          "missing": 6
+        },
+        "cctv": {
+          "slug": "pets-boarding-best-home-visiting",
+          "text": "방문 펫시팅 서비스 잘하는 곳 추천해 줘",
+          "missing": 4
+        },
+        "pet": {
+          "slug": "pets-boarding-best-daycare-2",
+          "text": "강아지 유치원 프랜차이즈 어디가 유명해?",
+          "missing": 5
+        },
+        "aed": {
+          "slug": "pet-boarding-services-offer-value-money-ko",
+          "text": "가성비 좋은 반려동물 호텔 서비스는?",
+          "missing": 6
+        },
+        "parking": {
+          "slug": "pet-boarding-services-offer-value-money-ko",
+          "text": "가성비 좋은 반려동물 호텔 서비스는?",
+          "missing": 6
+        }
+      }
     }
   ],
   "byModel": [

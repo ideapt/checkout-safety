@@ -7,7 +7,7 @@ import { VerifyLinks } from '@/components/VerifyLinks'
 import { DepartureAlarm } from '@/components/DepartureAlarm'
 import { findSavedCheck, SavedCheck } from '@/components/SavedCheck'
 import { WeeklyBadge } from '@/components/WeeklyBadge'
-import { ErrorPanel, PreviewBanner, SourceLine, StateStamp, StatusNotice } from '@/components/ui'
+import { ErrorPanel, PreviewBanner, RowSource, SourceLine, StateStamp, StatusNotice } from '@/components/ui'
 import { Icon, TopicIcon } from '@/components/Icons'
 import { loadCheckView } from '@/lib/views'
 import { weekLabel, formatMeasuredAt } from '@/lib/format'
@@ -234,6 +234,8 @@ export default async function CheckPage({ params, searchParams }: Props) {
                           {finding.negatedModels.length > 0 ? ` · ${finding.negatedModels.length}곳 부정 언급` : ''}
                         </span>
                       ) : null}
+                      {/* 항목 줄 옆 원문 링크 (v7.2): 이 판정이 나온 질문의 AI 답변 원문으로 바로 간다 */}
+                      <RowSource href={genrankQuestionLink(view.slug)} what={`“${view.questionText}” 질문`} />
                     </div>
                     <p className="ledger-why">{topic.why}</p>
 

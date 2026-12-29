@@ -137,6 +137,42 @@ export function SourceLine({
   )
 }
 
+/* ---------------- Row source (v7.2 — 데이터 옆 GenRank.com 원문 링크) ---------------- */
+
+/**
+ * 데이터 한 줄(항목·수치) 바로 옆에 붙는 GenRank.com 원문 링크.
+ * 그 수치를 만든 질문 또는 카테고리 페이지로 바로 간다.
+ * short=true 는 좁은 칸(장소 카드·막대·항목 순위)용 「GenRank 원문 ↗」.
+ */
+export function RowSource({
+  href,
+  what,
+  short = false,
+  label,
+  className,
+}: {
+  href: string
+  /** 링크가 가리키는 원문 — 예: “애견 동반 숙소 추천해 줘” 질문, 숙소 카테고리 */
+  what: string
+  short?: boolean
+  /** 화면에 보일 글자 (좁은 칸에서 「원문」처럼 더 짧게) — 생략하면 short 에 따라 자동 */
+  label?: string
+  className?: string
+}) {
+  return (
+    <a
+      className={`row-src${short ? ' is-short' : ''}${className ? ` ${className}` : ''}`}
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      title={`GenRank.com 원문 — ${what}`}
+      aria-label={`GenRank.com ${what} 원문 보기`}
+    >
+      {label ?? (short ? 'GenRank 원문' : 'GenRank.com 원문')} <Icon name="arrow-up-right" size={10} />
+    </a>
+  )
+}
+
 /* ---------------- Status notice ---------------- */
 
 export function StatusNotice({ notice }: { notice: { tone: 'info' | 'warn' | 'error'; title: string; body: string; hint?: string } }) {

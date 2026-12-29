@@ -2,7 +2,9 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { Icon, TopicIcon } from './Icons'
+import { RowSource } from './ui'
 import { TOPIC_BY_ID } from '@/lib/safety-gap'
+import { genrankQuestionLink } from '@/lib/genrank-links'
 import {
   decodeAnswers, encodeAnswers, hasAnsweredBeyondTop, quickMessage, quickResult, restItems, scopedItems,
   topItems, unanswered,
@@ -170,6 +172,9 @@ export function QuickCheck({
 
   function renderItem(item: QuickItem) {
     const a = answers[item.id]
+    // 항목 카드 옆 GenRank.com 원문 링크: 이 항목을 가장 많이 빠뜨린 질문, 없으면 이 장소 유형 카테고리
+    const srcHref = item.exampleSlug ? genrankQuestionLink(item.exampleSlug) : (sourceUrl ?? 'https://www.genrank.com/ko-kr')
+    const srcWhat = item.exampleSlug ? `“${item.exampleText ?? item.exampleSlug}” 질문` : `${placeLabel} 카테고리`
     return (
       <li key={item.id} className="quick-card" data-topic={item.id}>
         <h2 className="quick-ask">
@@ -214,6 +219,7 @@ export function QuickCheck({
               ) : null}
             </div>
           ) : null}
+          <RowSource href={srcHref} what={srcWhat} />
         </div>
         <div className="quick-yn">
           <button

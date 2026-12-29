@@ -8,6 +8,7 @@
  */
 
 import { PLACE_TYPES, placeTypeById, type PlaceTypeId } from './place-types.ts'
+import { genrankCategoryLink, genrankQuestionLink } from './genrank-links.ts'
 import { QUICK_COPY } from './quick-check.ts'
 import { SAFETY_TOPICS } from './safety-gap.ts'
 import type { SafetyReportSnapshot } from './safety-report.ts'
@@ -40,6 +41,11 @@ export type CardItem = {
   mentioned: number
   /** 이 항목이 뽑힌 이유 */
   reason: string
+  /** 이 항목의 대표 질문이 속한 장소 유형 — 대표 질문이 없으면 이 유형의 카테고리 원문으로 간다 */
+  sourcePlaceType: PlaceTypeId
+  /** 그 항목을 말하지 않은 답변이 가장 많은 실제 GenRank.com 질문 (항목 줄 옆 원문 링크용) */
+  exampleSlug: string | null
+  exampleText: string | null
 }
 
 export type QuestionCard = {
@@ -96,10 +102,16 @@ export function buildQuestionCard(snapshot: SafetyReportSnapshot, choice: CardCh
   const pool = SAFETY_TOPICS.flatMap((topic) => {
     const cells = rows.flatMap((r) => {
       const cell = r.byTopic.find((x) => x.topicId === topic.id)
-      return cell ? [{ place: shortPlaceLabel(r.id), cell }] : []
+      if (!cell) return []
+      const ex = r.topicExamples?.[topic.id] ?? null
+      return [{ place: shortPlaceLabel(r.id), placeType: r.id, cell, ex }]
     })
     if (cells.length === 0) return []
     const ask = QUICK_COPY[topic.id][1]
+    // 데이터 행 옆 원문 링크: 고른 장소들 중 이 항목을 가장 많이 빠뜨린 질문
+    const withExample = cells
+      .filter((c) => c.ex && c.ex.slug)
+      .sort((a, b) => (b.ex?.missing ?? 0) - (a.ex?.missing ?? 0))[0]
     return [{
       topicId: topic.id,
       label: topic.label,
@@ -107,6 +119,9 @@ export function buildQuestionCard(snapshot: SafetyReportSnapshot, choice: CardCh
       places: cells.map((c) => c.place),
       answers: cells.reduce((s, c) => s + c.cell.assessed, 0),
       mentioned: cells.reduce((s, c) => s + c.cell.mentioned, 0),
+      sourcePlaceType: withExample?.placeType ?? cells[0].placeType,
+      exampleSlug: withExample?.ex?.slug ?? null,
+      exampleText: withExample?.ex?.text ?? null,
     }]
   })
 
@@ -153,6 +168,29 @@ export function cardTitle(card: QuestionCard): string {
 export function cardMessage(card: QuestionCard): string {
   const lines = card.items.map((i, n) => `${n + 1}. ${i.ask}`).join('\n')
   return `안녕하세요. 예약 전에 ${card.items.length}가지만 여쭤봅니다. ${withWho(card)} 함께 갑니다.\n\n${lines}\n\n번호마다 예, 아니요로만 답해 주셔도 됩니다. 감사합니다.`
+}
+
+/**
+ * 질문 티켓의 항목 줄 옆에 붙는 GenRank.com 원문 링크 (v7.2).
+ * 그 항목을 말하지 않은 답변이 가장 많은 질문이 있으면 그 질문 원문으로,
+ * 없으면 그 항목이 속한 장소 유형의 카테고리 원문으로 간다.
+ */
+export function cardItemSource(
+  item: Pick<CardItem, 'exampleSlug' | 'exampleText' | 'sourcePlaceType'>,
+): { href: string; what: string; isQuestion: boolean } {
+  if (item.exampleSlug) {
+    return {
+      href: genrankQuestionLink(item.exampleSlug),
+      what: `“${item.exampleText ?? item.exampleSlug}” 질문`,
+      isQuestion: true,
+    }
+  }
+  const pt = placeTypeById(item.sourcePlaceType)
+  return {
+    href: genrankCategoryLink(pt?.categoryKey ?? ''),
+    what: `${pt?.label ?? '장소'} 카테고리`,
+    isQuestion: false,
+  }
 }
 
 /** AI가 한 번도 말하지 않은 항목 수. 홈의 장소 색인과 유형 비교에 쓴다. */

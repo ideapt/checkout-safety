@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import snapshotJson from '@/data/safety-report.json'
 import { ReportCopyButton } from '@/components/ReportCopyButton'
-import { SourceLine } from '@/components/ui'
+import { RowSource, SourceLine } from '@/components/ui'
 import { Icon, PlaceTypeIcon, TopicIcon } from '@/components/Icons'
 import { formatKoreanDate, genrankQuestionUrl, weekLabel, weekRange } from '@/lib/format'
 import { PLACE_TYPES } from '@/lib/place-types'
@@ -16,7 +16,7 @@ import {
 } from '@/lib/safety-report'
 import { breadcrumbJsonLd, jsonLdString, siteUrl } from '@/lib/seo'
 import { ogImageEntry } from '@/lib/og'
-import { genrankCategoryLink, genrankHomeLink } from '@/lib/genrank-links'
+import { genrankCategoryLink, genrankHomeLink, genrankQuestionLink, representativeQuestionForTopic } from '@/lib/genrank-links'
 
 export const revalidate = 3600
 
@@ -241,6 +241,8 @@ export default function ReportPage() {
           <ol className="topic-rank">
             {topicsByRate.map((t, i) => {
               const width = t.mentionRate === null ? 0 : Math.max(0.6, (t.mentionRate / maxTopicRate) * 100)
+              // 항목 순위 줄 옆 원문 링크 (v7.2): 이 항목을 가장 많이 빠뜨린 실제 질문
+              const ex = representativeQuestionForTopic(snapshot, t.topicId)
               return (
                 <li className={`topic-rank-row${t.mentionRate === 0 ? ' is-zero' : ''}`} key={t.topicId}>
                   <span className="topic-rank-no">{String(i + 1).padStart(2, '0')}</span>
@@ -255,7 +257,15 @@ export default function ReportPage() {
                     {t.mentioned}/{t.assessed}
                     {t.negated > 0 ? <small> · 부정 {t.negated}</small> : null}
                   </span>
-                  <span className="topic-rank-rate">{formatPercent(t.mentionRate, 1)}</span>
+                  <span className="topic-rank-rate">
+                    {formatPercent(t.mentionRate, 1)}
+                    <RowSource
+                      short
+                      href={ex ? genrankQuestionLink(ex.slug) : genrankHomeLink()}
+                      what={ex ? `“${ex.text}” 질문` : `${t.label} 질문`}
+                      className="topic-rank-src"
+                    />
+                  </span>
                 </li>
               )
             })}

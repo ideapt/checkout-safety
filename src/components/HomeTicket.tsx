@@ -1,6 +1,7 @@
 import Link from 'next/link'
-import { buildQuestionCard, cardTitle, choiceQuery, type CardChoice } from '@/lib/question-card'
+import { buildQuestionCard, cardItemSource, cardTitle, choiceQuery, type CardChoice } from '@/lib/question-card'
 import type { SafetyReportSnapshot } from '@/lib/safety-report'
+import { RowSource } from './ui'
 
 const EXAMPLE: CardChoice = { places: ['stay'], who: ['kid'] }
 
@@ -16,14 +17,20 @@ export function HomeTicket({ snapshot }: { snapshot: SafetyReportSnapshot }) {
           </Link>
         </h2>
         <ol className="ticket-short">
-          {card.items.map((i) => (
-            <li key={i.topicId}>
-              <span>{i.label}</span>
-              <span className="ticket-short-num">
-                AI 답변 {i.answers}건 중 <strong>{i.mentioned}건</strong>에 나옴
-              </span>
-            </li>
-          ))}
+          {card.items.map((i) => {
+            const src = cardItemSource(i)
+            return (
+              <li key={i.topicId}>
+                <span>{i.label}</span>
+                <span className="ticket-short-side">
+                  <span className="ticket-short-num">
+                    AI 답변 {i.answers}건 중 <strong>{i.mentioned}건</strong>에 나옴
+                  </span>
+                  <RowSource href={src.href} what={src.what} />
+                </span>
+              </li>
+            )
+          })}
         </ol>
       </div>
       <nav className="ticket-pick" aria-label="함께 가는 사람을 골라 질문 카드 만들기">

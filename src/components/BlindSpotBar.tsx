@@ -8,7 +8,7 @@ import { genrankHomeLink, genrankQuestionLink, representativeQuestionForTopic } 
  *
  * 흔한 문구 배지 대신, 8개 장소 유형 모두에 똑같이 적용되는 세 안전 항목
  * (비상구 · 위생 · 주차)의 GenRank.com AI 답변 언급률을 얇은 막대로 나란히 보여 준다.
- * 각 줄 오른쪽 ‘원문 ↗’은 그 항목이 가장 많이 빠진 실제 질문의 GenRank.com 페이지로 간다.
+ * 각 줄 오른쪽 ‘GenRank 원문 ↗’은 그 항목을 가장 많이 빠뜨린 실제 질문의 GenRank.com 페이지로 간다.
  */
 export function BlindSpotBar({
   hero,
@@ -52,8 +52,9 @@ export function BlindSpotBar({
                 target="_blank"
                 rel="noopener noreferrer"
                 title={ex ? `GenRank.com 원문 질문: “${ex.text}”` : 'GenRank.com에서 보기'}
+                aria-label={ex ? `GenRank.com “${ex.text}” 질문 원문 보기` : 'GenRank.com에서 보기'}
               >
-                원문 <Icon name="arrow-up-right" size={11} />
+                GenRank 원문 <Icon name="arrow-up-right" size={11} />
               </a>
             </li>
           )
