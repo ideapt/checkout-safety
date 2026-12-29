@@ -39,7 +39,7 @@ export function DepartureAlarm({
   function download() {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
       setOk(false)
-      setNote('출발일을 먼저 골라 주세요.')
+      setNote('출발일을 먼저 선택해 주세요.')
       return
     }
     try {
@@ -56,10 +56,10 @@ export function DepartureAlarm({
       a.remove()
       window.setTimeout(() => URL.revokeObjectURL(url), 1500)
       setOk(true)
-      setNote(`출발 전날(${addDaysYmd(date, -1)}) 저녁 8시 알림을 담은 .ics 파일을 내려받았습니다. 휴대폰 캘린더에서 파일을 열어 추가하세요.`)
+      setNote(`출발 전날(${addDaysYmd(date, -1)}) 저녁 8시 알림 · .ics 파일 저장 완료. 휴대폰 캘린더에서 열어 추가하세요.`)
     } catch {
       setOk(false)
-      setNote('알림 파일을 만들지 못했습니다. 날짜를 다시 확인해 주세요.')
+      setNote('알림 파일을 만들지 못했습니다 · 날짜를 다시 확인해 주세요.')
     }
   }
 
@@ -71,7 +71,7 @@ export function DepartureAlarm({
         </p>
         {compact ? null : (
           <p className="alarm-desc">
-            출발일을 고르면 이 페이지를 다시 열어 주는 캘린더 파일(.ics)을 받습니다. 로그인이나 앱 설치는 필요 없습니다.
+            출발일을 고르면 이 페이지로 돌아오는 캘린더 알림(.ics)을 받습니다 · 로그인·앱 설치 불필요
           </p>
         )}
       </div>
@@ -92,7 +92,7 @@ export function DepartureAlarm({
         </button>
       </div>
       <p className={`alarm-note${ok ? ' is-ok' : ''}`} role="status" aria-live="polite">
-        {note ?? (compact ? '' : '받은 파일을 휴대폰 캘린더에서 열어 추가하세요.')}
+        {note ?? (compact ? '' : '받은 .ics 파일을 휴대폰 캘린더에서 열어 추가하세요.')}
       </p>
     </section>
   )

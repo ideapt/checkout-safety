@@ -65,7 +65,7 @@ export function CategoryPageView({ view }: { view: CategoryView }) {
           {view.name}
         </h1>
         <p className="page-lede">
-          이 유형의 질문에 AI가 실제로 답한 내용을 안전·위생·대피 항목과 하나씩 대조했습니다. ‘미언급’이 많은 질문일수록
+          이 유형의 질문에 AI가 실제로 답한 내용을 안전·위생·대피 항목과 하나씩 대조한 표입니다 · ‘미언급’이 많을수록
           예약 전에 직접 물어보거나 현장에서 확인할 것이 많습니다.
         </p>
         <div className="page-meta">
@@ -97,7 +97,7 @@ export function CategoryPageView({ view }: { view: CategoryView }) {
             </>
           ) : (
             <span className="muted">
-              홈에서 지역을 고르면 그 지역에 한정해 측정된 질문으로 다시 들어올 수 있습니다.
+              홈에서 지역을 고르면 그 지역 한정 질문으로 다시 들어올 수 있습니다.
             </span>
           )}
         </div>
@@ -124,8 +124,8 @@ export function CategoryPageView({ view }: { view: CategoryView }) {
               title="어떤 질문의 답변이 안전을 빠뜨렸나"
               note={
                 view.questions.length > 4
-                  ? `요청 한도를 지키기 위해 한 번에 ${Math.min(4, view.questions.length)}개 질문의 답변까지 분석해 표시합니다. 나머지 질문도 눌러서 점검표를 열면 그 질문의 답변을 따로 분석합니다.`
-                  : '점선 상자 하나가 안전 항목 하나입니다. 초록색은 AI 답변에서 확인 언급된 항목, 주황색은 언급이 없거나 부정적으로만 나온 항목입니다.'
+                  ? `요청 한도 때문에 한 번에 ${Math.min(4, view.questions.length)}개 질문의 답변까지만 분석해 보여 줍니다 · 나머지 질문도 눌러 점검표를 열면 그 질문의 답변을 따로 분석합니다.`
+                  : '점선 상자 하나 = 안전 항목 하나 · 초록: AI 답변이 언급한 항목, 주황: 언급이 없거나 부정적으로만 나온 항목'
               }
             />
             {view.questions.length === 0 ? (
@@ -252,7 +252,7 @@ export function CategoryPageView({ view }: { view: CategoryView }) {
                 )
               })}
               <p className="aside-note">
-                기준 요약은 참고용입니다. 원문 법령·행동요령의 대상 범위와 시행일을 확인하세요.
+                기준 요약은 참고용입니다 · 원문 법령·행동요령에서 대상 범위와 시행일을 확인하세요.
               </p>
             </div>
           </aside>
@@ -260,9 +260,9 @@ export function CategoryPageView({ view }: { view: CategoryView }) {
       ) : null}
 
       <p className="method-note">
-        <strong>판별 방법.</strong> 각 질문의 최신 측정 주(일요일 00:00 KST 시작) AI 답변 원문에서 항목별 키워드를 찾습니다.
-        키워드가 없으면 ‘미언급’, “없다·불가·어렵다” 같은 부정 표현과 함께만 나오면 ‘부정 언급’으로 표시합니다. 이는 AI
-        답변이 그 항목을 말했는지만 뜻하며 실제 시설의 안전 상태를 뜻하지 않습니다.
+        <strong>판별 방법.</strong> 각 질문의 최신 측정 주(일요일 00:00 KST 시작) AI 답변 원문에서 항목별 키워드를 찾습니다 ·
+        키워드가 없으면 ‘미언급’, ‘없다·불가·어렵다’ 같은 부정 표현과 함께만 나오면 ‘부정 언급’ · AI 답변이 그 항목을
+        말했는지만 뜻하며, 실제 시설의 안전 상태와는 별개입니다.
       </p>
     </div>
   )

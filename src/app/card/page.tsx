@@ -4,6 +4,7 @@ import { CardActions } from '@/components/CardActions'
 import { DepartureAlarm } from '@/components/DepartureAlarm'
 import { QuestionTicket } from '@/components/QuestionTicket'
 import { WeeklyBadge } from '@/components/WeeklyBadge'
+import { Tabs, type TabItem } from '@/components/Tabs'
 import { SourceLine } from '@/components/ui'
 import reportJson from '@/data/safety-report.json'
 import { weekLabel } from '@/lib/format'
@@ -29,7 +30,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   const card = buildQuestionCard(snapshot, choice)
   const title = `${cardTitle(card)} 물어볼 질문 ${card.items.length}개`
   const quietest = card.items.reduce((a, b) => (b.mentioned / b.answers < a.mentioned / a.answers ? b : a))
-  const description = `${card.items.map((i) => i.label).join(', ')}. AI 답변 ${card.answers}건을 세어 고른 예약 전 안전 질문입니다. 글이나 이미지로 바로 보낼 수 있습니다. 데이터 출처: GenRank.com`
+  const description = `${card.items.map((i) => i.label).join(', ')} · AI 답변 ${card.answers}건을 세어 고른, 예약 전에 물어볼 안전 질문입니다. 글이나 이미지로 바로 보낼 수 있습니다. 데이터 출처: GenRank.com`
   const og = ogImageEntry({
     kind: 'card',
     kicker: '예약 전 질문 카드',
@@ -59,10 +60,100 @@ export default async function CardPage({ searchParams }: Props) {
     href: genrankCategoryLink(placeTypeById(id)!.categoryKey),
   }))
 
+  // v7.3 — 아래로 길던 질문 카드 화면을 가로 탭 3개로 나눈다.
+  // 모든 문구·수치·원문 링크는 hidden 패널로 DOM 에 남는다. 선택을 바꾸면(key) 첫 탭으로 돌아온다.
+  const cardTabs: TabItem[] = [
+    {
+      id: 'ticket',
+      label: '질문 카드',
+      hint: '티켓 · 복사',
+      pane: (
+        <>
+          <QuestionTicket card={card} sources={sources} />
+          {card.whoWithoutItem.length > 0 ? (
+            <p className="card-hint">
+              {card.whoWithoutItem.join('·')} 전용 항목 없음 · 대신 AI가 적게 말한 항목으로 채웠습니다
+            </p>
+          ) : null}
+          <CardActions
+            key={choiceQuery(choice)}
+            message={cardMessage(card)}
+            title={cardTitle(card)}
+            path={pathOf(choice)}
+            imagePath={`/api/card?${choiceQuery(choice)}`}
+            total={card.items.length}
+            weekStart={card.weekStart}
+          />
+        </>
+      ),
+    },
+    {
+      id: 'check',
+      label: '점검·공유',
+      hint: '점검표 · 빈칸',
+      pane: (
+        <>
+          <p className="card-next">
+            답을 받으셨다면{' '}
+            {choice.places.map((id) => (
+              <Link key={id} href={`/quick/${id}`}>
+                {shortPlaceLabel(id)} 점검표에 적기
+              </Link>
+            ))}
+          </p>
+          <p className="card-hint">
+            점검표에서 받은 답을 ‘예’·‘아니요’로 적으면, ‘아니요’ 항목마다 대신 할 수 있는 일을 알려 드립니다 · 가족끼리는 결과 링크로
+            공유할 수 있습니다.
+          </p>
+
+          <section aria-labelledby="gap-title">
+            <h2 className="section-title" id="gap-title">장소마다 AI가 빠뜨리는 것이 다릅니다</h2>
+            <p className="page-lede">
+              AI 답변에서 한 번도 언급되지 않은 항목: {chosenGaps.map((g) => `${g.label} ${g.total}개 중 ${g.silent}개`).join(', ')}. 빈 네모가 그 항목입니다.
+            </p>
+            <ul className="gap-list">
+              {gaps.map((g) => (
+                <li key={g.id} className={choice.places.includes(g.id) ? 'is-chosen' : undefined}>
+                  <span className="gap-label">{g.label}</span>
+                  <span className="gap-boxes" aria-hidden="true">
+                    {Array.from({ length: g.total }, (_, n) => (
+                      <i key={n} className={n < g.silent ? 'is-empty' : undefined} />
+                    ))}
+                  </span>
+                  <span className="gap-num">
+                    <strong>{g.silent}</strong>/{g.total}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <p className="card-hint">
+              <Link href="/report">항목별 수치는 리포트에서 볼 수 있습니다.</Link>
+            </p>
+          </section>
+        </>
+      ),
+    },
+    {
+      id: 'alarm',
+      label: '알림·기준',
+      hint: '알림 · 측정 주',
+      pane: (
+        <>
+          <DepartureAlarm label={cardTitle(card).replace(/ 가기 전$/, '')} pagePath={pathOf(choice)} seed={`card-${choice.places.join('-')}`} />
+          <WeeklyBadge weekStart={snapshot.weekStart} />
+          <SourceLine weekStart={snapshot.weekStart} href={genrankHomeLink()} mode="live" />
+          <p className="method-note">
+            AI 답변에서 해당 항목의 키워드가 나왔는지만 센 수치입니다 · 질문마다 확인 포인트를 하나씩 고른 것이라, 질문 문장 그대로를 말한 답변 수와는 다를 수 있습니다. 시설의 안전이나 위험을 보증하지는 않습니다.
+          </p>
+        </>
+      ),
+    },
+  ]
+
   return (
     <div className="wrap quick-page card-page">
       <h1 className="page-title quick-title">누구와 어디 가세요?</h1>
-      <p className="card-lede">결제하기 전에 물어볼 질문 {card.items.length}개를 골라 드립니다.</p>
+      <p className="card-lede">결제 전에 꼭 물어볼 질문 {card.items.length}개를 골랐습니다.</p>
 
       {/* 고르기는 링크다. 자바스크립트 없이도 되고, 고른 결과가 그대로 주소가 된다. */}
       <nav className="card-choice" aria-label="함께 가는 사람">
@@ -91,64 +182,9 @@ export default async function CardPage({ searchParams }: Props) {
           </Link>
         ))}
       </nav>
-      <p className="card-hint">갈 곳은 두 곳까지 함께 고를 수 있습니다.</p>
+      <p className="card-hint">갈 곳: 두 곳까지 선택 가능</p>
 
-      <QuestionTicket card={card} sources={sources} />
-      {card.whoWithoutItem.length > 0 ? (
-        <p className="card-hint">
-          이 장소에는 {card.whoWithoutItem.join('·')} 전용 항목이 없어 AI가 적게 말한 항목으로 채웠습니다.
-        </p>
-      ) : null}
-      <CardActions
-        key={choiceQuery(choice)}
-        message={cardMessage(card)}
-        title={cardTitle(card)}
-        path={pathOf(choice)}
-        imagePath={`/api/card?${choiceQuery(choice)}`}
-        total={card.items.length}
-        weekStart={card.weekStart}
-      />
-
-      <p className="card-next">
-        답을 받으셨나요?{' '}
-        {choice.places.map((id) => (
-          <Link key={id} href={`/quick/${id}`}>
-            {shortPlaceLabel(id)} 점검표에 적기
-          </Link>
-        ))}
-      </p>
-      <DepartureAlarm label={cardTitle(card).replace(/ 가기 전$/, '')} pagePath={pathOf(choice)} seed={`card-${choice.places.join('-')}`} />
-
-      <section aria-labelledby="gap-title">
-        <h2 className="section-title" id="gap-title">장소마다 AI가 빠뜨리는 것이 다릅니다</h2>
-        <p className="page-lede">
-          AI가 한 번도 말하지 않은 항목이 {chosenGaps.map((g) => `${g.label} ${g.total}개 중 ${g.silent}개`).join(', ')} 있습니다. 빈 네모가 그 항목입니다.
-        </p>
-        <ul className="gap-list">
-          {gaps.map((g) => (
-            <li key={g.id} className={choice.places.includes(g.id) ? 'is-chosen' : undefined}>
-              <span className="gap-label">{g.label}</span>
-              <span className="gap-boxes" aria-hidden="true">
-                {Array.from({ length: g.total }, (_, n) => (
-                  <i key={n} className={n < g.silent ? 'is-empty' : undefined} />
-                ))}
-              </span>
-              <span className="gap-num">
-                <strong>{g.silent}</strong>/{g.total}
-              </span>
-            </li>
-          ))}
-        </ul>
-        <p className="card-hint">
-          <Link href="/report">항목별 수치는 리포트에서 볼 수 있습니다.</Link>
-        </p>
-      </section>
-
-      <WeeklyBadge weekStart={snapshot.weekStart} />
-      <SourceLine weekStart={snapshot.weekStart} href={genrankHomeLink()} mode="live" />
-      <p className="method-note">
-        AI 답변에 항목의 단어가 나왔는지를 센 것입니다. 질문은 그 항목에서 꼭 확인할 것을 하나 고른 것이라, 숫자가 질문 내용을 말한 답변 수는 아닙니다. 시설이 안전하거나 위험하다는 뜻은 아닙니다.
-      </p>
+      <Tabs key={choiceQuery(choice)} tabs={cardTabs} ariaLabel="질문 카드 상세 내용" className="card-tabs" />
     </div>
   )
 }

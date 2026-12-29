@@ -7,6 +7,7 @@ import { DepartureAlarm } from '@/components/DepartureAlarm'
 import { HomeTicket } from '@/components/HomeTicket'
 import { RecentCheckBar } from '@/components/RecentCheckBar'
 import { WeeklyBadge } from '@/components/WeeklyBadge'
+import { Tabs, type TabItem } from '@/components/Tabs'
 import { PreviewBanner, SourceLine, StatusNotice } from '@/components/ui'
 import { Icon, TopicIcon } from '@/components/Icons'
 import { loadHomeView } from '@/lib/views'
@@ -29,10 +30,10 @@ const heroLine = `AI 답변 ${reportSnapshot.hero.answersTotal}건 중 ‘${repo
 const homeCard = {
   kind: 'home' as const,
   kicker: '예약 전 10초 안전 점검',
-  title: '어디 가세요? AI가 말하지 않은 안전을 예약 전에 확인합니다',
+  title: '어디 가세요? — AI가 말하지 않은 안전, 예약 전에 확인',
   stat: `${((reportSnapshot.hero.mentionRate ?? 0) * 100).toFixed(1)}%`,
   statLabel: `‘${reportSnapshot.hero.labelShort}’를 말한 AI 답변 · ${reportSnapshot.hero.answersMentioning}/${reportSnapshot.hero.answersTotal}`,
-  sub: '장소 유형 8개를 누르면 바로 복사할 안전 질문이 나옵니다',
+  sub: '장소 8곳 중 하나를 누르면, AI가 가장 적게 말한 항목부터 점검표로',
   badge: `매주 측정 · ${homeWeek} 실측`,
 }
 
@@ -79,12 +80,120 @@ export default async function HomePage() {
     applicationCategory: 'TravelApplication',
     operatingSystem: 'Web',
     description:
-      'AI가 추천한 숙소·식당·시설의 답변에서 빠진 안전·위생·대피 항목을 공공 기준과 대조해 현장 점검표로 저장·공유하는 도구',
+      '예약 전, AI가 추천한 숙소·식당·시설이 말하지 않은 안전·위생·대피 항목을 공공 기준과 대조해 점검표로 남기는 도구',
     inLanguage: 'ko',
     isAccessibleForFree: true,
     about: 'GenRank.com AI 답변의 안전 언급 누락 점검',
     isBasedOn: genrankHomeLink(),
   }
+
+  // v7.3 — 세로로 길던 홈을 가로 탭 3개로 나눈다. 패널은 hidden 으로만 숨기므로
+  // 모든 문구·수치·GenRank.com 원문 링크가 DOM 에 그대로 남는다(검색·심사·스크린리더).
+  const homeTabs: TabItem[] = [
+    {
+      id: 'questions',
+      label: '안전 질문',
+      hint: '티켓 미리 보기',
+      pane: (
+        <>
+          <RecentCheckBar currentWeek={snap.weekStart} />
+          <HomeTicket snapshot={snap} />
+        </>
+      ),
+    },
+    {
+      id: 'blindspots',
+      label: 'AI 사각지대',
+      hint: '실측 3항목',
+      pane: (
+        <>
+          <BlindSpotBar hero={snap.hero} snapshot={snap} />
+          <WeeklyBadge weekStart={snap.weekStart} className="home-weekly" />
+          <nav className="home-links" aria-label="리포트 더 보기">
+            <Link href="/report">왜 만들었나 · AI 리포트 보기 →</Link>
+          </nav>
+        </>
+      ),
+    },
+    {
+      id: 'alarm',
+      label: '알림·기준',
+      hint: '출발 전날 · 기준',
+      pane: (
+        <>
+          <DepartureAlarm label="가족 여행" pagePath="/card" seed="home" compact />
+          <GenrankRow />
+
+          <details className="home-fold" id="make">
+            <summary>질문·지역별로 자세히 찾아보기</summary>
+            <div className="home-fold-body">
+              {/* 위쪽 화면은 저장된 집계로 그리므로, 실시간 목록의 상태는 이 안에서만 알린다 */}
+              {view.preview ? <PreviewBanner /> : null}
+              {view.error ? (
+                <StatusNotice
+                  notice={{
+                    tone: 'info',
+                    title: view.error.title,
+                    body: '실시간 질문 목록만 잠시 불러오지 못했습니다 · 위의 점검표와 질문 카드는 그대로 쓸 수 있습니다.',
+                  }}
+                />
+              ) : null}
+              <HomeSelector placeTypes={view.placeTypes} regions={view.regions} />
+              <p className="home-fold-more">
+                <Link href="/search">
+                  질문·장소 검색하기 <Icon name="arrow-right" size={14} />
+                </Link>
+              </p>
+              <SourceLine
+                weekStart={view.weekStart ?? snap.weekStart}
+                href={genrankHomeLink()}
+                hrefLabel="GenRank.com에서 보기"
+                mode={view.mode}
+              />
+            </div>
+          </details>
+
+          <details className="home-fold" id="standards">
+            <summary>참고한 공공 기준 ({serviceTopics.length}개 항목 · 법령 원문)</summary>
+            <div className="home-fold-body">
+              <p className="home-fold-note">
+                항목마다 법령·행정안전부 행동요령·식약처 수칙에서 근거를 가져왔습니다 · 기준은 바뀔 수 있으니 링크한 원문에서
+                대상과 시행일을 확인하세요.
+              </p>
+              <div className="standards-grid">
+                {topicStandards.map(({ topic, standards }) => (
+                  <div className="standard-item" key={topic!.id}>
+                    <div className="standard-topic">
+                      <TopicIcon id={topic!.id} size={18} />
+                      {topic!.label}
+                    </div>
+                    <div className="standard-sub">
+                      {standards.map((s) => (
+                        <div key={s.id}>
+                          <p className="standard-sub-title">{s.title}</p>
+                          <p className="standard-sub-body">{s.requirement}</p>
+                          <p className="standard-source">
+                            {s.authority} ·{' '}
+                            <a href={s.url} target="_blank" rel="noopener noreferrer">
+                              {s.sourceName} <Icon name="arrow-up-right" size={11} />
+                            </a>
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </details>
+
+          <nav className="home-links" aria-label="더 보기">
+            <Link href="/guide">사용 설명서 →</Link>
+          </nav>
+        </>
+      ),
+    },
+  ]
 
   return (
     <>
@@ -92,92 +201,17 @@ export default async function HomePage() {
 
       <div className="wrap home-v4">
         <section className="home-hero" aria-labelledby="home-title">
-          <p className="eyebrow eyebrow-accent home-kicker">아이·부모님과 떠나기 전, 결제 직전 10초</p>
+          <p className="eyebrow eyebrow-accent home-kicker">아이·부모님과 떠나기 전 · 결제 직전 10초</p>
           <h1 className="home-title" id="home-title" aria-label="어디 가세요?">
             어디 <span className="home-title-em">가세요?</span>
           </h1>
-          <p className="home-sub">AI 추천에 빠진 안전 질문을 골라 드립니다.</p>
+          <p className="home-sub">AI 추천이 빠뜨린 안전 질문을 예약 전에 챙겨 드립니다.</p>
 
           <PlacePicker silent={silentTopics(snap)} />
-          <p className="place-note">숫자는 AI가 한 번도 말하지 않은 안전 항목 수입니다.</p>
-
-          <RecentCheckBar currentWeek={snap.weekStart} />
-          <BlindSpotBar hero={snap.hero} snapshot={snap} />
+          <p className="place-note">숫자: AI 답변에서 한 번도 언급되지 않은 안전 항목 수</p>
         </section>
 
-        <HomeTicket snapshot={snap} />
-        <DepartureAlarm label="가족 여행" pagePath="/card" seed="home" compact />
-        <GenrankRow />
-
-        <WeeklyBadge weekStart={snap.weekStart} className="home-weekly" />
-
-        <nav className="home-links" aria-label="더 보기">
-          <Link href="/report">왜 만들었나 · AI 리포트 보기 →</Link>
-          <Link href="/guide">사용 설명서 →</Link>
-        </nav>
-
-        <details className="home-fold" id="make">
-          <summary>질문·지역별로 자세히 찾아보기</summary>
-          <div className="home-fold-body">
-            {/* 위쪽 화면은 저장된 집계로 그리므로, 실시간 목록의 상태는 이 안에서만 알린다 */}
-            {view.preview ? <PreviewBanner /> : null}
-            {view.error ? (
-              <StatusNotice
-                notice={{
-                  tone: 'info',
-                  title: view.error.title,
-                  body: '지금은 실시간 질문 목록만 볼 수 없습니다. 위의 점검표와 질문 카드는 그대로 쓸 수 있습니다.',
-                }}
-              />
-            ) : null}
-            <HomeSelector placeTypes={view.placeTypes} regions={view.regions} />
-            <p className="home-fold-more">
-              <Link href="/search">
-                질문·장소 검색하기 <Icon name="arrow-right" size={14} />
-              </Link>
-            </p>
-            <SourceLine
-              weekStart={view.weekStart ?? snap.weekStart}
-              href={genrankHomeLink()}
-              hrefLabel="GenRank.com에서 보기"
-              mode={view.mode}
-            />
-          </div>
-        </details>
-
-        <details className="home-fold" id="standards">
-          <summary>참고한 공공 기준 ({serviceTopics.length}개 항목 · 법령 원문)</summary>
-          <div className="home-fold-body">
-            <p className="home-fold-note">
-              각 항목은 법령·행정안전부 행동요령·식약처 수칙에서 가져왔습니다. 기준은 바뀔 수 있으므로 링크한 원문에서
-              대상과 시행일을 확인하세요.
-            </p>
-            <div className="standards-grid">
-              {topicStandards.map(({ topic, standards }) => (
-                <div className="standard-item" key={topic!.id}>
-                  <div className="standard-topic">
-                    <TopicIcon id={topic!.id} size={18} />
-                    {topic!.label}
-                  </div>
-                  <div className="standard-sub">
-                    {standards.map((s) => (
-                      <div key={s.id}>
-                        <p className="standard-sub-title">{s.title}</p>
-                        <p className="standard-sub-body">{s.requirement}</p>
-                        <p className="standard-source">
-                          {s.authority} ·{' '}
-                          <a href={s.url} target="_blank" rel="noopener noreferrer">
-                            {s.sourceName} <Icon name="arrow-up-right" size={11} />
-                          </a>
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </details>
+        <Tabs tabs={homeTabs} ariaLabel="홈 상세 내용" className="home-tabs" />
       </div>
     </>
   )

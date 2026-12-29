@@ -4,9 +4,9 @@ import { SiteHeader, SiteFooter } from '@/components/ui'
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3100'
 
-const defaultTitle = '퇴실 전 체크 — AI가 추천한 곳의 빠진 안전을 확인합니다'
+const defaultTitle = '퇴실 전 체크 — AI 추천이 빠뜨린 안전, 예약 전에 확인'
 const defaultDescription =
-  '예약 버튼을 누르기 직전, AI가 추천한 숙소·식당·시설의 답변에서 빠진 안전·위생·대피 항목을 공공 기준과 대조해 현장 점검표로 저장·공유합니다. 데이터 출처: GenRank.com'
+  '예약 버튼을 누르기 직전, AI가 추천한 숙소·식당·시설이 말하지 않은 안전·위생·대피 항목을 공공 기준과 대조해 현장 점검표로 저장·공유합니다. 데이터 출처: GenRank.com'
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: '퇴실 전 체크 — 예약 버튼 10분 전, AI가 말하지 않은 안전을 확인합니다',
+        alt: '퇴실 전 체크 — 예약 버튼 누르기 전, AI가 말하지 않은 안전을 확인',
       },
     ],
   },

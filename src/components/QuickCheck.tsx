@@ -145,8 +145,8 @@ export function QuickCheck({
   const previewText =
     message ||
     (rest.length > 0 && !expanded && left === 0
-      ? '보여 주는 항목에 모두 답했어요. 나머지 항목은 위의 ‘나머지 보기’에서 펼쳐 확인하세요.'
-      : '모든 항목에 답했습니다. ‘가족에게 보낼 결과 복사’를 누르세요.')
+      ? '보이는 항목에 모두 답했어요 · 나머지 항목은 위의 ‘나머지 보기’에서 펼쳐 확인하세요.'
+      : '모든 항목에 답했습니다 · ‘가족에게 보낼 결과 복사’를 누르세요.')
 
   function copyResult() {
     const code = encodeAnswers(items, answers)
@@ -243,7 +243,7 @@ export function QuickCheck({
         </div>
         {a === 'n' ? (
           <p className="quick-tip">
-            <strong>이렇게 하세요.</strong> {item.tip}
+            <strong>대신 이렇게 하세요.</strong> {item.tip}
           </p>
         ) : null}
       </li>
@@ -253,7 +253,7 @@ export function QuickCheck({
   return (
     <div className={`quick${big ? ' is-big' : ''}`}>
       <div className="quick-top">
-        <p className="quick-hint">모르는 건 비워 두고 맨 아래 주황 버튼만 누르세요.</p>
+        <p className="quick-hint">모르는 항목은 비워 두고, 맨 아래 주황 버튼만 누르세요.</p>
         <button
           type="button"
           className="quick-big-toggle"

@@ -52,7 +52,7 @@ export default async function SearchPage({ searchParams }: Props) {
           장소 유형이나 장소 이름으로 찾기
         </h1>
         <p className="page-lede">
-          GenRank.com 카테고리(예: 호텔, 식당, 캠핑)나 장소 이름을 넣으면 그 지수로 이동합니다.
+          GenRank.com 카테고리(호텔·식당·캠핑 등)나 장소 이름을 넣으면 그 지수로 이동합니다.
         </p>
         <form className="search-form" action="/search" method="get" role="search">
           <input type="search" name="q" defaultValue={query} placeholder="예: 호텔, 식당, 캠핑장, 장소 이름" aria-label="검색어" minLength={2} />

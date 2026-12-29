@@ -111,7 +111,7 @@ export default async function QuickPage({ params }: Props) {
         </h2>
         <p className="page-lede">
           항목 순서는 {place.label} 질문 {row.questionCount}개에 AI {snapshot.models.length}곳이 남긴 답변 {row.answersOk}건에서
-          나왔습니다. 가장 적게 말한 항목이 맨 위입니다. 단어가 나왔는지만 본 것이며, 시설이 안전하거나 위험하다는 뜻은 아닙니다.
+          나왔습니다 · 가장 적게 말한 항목이 맨 위 · 단어가 나왔는지만 본 것이며, 시설의 안전이나 위험을 뜻하지는 않습니다.
         </p>
         <ul className="quick-questions">
           {row.questions.slice(0, 3).map((q) => (
@@ -139,8 +139,8 @@ export default async function QuickPage({ params }: Props) {
         <WeeklyBadge weekStart={snapshot.weekStart} />
       </section>
       <p className="method-note">
-        이 점검표는 확인을 돕는 도구이며 시설의 안전을 보증하지 않습니다. 업체의 답은 현장에서 한 번 더 확인하세요. 불이 나거나
-        사람이 다치면 119에 먼저 전화하세요.
+        이 점검표는 확인을 돕는 도구이며 시설의 안전을 보증하지 않습니다 · 업체의 답은 현장에서 한 번 더 확인하세요 · 불이
+        나거나 사람이 다치면 119에 먼저 전화하세요.
       </p>
     </div>
   )

@@ -10,7 +10,7 @@ export default function NotFound() {
           이 주소의 질문·장소가 없습니다
         </h1>
         <p className="page-lede">
-          슬러그가 바뀌었거나, 통합되었거나, 예시 구조 프리뷰에 없는 주소입니다. 홈에서 장소 유형을 고르거나 이름으로
+          주소가 바뀌었거나 통합되었거나, 예시 구조 프리뷰에 없는 주소입니다 · 홈에서 장소 유형을 고르거나 이름으로
           찾아보세요.
         </p>
         <p style={{ marginTop: 20, display: 'flex', gap: 10, flexWrap: 'wrap' }}>

@@ -13,7 +13,7 @@ export function HomeTicket({ snapshot }: { snapshot: SafetyReportSnapshot }) {
       <div className="ticket-main">
         <h2 className="ticket-title" id="home-ticket-title">
           <Link href={`/card?${choiceQuery(EXAMPLE)}`}>
-            {cardTitle(card)} 물어볼 {card.items.length}가지
+            {cardTitle(card)}, 물어볼 {card.items.length}가지
           </Link>
         </h2>
         <ol className="ticket-short">
@@ -24,7 +24,7 @@ export function HomeTicket({ snapshot }: { snapshot: SafetyReportSnapshot }) {
                 <span>{i.label}</span>
                 <span className="ticket-short-side">
                   <span className="ticket-short-num">
-                    AI 답변 {i.answers}건 중 <strong>{i.mentioned}건</strong>에 나옴
+                    AI 답변 {i.answers}건 중 <strong>{i.mentioned}건</strong> 언급
                   </span>
                   <RowSource href={src.href} what={src.what} />
                 </span>

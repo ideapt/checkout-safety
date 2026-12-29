@@ -65,7 +65,7 @@ export function BlindSpotBar({
         <a href={genrankHomeLink()} target="_blank" rel="noopener noreferrer">
           GenRank.com <Icon name="arrow-up-right" size={11} />
         </a>{' '}
-        · 8개 장소 유형 질문 78개에 대한 AI 답변에서 각 항목의 단어가 나온 답변 비율
+        · 8개 장소 유형 · 질문 78개 AI 답변에서 각 항목 키워드가 나온 비율
       </p>
     </section>
   )

@@ -187,7 +187,7 @@ export function ChecklistPanel({ storageKey, questionText, weekStart, mode, sour
 
   const onShare = useCallback(async () => {
     const ok = await copyText(shareUrl())
-    flash(ok ? '공유 링크를 복사했습니다. 받은 사람은 같은 체크 상태로 열립니다.' : '복사에 실패했습니다. 주소창의 링크를 직접 복사해 주세요.')
+    flash(ok ? '공유 링크 복사 완료 · 받는 사람도 같은 체크 상태로 열림' : '복사에 실패했습니다 · 주소창의 링크를 직접 복사해 주세요.')
   }, [flash, shareUrl])
 
   const summaryText = useCallback(() => {
@@ -221,7 +221,7 @@ export function ChecklistPanel({ storageKey, questionText, weekStart, mode, sour
 
   const onCopySummary = useCallback(async () => {
     const ok = await copyText(summaryText())
-    flash(ok ? '요약 텍스트를 복사했습니다. 메모·메신저에 그대로 붙여 넣으세요.' : '복사에 실패했습니다.')
+    flash(ok ? '요약 텍스트 복사 완료 · 메모·메신저에 그대로 붙여넣기' : '복사에 실패했습니다.')
   }, [flash, summaryText])
 
   const onPrint = useCallback(() => {
@@ -252,8 +252,7 @@ export function ChecklistPanel({ storageKey, questionText, weekStart, mode, sour
           퇴실 전 점검표
         </h2>
         <p className="checklist-sub">
-          AI 답변이 말하지 않은 항목일수록 예약 전에 사람이 직접 확인해야 합니다. 체크 상태는 이 브라우저에
-          저장됩니다.
+          AI 답변이 말하지 않은 항목일수록 예약 전에 직접 확인해야 합니다 · 체크 상태는 이 브라우저에만 저장
         </p>
       </header>
 
@@ -325,7 +324,7 @@ export function ChecklistPanel({ storageKey, questionText, weekStart, mode, sour
           </button>
         </div>
         <p className="checklist-feedback" role="status" aria-live="polite">
-          {feedback ?? `남은 확인 ${items.length - doneCount}개 · 저장은 이 브라우저에만 됩니다`}
+          {feedback ?? `남은 확인 ${items.length - doneCount}개 · 이 브라우저에만 저장`}
         </p>
         {doneCount > 0 ? (
           <button type="button" className="link-btn" onClick={onReset}>

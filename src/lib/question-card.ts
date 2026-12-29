@@ -133,7 +133,7 @@ export function buildQuestionCard(snapshot: SafetyReportSnapshot, choice: CardCh
     return true
   }
   const whoWithoutItem = choice.who
-    .filter((id) => !WHO[id].topics.some((topicId) => take(topicId, `${WHO[id].label}에게 필요`)))
+    .filter((id) => !WHO[id].topics.some((topicId) => take(topicId, `${WHO[id].label} 동반 시 먼저 확인`)))
     .map((id) => WHO[id].label)
 
   const quietest = pool
@@ -141,7 +141,7 @@ export function buildQuestionCard(snapshot: SafetyReportSnapshot, choice: CardCh
     .sort((a, b) => a.mentioned / a.answers - b.mentioned / b.answers || b.answers - a.answers)
   for (const p of quietest) {
     if (items.length >= CARD_SIZE) break
-    take(p.topicId, 'AI가 적게 말함')
+    take(p.topicId, 'AI가 적게 말한 항목')
   }
 
   return {

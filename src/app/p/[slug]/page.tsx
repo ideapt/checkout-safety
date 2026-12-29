@@ -125,7 +125,7 @@ export default async function PlacePage({ params, searchParams }: Props) {
         <p className="page-lede">
           {view.description
             ? view.description
-            : '이 장소가 이름을 올린 AI 답변만 모아, 그 답변이 안전·위생·대피 항목을 말했는지 대조했습니다.'}
+            : '이 장소가 이름을 올린 AI 답변만 모아, 안전·위생·대피 항목을 말했는지 대조한 기록입니다.'}
         </p>
         <SourceLine weekStart={view.weekStart} href={view.genrankUrl} mode={view.mode} hrefLabel="GenRank.com에서 이 장소 보기" />
         <WeeklyBadge weekStart={view.weekStart} />
@@ -158,7 +158,7 @@ export default async function PlacePage({ params, searchParams }: Props) {
           <div className="check-main">
             <p className="page-lede" style={{ marginTop: 0, maxWidth: 'none' }}>
               아래 대조는 <Link href={checkHref} style={{ fontWeight: 600 }}>“{view.usedQuestion.text}”</Link> 질문의 답변 중
-              이 장소가 이름을 올린 답변 {report.answersOk}곳만 골라 다시 계산한 것입니다. 안전 항목 {view.topics.length}개
+              이 장소가 이름을 올린 답변 {report.answersOk}곳만 골라 다시 계산한 값입니다 · 안전 항목 {view.topics.length}개
               중 {report.mentionedCount}개가 언급됐고, <strong style={{ color: 'var(--accent)' }}>{gapCount}개는 직접 확인이 필요</strong>합니다.
             </p>
 
@@ -271,8 +271,8 @@ export default async function PlacePage({ params, searchParams }: Props) {
             ) : null}
 
             <p className="method-note">
-              이 장소가 언급된 답변만 골라 같은 키워드 규칙으로 판별했습니다. 답변에 이름이 정확히 적히지 않은 경우
-              GenRank.com이 붙인 엔티티 목록을 기준으로 포함했습니다. 판별 결과는 실제 시설의 안전 상태를 보증하지 않습니다.
+              이 장소가 언급된 답변만 골라 같은 키워드 규칙으로 판별했습니다 · 답변에 이름이 정확히 적히지 않은 경우
+              GenRank.com이 붙인 엔티티 목록을 기준으로 포함했습니다 · 판별 결과는 실제 시설의 안전 상태를 보증하지 않습니다.
             </p>
           </div>
 
@@ -286,7 +286,7 @@ export default async function PlacePage({ params, searchParams }: Props) {
               items={items}
             />
             <p className="aside-note" style={{ marginTop: 12 }}>
-              체크 상태는 이 브라우저에만 저장됩니다. 전체 질문 기준 점검표는{' '}
+              체크 상태는 이 브라우저에만 저장됩니다 · 전체 질문 기준 점검표는{' '}
               <Link href={checkHref} className="link-btn">
                 이 질문의 점검표
               </Link>

@@ -166,10 +166,10 @@ export default function ReportPage() {
           </h1>
           <p className="page-lede">
             GenRank.com이 {weekText}
-            {rangeText ? ` (${rangeText})` : ''}에 측정한 <strong>8개 장소 유형·활성 전국 질문 {snapshot.sample.questions}개</strong>에
-            대해 AI {snapshot.models.length}곳이 남긴 실제 답변 {snapshot.sample.answersOk.toLocaleString('ko-KR')}건을 같은 15개
-            안전·위생·대피 항목으로 대조했습니다. 답변에 그 단어가 나오지 않았다는 것은 안전하다는 뜻도, 위험하다는 뜻도
-            아닙니다. <strong>아무도 확인하지 않았다</strong>는 뜻입니다.
+            {rangeText ? ` (${rangeText})` : ''}에 측정한 <strong>8개 장소 유형 · 활성 전국 질문 {snapshot.sample.questions}개</strong>에
+            AI {snapshot.models.length}곳이 남긴 실제 답변 {snapshot.sample.answersOk.toLocaleString('ko-KR')}건을, 같은 15개
+            안전·위생·대피 항목으로 하나씩 대조한 기록입니다. 답변에 그 단어가 없다고 해서 안전한 것도, 위험한 것도 아닙니다.
+            <strong>아무도 확인해 주지 않았다</strong>는 뜻일 뿐입니다.
           </p>
 
           <dl className="stat-band" aria-label="리포트 핵심 수치">
@@ -188,7 +188,7 @@ export default function ReportPage() {
               </dd>
             </div>
             <div className="stat-cell">
-              <dt>AI 서비스 패널</dt>
+              <dt>AI 서비스</dt>
               <dd>
                 {snapshot.models.length}
                 <small>곳</small>
@@ -233,8 +233,8 @@ export default function ReportPage() {
               AI가 가장 못 말한 안전 항목 15
             </h2>
             <p className="section-note">
-              막대가 짧을수록 AI 답변이 그 항목을 말하지 않았습니다. 분모(판정)는 그 항목이 적용되는 ‘답변 × 항목’ 칸의
-              수로, 항목마다 다릅니다(예: 완강기는 숙소 질문에만 적용). 부정 언급(‘없다·불가’ 등)은 언급으로 세지 않았습니다.
+              막대가 짧을수록 AI가 그 항목을 덜 말했다는 뜻입니다 · 분모(판정)는 ‘답변 × 적용 항목’ 칸 수로 항목마다
+              다릅니다(예: 완강기 → 숙소 질문 한정) · ‘없다·불가’ 같은 부정 언급은 언급에서 제외했습니다.
             </p>
           </div>
 
@@ -277,11 +277,11 @@ export default function ReportPage() {
             </a>
           </p>
           <p className="report-callout">
-            <strong>읽는 법.</strong> AI 답변 {snapshot.sample.answersOk.toLocaleString('ko-KR')}건에서 전체 판정 칸{' '}
-            {snapshot.sample.assessed.toLocaleString('ko-KR')}개 중 언급은 {snapshot.sample.mentioned.toLocaleString('ko-KR')}
-            건({formatPercent(snapshot.mentionRate, 1)})뿐이었습니다. 반대로 ‘{hero.mostMentioned?.label}’는{' '}
-            {formatPercent(hero.mostMentioned?.mentionRate, 1)}(판정 {hero.mostMentioned?.assessed}칸)로 가장 많이 언급됐지만,
-            이 항목은 캠핑·반려동물 시설 질문에만 적용됩니다. 8개 유형 모두에 똑같이 적용되는 세 항목만 비교하면{' '}
+            <strong>읽는 법.</strong> AI 답변 {snapshot.sample.answersOk.toLocaleString('ko-KR')}건 · 전체 판정 칸{' '}
+            {snapshot.sample.assessed.toLocaleString('ko-KR')}개 가운데 언급은 {snapshot.sample.mentioned.toLocaleString('ko-KR')}
+            건({formatPercent(snapshot.mentionRate, 1)})에 그쳤습니다. 반대로 가장 많이 언급된 ‘{hero.mostMentioned?.label}’는{' '}
+            {formatPercent(hero.mostMentioned?.mentionRate, 1)}(판정 {hero.mostMentioned?.assessed}칸)이지만, 캠핑·반려동물 시설
+            질문에만 적용되는 항목입니다. 8개 유형 모두에 똑같이 적용되는 세 항목만 보면{' '}
             {hero.universalTopics.map((t, i) => (
               <span key={t.topicId}>
                 {i > 0 ? ' · ' : ''}‘{t.label}’ {formatPercent(t.mentionRate, 1)}({t.mentioned}/{t.assessed})
@@ -302,8 +302,8 @@ export default function ReportPage() {
               어디로 가느냐에 따라, 비어 있는 항목이 다릅니다
             </h2>
             <p className="section-note">
-              칸 하나가 “그 장소 유형의 질문에 대한 AI 답변 중 그 항목을 말한 비율”입니다. 주황색(0%)은 한 번도 말하지
-              않았다는 뜻이고, 초록색에 가까울수록 자주 말했습니다. 칸을 누르면 그 유형의 질문·답변 페이지로 갑니다.
+              칸 하나 = 그 장소 유형의 AI 답변에서 그 항목을 말한 비율 · 주황(0%)은 한 번도 언급 없음, 초록에 가까울수록
+              자주 언급 · 칸을 누르면 해당 유형의 질문·답변 페이지로 이동합니다.
             </p>
           </div>
 
@@ -361,7 +361,7 @@ export default function ReportPage() {
           </div>
 
           <div className="heat-legend" aria-label="색상 범례">
-            <span className="legend-item"><i className="heat-swatch heat-0" />0% — 한 번도 안 말함</span>
+            <span className="legend-item"><i className="heat-swatch heat-0" />0% · 언급 없음</span>
             <span className="legend-item"><i className="heat-swatch heat-1" />5% 미만</span>
             <span className="legend-item"><i className="heat-swatch heat-2" />15% 미만</span>
             <span className="legend-item"><i className="heat-swatch heat-3" />30% 미만</span>
@@ -371,8 +371,8 @@ export default function ReportPage() {
           </div>
 
           <p className="report-callout">
-            <strong>이 표의 결론.</strong> 8개 장소 유형 전부에서 ‘{hero.labelShort}’ 언급률은{' '}
-            {formatPercent(hero.mentionRate, 1)}입니다. 전체 안전 항목 언급률이 가장 높은 장소 유형은{' '}
+            <strong>표의 결론.</strong> 8개 장소 유형 전부에서 ‘{hero.labelShort}’ 언급률은{' '}
+            {formatPercent(hero.mentionRate, 1)}입니다. 전체 안전 항목 언급률이 가장 높은 유형은{' '}
             {placeTypesByRate[placeTypesByRate.length - 1]?.label}(
             {formatPercent(placeTypesByRate[placeTypesByRate.length - 1]?.mentionRate, 1)}), 가장 낮은 유형은{' '}
             {placeTypesByRate[0]?.label}({formatPercent(placeTypesByRate[0]?.mentionRate, 1)})입니다.
@@ -391,7 +391,7 @@ export default function ReportPage() {
             </h2>
             <p className="section-note">
               GenRank.com 한국어 패널 {snapshot.models.length}곳이 이번 주에 남긴 답변(서비스당{' '}
-              {snapshot.sample.questions}건, 총 {snapshot.sample.answersOk.toLocaleString('ko-KR')}건)을 같은 기준으로 셌습니다.
+              {snapshot.sample.questions}건 · 총 {snapshot.sample.answersOk.toLocaleString('ko-KR')}건)을 같은 기준으로 셈했습니다.
             </p>
           </div>
 
@@ -447,10 +447,10 @@ export default function ReportPage() {
           </ol>
 
           <p className="report-callout">
-            <strong>순위.</strong> 전체 안전 항목 언급률이 가장 높은 AI 서비스는 {bestModel?.name}(
-            {formatPercent(bestModel?.mentionRate, 1)}), 가장 낮은 서비스는 {worstModel?.name}(
+            <strong>순위.</strong> 전체 안전 항목 언급률 1위는 {bestModel?.name}(
+            {formatPercent(bestModel?.mentionRate, 1)}), 최하위는 {worstModel?.name}(
             {formatPercent(worstModel?.mentionRate, 1)})입니다. 최소 표본 {snapshot.models.length > 0 ? '30칸' : ''} 이상인
-            항목에서 최약 항목을 보면, 6곳 모두 ‘{hero.label}’({formatPercent(hero.mentionRate, 1)})였습니다.
+            항목 중 가장 약한 항목은 {snapshot.models.length}곳 모두 ‘{hero.label}’({formatPercent(hero.mentionRate, 1)})였습니다.
           </p>
         </section>
 
@@ -462,11 +462,11 @@ export default function ReportPage() {
               <span className="eyebrow">장소 유형별 사각지대</span>
             </div>
             <h2 className="section-title" id="blind-title">
-              유형별로 가장 비어 있는 항목과, 그 항목이 빠진 실제 질문
+              유형별로 가장 비어 있는 항목 · 그 항목이 빠진 실제 질문
             </h2>
             <p className="section-note">
-              각 유형에서 언급률이 가장 낮은 항목 3개입니다. ‘점검표’를 누르면 그 항목이 빠진 질문의 AI 답변 원문과
-              항목별 판정 근거가 열리고, ‘GenRank.com’을 누르면 그 질문의 공개 페이지로 갑니다.
+              유형마다 언급률이 가장 낮은 항목 3개 · ‘점검표’ → 해당 질문의 AI 답변 원문과 판정 근거, ‘GenRank.com’ → 질문
+              공개 페이지
             </p>
           </div>
 
@@ -545,8 +545,8 @@ export default function ReportPage() {
               이번 주 대조한 활성 전국 질문 {snapshot.sample.questions}개
             </h2>
             <p className="section-note">
-              유형을 펼치면 질문별 결과가 나옵니다. 질문을 누르면 AI 답변 원문과 항목별 판정 근거가 있는 점검표로
-              이어집니다. 이 표의 모든 숫자는 <code>src/data/safety-report.json</code> 스냅샷과 같은 계산으로 만들어졌습니다.
+              유형을 펼치면 질문별 결과가 보입니다 · 질문을 누르면 AI 답변 원문과 판정 근거가 담긴 점검표로 이동 · 이 표의 모든
+              숫자는 <code>src/data/safety-report.json</code> 스냅샷과 같은 계산식으로 집계했습니다.
             </p>
           </div>
 
@@ -608,42 +608,42 @@ export default function ReportPage() {
             <div>
               <dt>표본</dt>
               <dd>
-                GenRank.com API v2 한국어 지수, 측정 주 {weekText}
-                {rangeText ? ` (${rangeText})` : ''}. 이 도구가 다루는 8개 장소 유형의 <strong>활성 전국 질문{' '}
-                {snapshot.sample.questions}개</strong> 전부(지역 한정 질문·측정 종료 질문 제외)와 AI 서비스{' '}
+                GenRank.com API v2 한국어 지수 · 측정 주 {weekText}
+                {rangeText ? ` (${rangeText})` : ''} · 이 도구가 다루는 8개 장소 유형의 <strong>활성 전국 질문{' '}
+                {snapshot.sample.questions}개</strong> 전부(지역 한정·측정 종료 질문 제외)와 AI 서비스{' '}
                 {snapshot.models.length}곳의 응답 {snapshot.sample.responsesTotal.toLocaleString('ko-KR')}건(모두 status ok).
               </dd>
             </div>
             <div>
               <dt>판정</dt>
               <dd>
-                점검표와 같은 코드(<code>src/lib/safety-gap.ts</code>)가 답변 원문 문장에서 항목별 키워드를 찾습니다. 키워드
-                주변에 ‘없다·불가·어렵다’ 같은 부정 표현이 있으면 <strong>부정 언급</strong>, 키워드가 없으면{' '}
-                <strong>미언급</strong>으로 봅니다. 언급으로 세는 것은 ‘언급됨’뿐입니다.
+                점검표와 같은 코드(<code>src/lib/safety-gap.ts</code>)가 답변 문장에서 항목별 키워드를 찾습니다 · ‘없다·불가·어렵다’
+                같은 부정 표현과 함께 나오면 <strong>부정 언급</strong>, 키워드가 없으면 <strong>미언급</strong>으로 봅니다.
+                언급으로 세는 것은 ‘언급됨’뿐입니다.
               </dd>
             </div>
             <div>
               <dt>분모</dt>
               <dd>
-                ‘답변 × 적용 항목’ 칸입니다. 이번 주 판정 칸은 {snapshot.sample.assessed.toLocaleString('ko-KR')}개이며
-                언급 {snapshot.sample.mentioned.toLocaleString('ko-KR')}({formatPercent(snapshot.mentionRate, 1)}) · 부정{' '}
-                {snapshot.sample.negated} · 미언급 {snapshot.sample.absent.toLocaleString('ko-KR')}입니다.
+                ‘답변 × 적용 항목’ 칸 · 이번 주 판정 칸 {snapshot.sample.assessed.toLocaleString('ko-KR')}개 = 언급{' '}
+                {snapshot.sample.mentioned.toLocaleString('ko-KR')}({formatPercent(snapshot.mentionRate, 1)}) + 부정{' '}
+                {snapshot.sample.negated} + 미언급 {snapshot.sample.absent.toLocaleString('ko-KR')}.
               </dd>
             </div>
             <div>
               <dt>한계</dt>
               <dd>
-                키워드 기반이라 같은 뜻을 다른 말로 표현한 경우 놓칠 수 있고, 스쳐 지나가듯 언급한 경우 잡힐 수 있습니다. AI
-                답변이 그 항목을 말했는지는 <strong>실제 시설의 안전 상태를 뜻하지 않습니다</strong>. 지역 한정 질문, 측정
-                종료된(retired) 질문, 이 도구가 다루지 않는 업종은 제외했습니다.
+                키워드 기반이라 같은 뜻을 다른 말로 쓴 답변은 놓칠 수 있고, 스쳐 지나가듯 언급한 답변은 잡힐 수 있습니다 · AI가 그
+                항목을 말했는지는 <strong>실제 시설의 안전 상태와 별개입니다</strong> · 지역 한정 질문, 측정 종료(retired) 질문,
+                다루지 않는 업종은 제외했습니다.
               </dd>
             </div>
             <div>
               <dt>재현</dt>
               <dd>
-                <code>GENRANK_API_KEY=… node scripts/build-safety-report.mjs</code> 로 이 스냅샷(
-                <code>src/data/safety-report.json</code>)을 다시 만들 수 있습니다. 같은 주에는 캐시를 재사용하고, 새로 받은
-                질문 결과는 점검표 페이지와 공유합니다.
+                <code>GENRANK_API_KEY=… node scripts/build-safety-report.mjs</code> 로 스냅샷(
+                <code>src/data/safety-report.json</code>) 재생성 · 같은 주에는 캐시를 재사용하고, 새로 받은 답변은 점검표 페이지와
+                공유합니다.
               </dd>
             </div>
             <div>
@@ -662,7 +662,7 @@ export default function ReportPage() {
             <div>
               <p className="eyebrow eyebrow-accent">이 리포트를 내 예약에 적용하기</p>
               <h2 className="section-title" style={{ fontSize: 24, marginTop: 4 }}>
-                가려는 곳의 유형을 고르면, 그곳의 안전 빈칸 점검표가 열립니다.
+                가려는 곳 유형을 고르면, 그곳의 안전 빈칸 점검표가 열립니다.
               </h2>
             </div>
             <Link href="/quick/stay" className="btn btn-primary">
@@ -672,7 +672,7 @@ export default function ReportPage() {
 
           <p className="method-note">
             이 리포트는 AI 답변의 언급 여부를 집계한 참고 자료이며, 어떤 시설의 안전을 보증하거나 법적 판단을 대신하지
-            않습니다. GenRank.com은 이 서비스의 운영사가 아니며 이 리포트를 보증하지 않습니다. 데이터 출처: GenRank.com.
+            않습니다 · GenRank.com은 이 서비스의 운영사가 아니며 이 리포트를 보증하지 않습니다 · 데이터 출처: GenRank.com.
           </p>
         </section>
       </div>

@@ -36,7 +36,7 @@ export function SiteFooter() {
         <div className="footer-brand">
           <p className="footer-title">퇴실 전 체크</p>
           <p className="footer-desc">
-            예약 버튼을 누르기 직전, AI가 추천한 곳의 답변에서 빠진 안전·위생·대피 항목을 공공 기준과 대조해
+            예약 버튼을 누르기 직전, AI가 추천한 곳이 말하지 않은 안전·위생·대피 항목을 공공 기준과 대조해
             점검표로 남기는 도구입니다.
           </p>
         </div>
@@ -77,7 +77,7 @@ export function PreviewBanner({ compact = false }: { compact?: boolean }) {
       </div>
       <p>
         지금 보이는 질문·답변·장소 이름은 <strong>화면 구조를 확인하기 위한 가상의 예시</strong>이며 실제
-        GenRank.com 데이터가 아닙니다. 장소는 모두 “예시 …”로 표시했습니다.
+        GenRank.com 데이터가 아닙니다 · 장소는 모두 “예시 …”로 표시했습니다.
         {!compact && ' 서버에 GENRANK_API_KEY 가 들어오면 이 배너가 사라지고 실제 측정 주와 AI 답변 원문으로 바뀝니다.'}
       </p>
     </div>

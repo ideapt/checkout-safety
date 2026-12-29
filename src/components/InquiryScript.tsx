@@ -45,7 +45,7 @@ export function InquiryScript({ items, placeLabel }: { items: InquiryItem[]; pla
 
   const onCopy = useCallback(async () => {
     const ok = await copyText(script.text)
-    setFeedback(ok ? '문의 스크립트를 복사했습니다. 문자·톡톡에 붙여 넣거나 전화로 읽어 주세요.' : '복사에 실패했습니다. 문장을 길게 눌러 직접 복사해 주세요.')
+    setFeedback(ok ? '문의 스크립트 복사 완료 · 문자·톡톡에 붙여넣거나 전화로 읽어 주세요.' : '복사에 실패했습니다 · 문장을 길게 눌러 직접 복사해 주세요.')
     if (timer.current) clearTimeout(timer.current)
     timer.current = setTimeout(() => setFeedback(null), 3600)
   }, [script.text])
@@ -59,15 +59,15 @@ export function InquiryScript({ items, placeLabel }: { items: InquiryItem[]; pla
       {script.count > 0 ? (
         <>
           <p className="inquiry-sub">
-            체크하지 않은 ‘확인 필요’ 항목 <strong>{script.count}개</strong>가 아래 문의 문장에 담깁니다. 위에서 항목을
-            체크할수록 문장이 짧아집니다.
+            체크하지 않은 ‘확인 필요’ 항목 <strong>{script.count}개</strong>가 아래 문의 문장에 담깁니다 · 위에서 체크할수록
+            문장이 짧아집니다.
           </p>
           <p className="inquiry-text">{script.text}</p>
           <button type="button" className="btn btn-ghost btn-block" onClick={onCopy}>
             <Icon name="copy" size={16} /> 문의 스크립트 복사 ({script.count}개 항목)
           </button>
           <p className="checklist-feedback" role="status" aria-live="polite">
-            {feedback ?? '복사해서 문자·카카오톡에 붙여 넣거나, 전화로 그대로 읽어 주세요.'}
+            {feedback ?? '복사한 문장을 문자·카카오톡에 붙여넣거나 전화로 그대로 읽어 주세요.'}
           </p>
         </>
       ) : (

@@ -116,9 +116,9 @@ export function HomeSelector({ placeTypes, regions }: { placeTypes: HomePlaceTyp
       </div>
       <p className="selector-foot">
         {chosen && regionOptions.length === 0
-          ? `${chosen.label}은(는) GenRank.com에서 전국 단위 질문만 측정합니다. 지역 질문이 있는 유형(식당·카페·캠핑·헬스·스파·병원·반려동물)을 고르면 시·군·구 단위 결과도 볼 수 있습니다. `
-          : '지역 목록은 고른 장소 유형에 지역 질문이 측정된 곳만 보여 줍니다. '}
-        계정도, 결제도, 설치도 필요 없습니다.
+          ? `${chosen.label}은 GenRank.com에서 전국 단위 질문만 측정합니다 · 지역 질문이 있는 유형(식당·카페·캠핑·헬스·스파·병원·반려동물)을 고르면 시·군·구 단위 결과도 볼 수 있습니다 · `
+          : '지역 목록에는 고른 장소 유형에 지역 질문이 있는 곳만 나옵니다 · '}
+        로그인·결제·설치 불필요
       </p>
     </form>
   )

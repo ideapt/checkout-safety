@@ -44,7 +44,7 @@ export async function GET(request: Request) {
             ))}
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', margin: '0 56px', padding: '30px 0 40px', borderTop: `4px dashed ${INK}`, fontSize: 27, lineHeight: 1.5, color: '#57514a' }}>
-            <div style={{ display: 'flex' }}>숫자는 그 항목의 단어가 나온 AI 답변 수입니다</div>
+            <div style={{ display: 'flex' }}>숫자: 굵게 적은 항목이 나온 AI 답변 수</div>
             <div style={{ display: 'flex' }}>{`출처: GenRank.com · ${weekLabel(card.weekStart)} 측정 · 퇴실 전 체크`}</div>
           </div>
           <div style={{ position: 'absolute', left: -24, bottom: 128, width: 48, height: 48, borderRadius: 24, background: '#ea580c' }} />

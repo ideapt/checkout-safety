@@ -26,7 +26,7 @@ export function RecentCheckBar({ currentWeek }: { currentWeek?: string }) {
     return (
       <p className="recent-bar is-empty">
         <span className="recent-tag">최근 점검 이어 보기</span>
-        <span className="recent-empty-text">답하다 멈춰도 여기서 이어집니다. 이 브라우저에만 저장됩니다.</span>
+        <span className="recent-empty-text">이 브라우저에만 저장 · 언제든 이어서 점검</span>
       </p>
     )
   }
@@ -40,7 +40,7 @@ export function RecentCheckBar({ currentWeek }: { currentWeek?: string }) {
       </span>
       <span className="recent-label">{recent.label}</span>
       <span className="recent-meta">
-        {recentProgressText(recent)} · {newWeek ? '새 측정이 들어왔어요' : relativeTimeKo(recent.updatedAt)}
+        {recentProgressText(recent)} · {newWeek ? '새 측정 반영됨' : relativeTimeKo(recent.updatedAt)}
       </span>
       <span className="recent-go">
         이어서 <Icon name="arrow-right" size={14} />

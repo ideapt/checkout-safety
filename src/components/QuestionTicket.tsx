@@ -14,7 +14,7 @@ export function QuestionTicket({ card, sources }: { card: QuestionCard; sources:
       <header className="ticket-head">
         <h2 className="ticket-title">{cardTitle(card)}</h2>
         <p className="ticket-meta">
-          질문 {card.questions}개에 대한 AI 답변 {card.answers}건 · {weekLabel(card.weekStart)} 측정
+          질문 {card.questions}개 · AI 답변 {card.answers}건 · {weekLabel(card.weekStart)} 측정
         </p>
       </header>
       <ol className="ticket-rows">
@@ -22,7 +22,7 @@ export function QuestionTicket({ card, sources }: { card: QuestionCard; sources:
           const src = cardItemSource(i)
           return (
             <li key={i.topicId} className="ticket-row">
-              <p className="ticket-num" aria-label={`AI 답변 ${i.answers}건 중 ${i.mentioned}건에 ${i.label} 단어가 나옴`}>
+              <p className="ticket-num" aria-label={`AI 답변 ${i.answers}건 중 ${i.mentioned}건에서 ${i.label} 언급`}>
                 <strong>{i.mentioned}</strong>
                 <span>/{i.answers}</span>
               </p>
@@ -41,7 +41,7 @@ export function QuestionTicket({ card, sources }: { card: QuestionCard; sources:
         })}
       </ol>
       <footer className="ticket-stub">
-        <span>숫자는 굵게 적은 항목의 단어가 나온 AI 답변 수</span>
+        <span>숫자: 굵게 적은 항목이 나온 AI 답변 수</span>
         <span>
           출처:{' '}
           {sources.map((s, n) => (

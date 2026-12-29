@@ -6572,3 +6572,127 @@ body:has(.home-v4) .site-footer {
     padding-bottom: 23px;
   }
 }
+
+/* ============================================================
+   v7.3 — 가로 탭: 긴 세로 스크롤 줄이기
+   홈(안전 질문 / AI 사각지대 / 알림·기준)과 질문 카드(/card:
+   질문 카드 / 점검·공유 / 알림·기준)를 탭 한 줄로 나눈다.
+   비활성 패널은 hidden 속성으로만 숨겨, 모든 문구·수치·
+   GenRank.com 원문 링크가 DOM 에 남는다(검색·심사·스크린리더).
+   활성 탭: --accent-lo #C2410C 아래선 + --accent-soft 바탕 (대비 4.5:1 이상)
+   ============================================================ */
+.tabs {
+  margin-top: 16px;
+}
+.home-tabs,
+.card-tabs {
+  margin-top: 18px;
+}
+.tablist {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  border-top: var(--line);
+  border-bottom: var(--line);
+}
+.tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1px;
+  min-height: 58px;
+  padding: 9px 10px 10px;
+  border: 0;
+  border-left: 1px solid var(--rule-strong);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink-3);
+  font-family: var(--sans);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+.tab:first-child {
+  border-left: 0;
+}
+.tab:hover {
+  background: var(--paper-sunken);
+  transform: none;
+}
+.tab-label {
+  color: var(--ink-2);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.tab-hint {
+  color: var(--ink-3);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.tab.is-active {
+  background: var(--accent-soft);
+}
+.tab.is-active .tab-label {
+  color: var(--ink);
+}
+.tab.is-active .tab-hint {
+  color: var(--accent-lo);
+}
+.tab.is-active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1.5px;
+  height: 3px;
+  background: var(--accent-lo);
+}
+.tab:focus-visible {
+  z-index: 1;
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+}
+.tabpanel {
+  padding-top: 14px;
+}
+.tabpanel[hidden] {
+  display: none;
+}
+.tabpanel:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.tabpanel > .ticket,
+.tabpanel > .recent-bar,
+.tabpanel > .blindbar,
+.tabpanel > .alarm-box {
+  margin-top: 0;
+}
+.tabpanel > .recent-bar + .ticket {
+  margin-top: 14px;
+}
+.tabpanel > .card-next {
+  margin-top: 0;
+}
+.tabpanel > .home-links {
+  margin-top: 10px;
+}
+
+@media (max-width: 400px) {
+  .tab {
+    min-height: 56px;
+    padding: 8px 8px 9px;
+  }
+  .tab-label {
+    font-size: 14px;
+  }
+  .tab-hint {
+    font-size: 10.5px;
+  }
+}

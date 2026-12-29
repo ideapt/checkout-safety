@@ -25,20 +25,20 @@ export function WeeklyBadge({
     <div className={`weekly${className ? ` ${className}` : ''}`}>
       <p className="weekly-badge">
         <span className="weekly-dot" aria-hidden="true" />
-        GenRank.com 매주 측정 · 지금 <strong>{weekLabel(weekStart)} 집계</strong>
+        GenRank.com 매주 측정 · 이번 주 <strong>{weekLabel(weekStart)} 집계</strong>
       </p>
       {line ? (
         <p className="weekly-line">
           {change.kind === 'changed' && change.rows.length > 0 ? (
             <>
-              지난주와 달라진 항목:{' '}
-              {change.rows.map((r) => `${r.label} ${pct(r.before)}에서 ${pct(r.after)}`).join(', ')}
+              지난주 대비 변동:{' '}
+              {change.rows.map((r) => `${r.label} ${pct(r.before)} → ${pct(r.after)}`).join(', ')}
             </>
           ) : null}
-          {change.kind === 'changed' && change.rows.length === 0 ? '지난주와 항목별 언급률이 같습니다.' : null}
-          {change.kind === 'method' ? '측정 방법이 바뀌어 지난주와 비교하지 않습니다.' : null}
+          {change.kind === 'changed' && change.rows.length === 0 ? '지난주와 항목별 언급률 동일' : null}
+          {change.kind === 'method' ? '측정 방법 변경 · 지난주와 단순 비교 안 함' : null}
           {change.kind === 'first'
-            ? 'GenRank.com은 매주 일요일에 새로 측정합니다. 다음 집계부터 지난주와 달라진 항목을 여기에 적습니다.'
+            ? 'GenRank.com 매주 일요일 갱신 · 다음 주부터 전주 대비 변동 항목 표시'
             : null}
         </p>
       ) : null}

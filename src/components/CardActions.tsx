@@ -33,10 +33,10 @@ export function CardActions({
     try {
       await navigator.clipboard.writeText(message)
       remember()
-      setNote('복사했어요. 업체 카톡이나 문자에 붙여넣으세요.')
+      setNote('복사 완료 · 업체 카톡이나 문자에 붙여넣으세요.')
     } catch {
       setShowText(true)
-      setNote('자동 복사가 막혀 있어요. 아래 글을 길게 눌러 복사하세요.')
+      setNote('자동 복사가 막혀 있어요 · 아래 글을 길게 눌러 복사하세요.')
     }
   }
 
@@ -60,13 +60,13 @@ export function CardActions({
         window.setTimeout(() => URL.revokeObjectURL(url), 1500)
         // 카카오톡 같은 앱 안 브라우저는 내려받기를 막기도 한다. 길게 눌러 저장할 그림을 함께 보여 준다
         setShowImage(true)
-        setNote('이미지를 내려받습니다. 저장되지 않으면 아래 그림을 길게 눌러 저장하세요.')
+        setNote('이미지를 내려받습니다 · 저장되지 않으면 아래 그림을 길게 눌러 저장하세요.')
       }
       remember()
     } catch (e) {
       // 공유 창을 닫은 것은 오류가 아니다
       if (!(e instanceof DOMException && e.name === 'AbortError')) {
-        setNote('이미지를 만들지 못했어요. 글 복사를 쓰거나 잠시 뒤 다시 눌러 주세요.')
+        setNote('이미지를 만들지 못했어요 · 글 복사를 쓰거나 잠시 뒤 다시 눌러 주세요.')
       }
     } finally {
       setBusy(false)

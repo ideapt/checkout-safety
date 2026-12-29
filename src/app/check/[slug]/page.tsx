@@ -164,7 +164,7 @@ export default async function CheckPage({ params, searchParams }: Props) {
               </Link>
             </>
           ) : (
-            <span className="muted">전국 질문 기준 · 이 질문을 추천받았다면 예약 버튼을 누르기 전에 아래를 확인하세요.</span>
+            <span className="muted">전국 질문 기준 · 이 질문을 추천받았다면 예약 버튼 누르기 전에 아래를 확인하세요.</span>
           )}
         </div>
         <SourceLine weekStart={view.weekStart} href={view.genrankUrl} mode={view.mode} hrefLabel="GenRank.com에서 이 질문 보기" />
@@ -178,8 +178,8 @@ export default async function CheckPage({ params, searchParams }: Props) {
         <div className="check-main">
           <p className="page-lede" style={{ marginTop: 0, maxWidth: 'none' }}>
             AI 답변 {report.answersOk}곳
-            {report.answersAnalyzed > report.answersOk ? `(응답 없음 ${report.answersAnalyzed - report.answersOk}곳)` : ''}을 읽은
-            결과, 안전 항목 {view.topics.length}개 중 <strong>{report.mentionedCount}개는 언급</strong>됐고{' '}
+            {report.answersAnalyzed > report.answersOk ? `(응답 없음 ${report.answersAnalyzed - report.answersOk}곳)` : ''}의 답을
+            살펴보니, 안전 항목 {view.topics.length}개 중 <strong>{report.mentionedCount}개는 언급</strong>됐고{' '}
             <strong style={{ color: 'var(--accent)' }}>
               {gapCount}개({report.absentCount}개 미언급{report.negatedCount > 0 ? `, ${report.negatedCount}개 부정 언급` : ''})는 직접
               확인이 필요
@@ -376,9 +376,9 @@ export default async function CheckPage({ params, searchParams }: Props) {
 
           <p className="method-note">
             <strong>판별 방법과 한계.</strong> 측정 주 {weekLabel(view.weekStart)}의 AI 답변 원문에서 항목별 키워드를 찾아
-            ‘언급됨 / 부정 언급 / 미언급’을 가립니다. 키워드 기반이라 같은 뜻을 다른 말로 표현한 경우 놓칠 수 있고, 반대로
-            스쳐 지나가듯 언급한 경우 잡힐 수 있습니다. 이 결과는 AI 답변이 무엇을 말했는지만 보여 주며, 실제 시설의 안전
-            상태를 확인하거나 보증하지 않습니다. 반드시 현장·전화로 확인하세요. 데이터 출처: GenRank.com.{' '}
+            ‘언급됨 / 부정 언급 / 미언급’을 가립니다 · 키워드 기반이라 같은 뜻을 다른 말로 쓴 답변은 놓칠 수 있고, 스쳐
+            지나가듯 언급한 답변은 잡힐 수 있습니다 · 이 결과는 AI 답변이 무엇을 말했는지만 보여 주며, 실제 시설의 안전을
+            확인하거나 보증하지 않습니다 · 반드시 현장·전화로 확인하세요. 데이터 출처: GenRank.com.{' '}
             <Link href="/report" className="link-btn">
               이번 주 78개 질문 전체를 AI 서비스별·장소 유형별로 본 AI 안전 사각지대 리포트 <Icon name="arrow-right" size={13} />
             </Link>
@@ -401,8 +401,7 @@ export default async function CheckPage({ params, searchParams }: Props) {
             seed={`check-${view.slug}`}
           />
           <p className="aside-note" style={{ marginTop: 12 }}>
-            {summarizeGap(report, view.topics.length)} · 체크 상태는 이 브라우저의 localStorage에만 저장되며 서버로 보내지
-            않습니다.
+            {summarizeGap(report, view.topics.length)} · 체크 상태는 이 브라우저에만 저장, 서버로 보내지 않습니다.
           </p>
           <details className="verify-fold">
             <summary>공개 정보로 직접 확인하기</summary>

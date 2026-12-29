@@ -54,7 +54,7 @@ export default async function RegionPage({ params }: Props) {
           {view.name}
         </h1>
         <p className="page-lede">
-          이 지역에 한정해 GenRank.com이 측정한 질문이 있는 장소 유형입니다. 유형을 누르면 그 지역의 질문과 AI 답변에서 빠진
+          이 지역에 한정해 GenRank.com이 측정한 질문이 있는 장소 유형입니다 · 유형을 누르면 그 지역의 질문과 AI 답변에서 빠진
           안전 항목을 대조한 점검표가 열립니다.
         </p>
         <p className="source-line">
@@ -86,11 +86,11 @@ export default async function RegionPage({ params }: Props) {
             index="유형"
             kicker="이 지역에서 측정된 질문"
             title="장소 유형 고르기"
-            note="GenRank.com /regions 응답의 (leaf, region) 쌍 중, 퇴실 전 체크가 안전 항목을 대조하는 장소 유형과 연결된 것만 보여 줍니다. 지역 결과는 전국 순위에 더해지지 않습니다."
+            note="GenRank.com /regions 응답의 (leaf, region) 쌍 가운데 퇴실 전 체크가 안전 항목을 대조하는 장소 유형과 연결된 것만 표시 · 지역 결과는 전국 순위에 합산되지 않습니다."
           />
           {view.mode === 'live' && view.totalLeafCount > view.leaves.length ? (
             <p className="section-note" style={{ marginTop: -8 }}>
-              GenRank.com이 이 지역에서 측정한 업종 {view.totalLeafCount}개 중, 이 도구의 장소 유형(숙소·식당·카페·캠핑·헬스·스파·병원·반려동물)과 연결된 {view.leaves.length}개만 보여 줍니다.
+              GenRank.com이 이 지역에서 측정한 업종 {view.totalLeafCount}개 중, 이 도구의 장소 유형(숙소·식당·카페·캠핑·헬스·스파·병원·반려동물)과 연결된 {view.leaves.length}개만 표시
             </p>
           ) : null}
           {view.leaves.length === 0 ? (
@@ -118,7 +118,7 @@ export default async function RegionPage({ params }: Props) {
             </ul>
           )}
           {view.preview ? (
-            <p className="method-note">예시 구조 프리뷰에서는 모든 장소 유형을 예시로 보여 줍니다. 실제 지역 목록은 API 키를 연결하면 /regions 응답으로 채워집니다.</p>
+            <p className="method-note">예시 구조 프리뷰에서는 모든 장소 유형을 예시로 표시합니다 · 실제 지역 목록은 API 키를 연결하면 /regions 응답으로 채워집니다.</p>
           ) : null}
         </>
       ) : null}
