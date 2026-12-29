@@ -36,8 +36,8 @@ export function SiteFooter() {
         <div className="footer-brand">
           <p className="footer-title">퇴실 전 체크</p>
           <p className="footer-desc">
-            예약 버튼을 누르기 직전, AI가 추천한 곳이 말하지 않은 안전·위생·대피 항목을 공공 기준과 대조해
-            점검표로 남기는 도구입니다.
+            예약 버튼을 누르기 직전, AI 추천 답변에서 빠진 안전·위생·대피 항목을 공공 기준과 대조해
+            점검표로 남깁니다.
           </p>
         </div>
         <div className="footer-meta">
@@ -45,7 +45,7 @@ export function SiteFooter() {
             <strong>데이터 출처: GenRank.com</strong> (API v2 · 한국어 지수, 주간 측정)
           </p>
           <p className="muted">
-            GenRank.com 은 이 서비스의 운영사가 아니며, 이 서비스를 보증하지 않습니다. 공공 기준 요약은 원문
+            GenRank.com은 이 서비스의 운영사가 아니며, 이 서비스를 보증하지 않습니다. 공공 기준 요약은 원문
             법령·행동요령을 확인해야 하며 법적 판단을 대신하지 않습니다.
           </p>
           <p className="footer-links">
@@ -78,7 +78,7 @@ export function PreviewBanner({ compact = false }: { compact?: boolean }) {
       <p>
         지금 보이는 질문·답변·장소 이름은 <strong>화면 구조를 확인하기 위한 가상의 예시</strong>이며 실제
         GenRank.com 데이터가 아닙니다 · 장소는 모두 “예시 …”로 표시했습니다.
-        {!compact && ' 서버에 GENRANK_API_KEY 가 들어오면 이 배너가 사라지고 실제 측정 주와 AI 답변 원문으로 바뀝니다.'}
+        {!compact && ' 서버에 GENRANK_API_KEY가 들어오면 이 배너가 사라지고 실제 측정 주와 AI 답변 원문으로 바뀝니다.'}
       </p>
     </div>
   )
@@ -200,7 +200,7 @@ export function ErrorPanel({ error, weekStart, genrankUrl }: { error: ErrorCopy;
       {genrankUrl ? (
         <p className="error-links">
           <a href={genrankUrl} target="_blank" rel="noopener noreferrer">
-            GenRank.com 에서 이 페이지 찾아보기 <Icon name="arrow-up-right" size={13} />
+            GenRank.com에서 이 페이지 찾아보기 <Icon name="arrow-up-right" size={13} />
           </a>
         </p>
       ) : null}

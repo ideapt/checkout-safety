@@ -178,7 +178,7 @@ export async function genrankGet<T>(
       error: {
         kind: 'NO_KEY',
         message:
-          'GENRANK_API_KEY 가 서버 환경변수에 설정되어 있지 않습니다. 키를 설정하면 실제 GenRank.com 데이터로 바로 연결됩니다.',
+          'GENRANK_API_KEY가 서버 환경변수에 설정되어 있지 않습니다. 키를 설정하면 실제 GenRank.com 데이터로 바로 연결됩니다.',
       },
     }
   }
@@ -233,7 +233,7 @@ export async function genrankGet<T>(
         kind: isTimeout ? 'TIMEOUT' : 'NETWORK',
         message: isTimeout
           ? `GenRank.com 응답이 ${Math.round(TIMEOUT_MS / 1000)}초 안에 오지 않았습니다.`
-          : 'GenRank.com 에 연결하지 못했습니다. 서버의 네트워크 상태를 확인해 주세요.',
+          : 'GenRank.com에 연결하지 못했습니다. 서버의 네트워크 상태를 확인해 주세요.',
       },
     }
   }
@@ -272,7 +272,7 @@ export async function genrankGet<T>(
   if (!response.ok) {
     return {
       ok: false,
-      error: errorFromStatus(response.status, body, response.headers, `GenRank.com 이 HTTP ${response.status} 로 응답했습니다.`),
+      error: errorFromStatus(response.status, body, response.headers, `GenRank.com이 HTTP ${response.status} 상태로 응답했습니다.`),
     }
   }
 

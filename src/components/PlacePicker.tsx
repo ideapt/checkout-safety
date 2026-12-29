@@ -58,7 +58,7 @@ export function PlacePicker({
                 <span className="place-label">{p.label.split(/[·\s]/)[0]}</span>
                 {gap ? (
                   <span className="place-gap">
-                    <span className="sr-only">AI가 말하지 않은 항목 </span>
+                    <span className="sr-only">AI 답변에서 빠진 항목 </span>
                     <strong>{gap.silent}</strong>/{gap.total}
                   </span>
                 ) : null}

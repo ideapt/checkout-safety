@@ -66,7 +66,7 @@ export function CategoryPageView({ view }: { view: CategoryView }) {
         </h1>
         <p className="page-lede">
           이 유형의 질문에 AI가 실제로 답한 내용을 안전·위생·대피 항목과 하나씩 대조한 표입니다 · ‘미언급’이 많을수록
-          예약 전에 직접 물어보거나 현장에서 확인할 것이 많습니다.
+          예약 전에 직접 물어보거나 현장에서 확인할 항목이 많습니다.
         </p>
         <div className="page-meta">
           {view.questionCount !== null ? (
@@ -262,7 +262,7 @@ export function CategoryPageView({ view }: { view: CategoryView }) {
       <p className="method-note">
         <strong>판별 방법.</strong> 각 질문의 최신 측정 주(일요일 00:00 KST 시작) AI 답변 원문에서 항목별 키워드를 찾습니다 ·
         키워드가 없으면 ‘미언급’, ‘없다·불가·어렵다’ 같은 부정 표현과 함께만 나오면 ‘부정 언급’ · AI 답변이 그 항목을
-        말했는지만 뜻하며, 실제 시설의 안전 상태와는 별개입니다.
+        언급했는지만 뜻하며, 실제 시설의 안전 상태와는 별개입니다.
       </p>
     </div>
   )

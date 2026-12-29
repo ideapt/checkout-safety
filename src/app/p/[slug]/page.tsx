@@ -125,7 +125,7 @@ export default async function PlacePage({ params, searchParams }: Props) {
         <p className="page-lede">
           {view.description
             ? view.description
-            : '이 장소가 이름을 올린 AI 답변만 모아, 안전·위생·대피 항목을 말했는지 대조한 기록입니다.'}
+            : '이 장소가 이름을 올린 AI 답변만 모아, 안전·위생·대피 항목을 언급했는지 대조한 기록입니다.'}
         </p>
         <SourceLine weekStart={view.weekStart} href={view.genrankUrl} mode={view.mode} hrefLabel="GenRank.com에서 이 장소 보기" />
         <WeeklyBadge weekStart={view.weekStart} />

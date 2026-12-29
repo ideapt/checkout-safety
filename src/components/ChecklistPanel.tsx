@@ -207,7 +207,7 @@ export function ChecklistPanel({ storageKey, questionText, weekStart, mode, sour
     page.hash = ''
     lines.push(`점검표: ${page.toString()}`)
     lines.push('')
-    lines.push(`AI가 말하지 않은 항목 (${gaps.length}/${items.length})`)
+    lines.push(`AI 답변에서 빠진 항목 (${gaps.length}/${items.length})`)
     for (const g of gaps) lines.push(`  - ${g.label}`)
     lines.push('')
     lines.push(`직접 확인 완료 (${done.length}/${items.length})`)
@@ -252,7 +252,7 @@ export function ChecklistPanel({ storageKey, questionText, weekStart, mode, sour
           퇴실 전 점검표
         </h2>
         <p className="checklist-sub">
-          AI 답변이 말하지 않은 항목일수록 예약 전에 직접 확인해야 합니다 · 체크 상태는 이 브라우저에만 저장
+          AI 답변에서 빠진 항목일수록 예약 전에 직접 확인해야 합니다 · 체크 상태는 이 브라우저에만 저장
         </p>
       </header>
 

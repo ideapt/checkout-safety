@@ -143,7 +143,7 @@ export default async function CardPage({ searchParams }: Props) {
           <WeeklyBadge weekStart={snapshot.weekStart} />
           <SourceLine weekStart={snapshot.weekStart} href={genrankHomeLink()} mode="live" />
           <p className="method-note">
-            AI 답변에서 해당 항목의 키워드가 나왔는지만 센 수치입니다 · 질문마다 확인 포인트를 하나씩 고른 것이라, 질문 문장 그대로를 말한 답변 수와는 다를 수 있습니다. 시설의 안전이나 위험을 보증하지는 않습니다.
+            AI 답변에서 해당 항목의 키워드가 나왔는지만 센 수치입니다 · 질문마다 확인 포인트를 하나씩 고른 것이라, 질문 문장 그대로를 언급한 답변 수와는 다를 수 있습니다. 시설의 안전이나 위험을 보증하지는 않습니다.
           </p>
         </>
       ),

@@ -43,7 +43,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
     stat: view.report ? `${gaps}/${view.topics.length}` : '',
     statLabel: view.report ? `안전 항목 중 직접 확인 필요 · AI 답변 ${view.report.answersOk}곳` : '',
     sub: view.report
-      ? `AI가 말한 것 ${view.report.mentionedCount}개 · 말하지 않은 것 ${gaps}개 · 측정 주 ${weekLabel(view.weekStart)}`
+      ? `AI가 언급한 항목 ${view.report.mentionedCount}개 · 빠진 항목 ${gaps}개 · 측정 주 ${weekLabel(view.weekStart)}`
       : 'AI 답변에서 빠진 안전·위생·대피 항목을 공공 기준과 대조합니다',
     badge: `매주 측정 · ${weekLabel(view.weekStart)} 실측`,
   })
@@ -195,7 +195,7 @@ export default async function CheckPage({ params, searchParams }: Props) {
           />
 
           <h2 className="section-title" style={{ fontSize: 24, margin: '26px 0 6px' }}>
-            AI가 말한 것, 말하지 않은 것
+            AI가 언급한 항목, 빠진 항목
           </h2>
           <p className="ledger-source">
             항목별 판정은 이 질문의 GenRank.com AI 답변 원문을 키워드로 대조한 것입니다 ·{' '}
@@ -253,7 +253,7 @@ export default async function CheckPage({ params, searchParams }: Props) {
                     {shown.length > 0 || standards.length > 0 ? (
                       <details className="ledger-more">
                         <summary>
-                          근거·원문 보기{ev.length > 0 ? ` (AI가 말한 문장 ${ev.length})` : ''}
+                          근거·원문 보기{ev.length > 0 ? ` (AI가 언급한 문장 ${ev.length})` : ''}
                         </summary>
                         <div className="ledger-more-body">
                           {shown.length > 0 ? (
@@ -377,7 +377,7 @@ export default async function CheckPage({ params, searchParams }: Props) {
           <p className="method-note">
             <strong>판별 방법과 한계.</strong> 측정 주 {weekLabel(view.weekStart)}의 AI 답변 원문에서 항목별 키워드를 찾아
             ‘언급됨 / 부정 언급 / 미언급’을 가립니다 · 키워드 기반이라 같은 뜻을 다른 말로 쓴 답변은 놓칠 수 있고, 스쳐
-            지나가듯 언급한 답변은 잡힐 수 있습니다 · 이 결과는 AI 답변이 무엇을 말했는지만 보여 주며, 실제 시설의 안전을
+            지나가듯 언급한 답변은 잡힐 수 있습니다 · 이 결과는 AI 답변에 어떤 항목이 언급됐는지만 보여 주며, 실제 시설의 안전을
             확인하거나 보증하지 않습니다 · 반드시 현장·전화로 확인하세요. 데이터 출처: GenRank.com.{' '}
             <Link href="/report" className="link-btn">
               이번 주 78개 질문 전체를 AI 서비스별·장소 유형별로 본 AI 안전 사각지대 리포트 <Icon name="arrow-right" size={13} />

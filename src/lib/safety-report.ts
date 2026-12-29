@@ -563,7 +563,7 @@ export function formatPercent(rate: number | null | undefined, digits = 0): stri
 /** 홈 히어로·리포트 머리글에 쓰는 한 문장 */
 export function heroHeadline(snapshot: SafetyReportSnapshot): string {
   const h = snapshot.hero
-  return `이번 주 AI 답변 ${h.answersTotal.toLocaleString('ko-KR')}건 중 ‘${h.labelShort}’를 말한 답변은 ${h.answersMentioning.toLocaleString('ko-KR')}건(${formatPercent(h.mentionRate, 1)})뿐이었습니다.`
+  return `이번 주 AI 답변 ${h.answersTotal.toLocaleString('ko-KR')}건 중 ‘${h.labelShort}’를 언급한 답변은 ${h.answersMentioning.toLocaleString('ko-KR')}건(${formatPercent(h.mentionRate, 1)})뿐이었습니다.`
 }
 
 export function genrankQuestionUrlFromTemplate(slug: string): string {

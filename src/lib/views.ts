@@ -255,7 +255,7 @@ export function previewNotice(): Notice {
   return {
     tone: 'warn',
     title: '예시 구조 프리뷰 — 아직 GenRank.com 실제 데이터가 아닙니다',
-    body: '서버에 GENRANK_API_KEY 가 설정되지 않아, 화면 구조를 확인할 수 있도록 가상의 예시 질문·답변을 보여 줍니다. 장소 이름은 모두 "예시 …" 이며 실제 업체·시설에 대한 내용이 아닙니다.',
+    body: '서버에 GENRANK_API_KEY가 설정되지 않아, 화면 구조를 확인할 수 있도록 가상의 예시 질문·답변을 보여 줍니다. 장소 이름은 모두 "예시 …" 이며 실제 업체·시설에 대한 내용이 아닙니다.',
     hint: '키를 설정하면 이 배너가 사라지고 실제 측정 주·질문·AI 답변 원문으로 바뀝니다.',
   }
 }
@@ -962,7 +962,7 @@ export async function loadRegionView(slug: string): Promise<RegionView> {
   }
   const r = (regionsRes.data.regions ?? []).find((x) => x.slug === slug || x.id === slug)
   if (!r) {
-    return { mode: 'live', slug, name: slug, level: null, leaves: [], totalLeafCount: 0, error: genrankErrorCopy({ kind: 'NOT_FOUND', message: '해당 지역이 /regions 에 없습니다.' }), preview: false }
+    return { mode: 'live', slug, name: slug, level: null, leaves: [], totalLeafCount: 0, error: genrankErrorCopy({ kind: 'NOT_FOUND', message: '해당 지역이 /regions에 없습니다.' }), preview: false }
   }
   const catsRes = await getCategories({ limit: 1000 })
   const nameByKey = new Map<string, string>()

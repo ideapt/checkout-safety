@@ -54,7 +54,7 @@ export function InquiryScript({ items, placeLabel }: { items: InquiryItem[]; pla
     <section className="inquiry-card" aria-labelledby="inquiry-title">
       <p className="eyebrow">전화·문자 질문 스크립트</p>
       <h3 className="inquiry-title" id="inquiry-title">
-        AI가 말하지 않은 항목만 모아 물어보세요
+        AI 답변에서 빠진 항목만 모아 물어보세요
       </h3>
       {script.count > 0 ? (
         <>

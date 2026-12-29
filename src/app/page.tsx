@@ -26,13 +26,13 @@ export const revalidate = 3600
 const reportSnapshot = reportJson as unknown as SafetyReportSnapshot
 
 const homeWeek = weekLabel(reportSnapshot.weekStart)
-const heroLine = `AI 답변 ${reportSnapshot.hero.answersTotal}건 중 ‘${reportSnapshot.hero.labelShort}’를 말한 답변은 ${reportSnapshot.hero.answersMentioning}건.`
+const heroLine = `AI 답변 ${reportSnapshot.hero.answersTotal}건 중 ‘${reportSnapshot.hero.labelShort}’를 언급한 답변은 ${reportSnapshot.hero.answersMentioning}건.`
 const homeCard = {
   kind: 'home' as const,
   kicker: '예약 전 10초 안전 점검',
-  title: '어디 가세요? — AI가 말하지 않은 안전, 예약 전에 확인',
+  title: '어디 가세요? — AI 답변에서 빠진 안전, 예약 전에 확인',
   stat: `${((reportSnapshot.hero.mentionRate ?? 0) * 100).toFixed(1)}%`,
-  statLabel: `‘${reportSnapshot.hero.labelShort}’를 말한 AI 답변 · ${reportSnapshot.hero.answersMentioning}/${reportSnapshot.hero.answersTotal}`,
+  statLabel: `‘${reportSnapshot.hero.labelShort}’를 언급한 AI 답변 · ${reportSnapshot.hero.answersMentioning}/${reportSnapshot.hero.answersTotal}`,
   sub: '장소 8곳 중 하나를 누르면, 언급이 가장 적은 항목부터 점검표로',
   badge: `매주 측정 · ${homeWeek} 실측`,
 }
@@ -80,7 +80,7 @@ export default async function HomePage() {
     applicationCategory: 'TravelApplication',
     operatingSystem: 'Web',
     description:
-      '예약 전, AI가 추천한 숙소·식당·시설이 말하지 않은 안전·위생·대피 항목을 공공 기준과 대조해 점검표로 남기는 도구',
+      '예약 전, AI 추천 답변에서 빠진 안전·위생·대피 항목을 공공 기준과 대조해 점검표로 남기는 서비스',
     inLanguage: 'ko',
     isAccessibleForFree: true,
     about: 'GenRank.com AI 답변의 안전 언급 누락 점검',

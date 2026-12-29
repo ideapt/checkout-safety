@@ -23,7 +23,7 @@ export function BlindSpotBar({
     <section className="blindbar" aria-label="이번 주 AI 답변의 실측 사각지대">
       <div className="blindbar-head">
         <p className="blindbar-title">
-          AI가 말하지 않은 안전 항목 <span className="blindbar-sub">· AI 답변 {total.toLocaleString('ko-KR')}건 실측</span>
+          AI 답변에서 빠진 안전 항목 <span className="blindbar-sub">· AI 답변 {total.toLocaleString('ko-KR')}건 실측</span>
         </p>
         <Link href="/report" className="blindbar-more">
           리포트 <Icon name="arrow-right" size={13} />

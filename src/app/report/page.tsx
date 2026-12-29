@@ -27,7 +27,7 @@ const rangeText = weekRange(snapshot.weekStart)
 const reportCard = {
   kind: 'report' as const,
   kicker: 'AI 안전 사각지대 리포트',
-  title: `AI 답변 ${snapshot.hero.answersTotal}건 중 ‘${snapshot.hero.label}’를 말한 답변은 ${snapshot.hero.answersMentioning}건`,
+  title: `AI 답변 ${snapshot.hero.answersTotal}건 중 ‘${snapshot.hero.label}’를 언급한 답변은 ${snapshot.hero.answersMentioning}건`,
   stat: `${((snapshot.hero.mentionRate ?? 0) * 100).toFixed(1)}%`,
   statLabel: `‘${snapshot.hero.labelShort}’ 언급률 · ${snapshot.hero.answersMentioning}/${snapshot.hero.answersTotal}`,
   sub: `8개 장소 유형 · 질문 ${snapshot.sample.questions}개 · AI ${snapshot.models.length}곳 답변 ${snapshot.sample.answersOk}건을 15개 안전 항목과 대조`,
@@ -35,19 +35,19 @@ const reportCard = {
 }
 
 export const metadata: Metadata = {
-  title: `AI 안전 사각지대 리포트 — AI 답변 ${snapshot.sample.answersOk}건 중 ‘${snapshot.hero.labelShort}’를 말한 답변 ${snapshot.hero.answersMentioning}건`,
-  description: `GenRank.com이 ${weekText}에 측정한 8개 장소 유형·활성 전국 질문 ${snapshot.sample.questions}개에 대한 AI ${snapshot.models.length}곳의 실제 답변 ${snapshot.sample.answersOk}건을 15개 안전 항목과 대조했습니다. ‘${snapshot.hero.label}’를 말한 답변 ${snapshot.hero.answersMentioning}건(${formatPercent(snapshot.hero.mentionRate, 1)}). AI 서비스별·장소 유형별 사각지대를 공개합니다. 데이터 출처: GenRank.com`,
+  title: `AI 안전 사각지대 리포트 — AI 답변 ${snapshot.sample.answersOk}건 중 ‘${snapshot.hero.labelShort}’를 언급한 답변 ${snapshot.hero.answersMentioning}건`,
+  description: `GenRank.com이 ${weekText}에 측정한 8개 장소 유형·활성 전국 질문 ${snapshot.sample.questions}개에 대한 AI ${snapshot.models.length}곳의 실제 답변 ${snapshot.sample.answersOk}건을 15개 안전 항목과 대조했습니다. ‘${snapshot.hero.label}’를 언급한 답변 ${snapshot.hero.answersMentioning}건(${formatPercent(snapshot.hero.mentionRate, 1)}). AI 서비스별·장소 유형별 사각지대를 공개합니다. 데이터 출처: GenRank.com`,
   alternates: { canonical: '/report' },
   openGraph: {
     title: `AI 안전 사각지대 리포트 · ${weekText}`,
-    description: `AI 답변 ${snapshot.sample.answersOk}건 중 ‘${snapshot.hero.labelShort}’를 말한 답변은 ${snapshot.hero.answersMentioning}건. GenRank.com 실측 답변을 15개 안전 항목과 대조한 주간 리포트.`,
+    description: `AI 답변 ${snapshot.sample.answersOk}건 중 ‘${snapshot.hero.labelShort}’를 언급한 답변은 ${snapshot.hero.answersMentioning}건. GenRank.com 실측 답변을 15개 안전 항목과 대조한 주간 리포트.`,
     url: '/report',
     images: [ogImageEntry(reportCard)],
   },
   twitter: {
     card: 'summary_large_image',
     title: `AI 안전 사각지대 리포트 · ${weekText}`,
-    description: `AI 답변 ${snapshot.sample.answersOk}건 중 ‘${snapshot.hero.labelShort}’를 말한 답변은 ${snapshot.hero.answersMentioning}건.`,
+    description: `AI 답변 ${snapshot.sample.answersOk}건 중 ‘${snapshot.hero.labelShort}’를 언급한 답변은 ${snapshot.hero.answersMentioning}건.`,
     images: [ogImageEntry(reportCard).url],
   },
 }
@@ -162,7 +162,7 @@ export default function ReportPage() {
           <h1 className="page-title report-title">
             AI 답변 {hero.answersTotal.toLocaleString('ko-KR')}건 중,
             <br />
-            <em>‘{hero.label}’</em>를 말한 답변은 {hero.answersMentioning.toLocaleString('ko-KR')}건
+            <em>‘{hero.label}’</em>를 언급한 답변은 {hero.answersMentioning.toLocaleString('ko-KR')}건
           </h1>
           <p className="page-lede">
             GenRank.com이 {weekText}
@@ -195,7 +195,7 @@ export default function ReportPage() {
               </dd>
             </div>
             <div className="stat-cell stat-cell-accent">
-              <dt>‘{hero.labelShort}’를 말한 답변</dt>
+              <dt>‘{hero.labelShort}’를 언급한 답변</dt>
               <dd>
                 {hero.answersMentioning}
                 <small>
@@ -302,7 +302,7 @@ export default function ReportPage() {
               어디로 가느냐에 따라, 비어 있는 항목이 다릅니다
             </h2>
             <p className="section-note">
-              칸 하나 = 그 장소 유형의 AI 답변에서 그 항목을 말한 비율 · 주황(0%)은 한 번도 언급 없음, 초록에 가까울수록
+              칸 하나 = 그 장소 유형의 AI 답변에서 그 항목을 언급한 비율 · 주황(0%)은 한 번도 언급 없음, 초록에 가까울수록
               자주 언급 · 칸을 누르면 해당 유형의 질문·답변 페이지로 이동합니다.
             </p>
           </div>
@@ -449,7 +449,7 @@ export default function ReportPage() {
           <p className="report-callout">
             <strong>순위.</strong> 전체 안전 항목 언급률 1위는 {bestModel?.name}(
             {formatPercent(bestModel?.mentionRate, 1)}), 최하위는 {worstModel?.name}(
-            {formatPercent(worstModel?.mentionRate, 1)})입니다. 최소 표본 {snapshot.models.length > 0 ? '30칸' : ''} 이상인
+            {formatPercent(worstModel?.mentionRate, 1)})입니다. 최소 표본(판정 {snapshot.models.length > 0 ? '30칸' : ''})을 채운
             항목 중 언급이 가장 적은 항목은 {snapshot.models.length}곳 모두 ‘{hero.label}’({formatPercent(hero.mentionRate, 1)})였습니다.
           </p>
         </section>
@@ -601,7 +601,7 @@ export default function ReportPage() {
               <span className="eyebrow">방법과 한계</span>
             </div>
             <h2 className="section-title" id="method-title">
-              어떻게 셌고, 무엇을 말하지 않는가
+              어떻게 셌고, 무엇을 주장하지 않는가
             </h2>
           </div>
           <dl className="method-grid">
@@ -634,14 +634,14 @@ export default function ReportPage() {
               <dt>한계</dt>
               <dd>
                 키워드 기반이라 같은 뜻을 다른 말로 쓴 답변은 놓칠 수 있고, 스쳐 지나가듯 언급한 답변은 잡힐 수 있습니다 · AI가 그
-                항목을 말했는지는 <strong>실제 시설의 안전 상태와 별개입니다</strong> · 지역 한정 질문, 측정 종료(retired) 질문,
+                항목을 언급했는지는 <strong>실제 시설의 안전 상태와 별개입니다</strong> · 지역 한정 질문, 측정 종료(retired) 질문,
                 다루지 않는 업종은 제외했습니다.
               </dd>
             </div>
             <div>
               <dt>재현</dt>
               <dd>
-                <code>GENRANK_API_KEY=… node scripts/build-safety-report.mjs</code> 로 스냅샷(
+                <code>GENRANK_API_KEY=… node scripts/build-safety-report.mjs</code>로 스냅샷(
                 <code>src/data/safety-report.json</code>) 재생성 · 같은 주에는 캐시를 재사용하고, 새로 받은 답변은 점검표 페이지와
                 공유합니다.
               </dd>

@@ -141,7 +141,7 @@ export function buildQuestionCard(snapshot: SafetyReportSnapshot, choice: CardCh
     .sort((a, b) => a.mentioned / a.answers - b.mentioned / b.answers || b.answers - a.answers)
   for (const p of quietest) {
     if (items.length >= CARD_SIZE) break
-    take(p.topicId, 'AI가 적게 말한 항목')
+    take(p.topicId, '언급이 적은 항목')
   }
 
   return {

@@ -138,7 +138,7 @@ export function buildDepartureAlarmIcs(input: DepartureAlarmInput): string {
   const uid = `departure-check-${uidSlug}-${departureDate}@checkout-safety.vercel.app`
   const summary = `출발 전날 안전 점검 — ${label}`
   const description = [
-    `내일 출발합니다. 떠나기 전에 ${label} 안전 점검표에서 확인할 항목을 확인하세요.`,
+    `내일 출발합니다 · 떠나기 전에 ${label} 안전 점검표에서 확인할 항목을 챙겨 보세요.`,
     `점검표: ${pageUrl}`,
     '데이터 출처: GenRank.com',
   ].join('\n')

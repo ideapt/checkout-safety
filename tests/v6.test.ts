@@ -151,7 +151,7 @@ test('OG: 페이지 카드 → /api/og 주소 → 같은 카드로 되읽힌다'
   const url = ogImageUrl({
     kind: 'quick',
     kicker: '숙소 안전 점검표',
-    title: 'AI가 가장 적게 말한 항목: 비상구·피난로',
+    title: '언급이 가장 적은 항목: 비상구·피난로',
     stat: '0.0%',
     statLabel: '‘비상구’ 언급률 · 0/468',
     sub: '안전 항목 11개 · 질문 8개',
@@ -164,7 +164,7 @@ test('OG: 페이지 카드 → /api/og 주소 → 같은 카드로 되읽힌다'
   const back = parseOgCard(qs)
   assert.equal(back.kind, 'quick')
   assert.equal(back.kicker, '숙소 안전 점검표')
-  assert.equal(back.title, 'AI가 가장 적게 말한 항목: 비상구·피난로')
+  assert.equal(back.title, '언급이 가장 적은 항목: 비상구·피난로')
   assert.equal(back.stat, '0.0%')
   assert.equal(back.badge, '매주 갱신 · 2026-53주 실측')
 

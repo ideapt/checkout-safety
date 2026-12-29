@@ -30,7 +30,7 @@ export function ModelCoverageStrip({
         <div>
           <p className="eyebrow">AI 서비스별 언급 비교</p>
           <h2 className="coverage-title" id="coverage-title">
-            이 질문에서 서비스마다 몇 개를 말했나
+            이 질문에서 서비스별로 몇 개를 언급했나
           </h2>
         </div>
         <p className="coverage-sub">

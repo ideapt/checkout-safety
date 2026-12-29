@@ -137,7 +137,7 @@ test('히어로 수치: 모든 유형에 적용되는 비상구는 분모가 전
   assert.equal(s.hero.mentionRate, 0.25)
   assert.equal(s.hero.answersAbsent, 3)
   assert.equal(s.hero.universalTopics[0].topicId, 'fire-exit')
-  assert.match(heroHeadline(s), /AI 답변 4건 중 ‘비상구’를 말한 답변은 1건\(25\.0%\)/)
+  assert.match(heroHeadline(s), /AI 답변 4건 중 ‘비상구’를 언급한 답변은 1건\(25\.0%\)/)
 })
 
 test('블라인드 스팟: 언급률이 낮은 항목부터, 예시 질문과 빠진 답변 수를 남긴다', () => {

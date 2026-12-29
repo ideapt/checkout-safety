@@ -48,7 +48,7 @@ test('v7.3 문구: 어색한 번역투 종결을 윤문체·개조식으로 다�
 test('v7.3 질문 카드: 뽑힌 이유가 개조식 한 줄로 바뀌었다', () => {
   const kid = buildQuestionCard(snapshot, { places: ['stay'], who: ['kid'] })
   assert.equal(kid.items[0].reason, '아이 동반 시 먼저 확인')
-  assert.ok(kid.items.some((i) => i.reason === 'AI가 적게 말한 항목'))
+  assert.ok(kid.items.some((i) => i.reason === '언급이 적은 항목'))
   const parent = buildQuestionCard(snapshot, { places: ['stay'], who: ['parent'] })
   assert.equal(parent.items[0].reason, '부모님 동반 시 먼저 확인')
 })

@@ -122,13 +122,13 @@ export function errorCopy(err: ErrorCopyInput): ErrorCopy {
     case 'NO_KEY':
       return {
         title: 'GenRank.com API 키가 아직 연결되지 않았습니다',
-        body: '서버 환경변수 GENRANK_API_KEY 가 설정되면 이 화면은 실제 질문·답변·측정 주로 바로 바뀝니다. 지금 보이는 내용은 구조를 확인하기 위한 예시일 뿐 실제 데이터가 아닙니다.',
-        hint: '운영: .env.local 에 GENRANK_API_KEY=grk_… 를 넣고 서버를 다시 시작하세요.',
+        body: '서버 환경변수 GENRANK_API_KEY가 설정되면 이 화면은 실제 질문·답변·측정 주로 바로 바뀝니다. 지금 보이는 내용은 구조를 확인하기 위한 예시일 뿐 실제 데이터가 아닙니다.',
+        hint: '운영: .env.local에 GENRANK_API_KEY=grk_… 값을 넣고 서버를 다시 시작하세요.',
       }
     case 'UNAUTHORIZED':
       return {
         title: 'API 키가 거부되었습니다 (401)',
-        body: '키가 없거나, 폐기·교체·만료된 키입니다. GenRank.com/api-key 에서 발급한 키인지 확인해 주세요.',
+        body: '키가 없거나, 폐기·교체·만료된 키입니다. GenRank.com/api-key에서 발급한 키인지 확인해 주세요.',
         hint: '키를 바꾼 뒤 서버를 다시 시작하면 캐시 없이 새로 요청합니다.',
       }
     case 'FORBIDDEN':
@@ -141,7 +141,7 @@ export function errorCopy(err: ErrorCopyInput): ErrorCopy {
       return {
         title: 'GenRank.com 지수에서 찾을 수 없습니다 (404)',
         body: '이 주소의 카테고리·질문·장소가 이 언어 지수에 없습니다. 슬러그가 바뀌었거나 통합되었을 수 있습니다.',
-        hint: 'GenRank.com 에서 다시 검색해 정확한 주소를 확인하세요.',
+        hint: 'GenRank.com에서 다시 검색해 정확한 주소를 확인하세요.',
       }
     case 'WEEK_NOT_MEASURED':
       return {
@@ -176,12 +176,12 @@ export function errorCopy(err: ErrorCopyInput): ErrorCopy {
     case 'TIMEOUT':
       return {
         title: '응답 시간이 초과되었습니다',
-        body: 'GenRank.com 이 제한 시간 안에 답하지 않았습니다. 캐시된 측정 주가 있으면 그것을 보여 줍니다.',
+        body: 'GenRank.com이 제한 시간 안에 답하지 않았습니다. 캐시된 측정 주가 있으면 그것을 보여 줍니다.',
         hint: '잠시 뒤 새로고침하세요.',
       }
     case 'NETWORK':
       return {
-        title: 'GenRank.com 에 연결하지 못했습니다',
+        title: 'GenRank.com에 연결하지 못했습니다',
         body: '서버에서 외부 네트워크 요청이 실패했습니다.',
         hint: '네트워크·방화벽 설정을 확인한 뒤 새로고침하세요.',
       }
