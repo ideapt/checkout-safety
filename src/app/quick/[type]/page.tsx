@@ -33,13 +33,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!place) return {}
   const row = snapshot.byPlaceType.find((p) => p.id === type)
   const title = `${place.label} 안전 점검표`
-  const description = `${place.label}에 가기 전에 확인할 안전 항목 ${place.topicIds.length}개. AI 답변이 적게 말한 순서로 보여 주고, 모르는 항목은 업체에 물어볼 글로 만들어 줍니다. 데이터 출처: GenRank.com`
+  const description = `${place.label}에 가기 전에 확인할 안전 항목 ${place.topicIds.length}개. AI 답변에서 언급이 적은 순서로 보여 주고, 모르는 항목은 업체에 물어볼 글로 만들어 줍니다. 데이터 출처: GenRank.com`
   const first = row ? [...row.byTopic].filter((t) => t.assessed > 0).sort((a, b) => (a.mentionRate ?? 0) - (b.mentionRate ?? 0))[0] : null
   const url = `/quick/${type}`
   const og = ogImageEntry({
     kind: 'quick',
     kicker: `${place.label} 안전 점검표`,
-    title: first ? `AI가 가장 적게 말한 항목: ${first.label}` : `${place.label} 안전 점검표`,
+    title: first ? `언급이 가장 적은 항목: ${first.label}` : `${place.label} 안전 점검표`,
     stat: first ? `${((first.mentionRate ?? 0) * 100).toFixed(1)}%` : '',
     statLabel: first ? `‘${first.labelShort}’ 언급률 · ${first.mentioned}/${first.assessed}` : '',
     sub: `안전 항목 ${place.topicIds.length}개 · 질문 ${row?.questionCount ?? place.topicIds.length}개 · 출발 전날 알림(.ics) 포함`,
@@ -111,7 +111,7 @@ export default async function QuickPage({ params }: Props) {
         </h2>
         <p className="page-lede">
           항목 순서는 {place.label} 질문 {row.questionCount}개에 AI {snapshot.models.length}곳이 남긴 답변 {row.answersOk}건에서
-          나왔습니다 · 가장 적게 말한 항목이 맨 위 · 단어가 나왔는지만 본 것이며, 시설의 안전이나 위험을 뜻하지는 않습니다.
+          나왔습니다 · 언급이 가장 적은 항목이 맨 위 · 단어가 나왔는지만 본 것이며, 시설의 안전이나 위험을 뜻하지는 않습니다.
         </p>
         <ul className="quick-questions">
           {row.questions.slice(0, 3).map((q) => (

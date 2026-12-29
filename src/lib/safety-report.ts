@@ -584,10 +584,10 @@ export function reportSummaryText(snapshot: SafetyReportSnapshot, pageUrl: strin
   lines.push(
     `  - ‘${h.label}’ 부정 언급 ${h.answersNegated}건 · 미언급 ${h.answersAbsent}건 · 전체 언급률 ${formatPercent(snapshot.mentionRate, 1)}`,
   )
-  if (h.mostMentioned) lines.push(`  - 가장 많이 말한 항목: ${h.mostMentioned.label} ${formatPercent(h.mostMentioned.mentionRate, 1)} (판정 ${h.mostMentioned.assessed}건)`)
-  if (h.leastMentioned) lines.push(`  - 가장 적게 말한 항목: ${h.leastMentioned.label} ${formatPercent(h.leastMentioned.mentionRate, 1)} (판정 ${h.leastMentioned.assessed}건)`)
+  if (h.mostMentioned) lines.push(`  - 언급이 가장 많은 항목: ${h.mostMentioned.label} ${formatPercent(h.mostMentioned.mentionRate, 1)} (판정 ${h.mostMentioned.assessed}건)`)
+  if (h.leastMentioned) lines.push(`  - 언급이 가장 적은 항목: ${h.leastMentioned.label} ${formatPercent(h.leastMentioned.mentionRate, 1)} (판정 ${h.leastMentioned.assessed}건)`)
   lines.push('')
-  lines.push('■ 장소 유형별 언급률 (낮을수록 AI가 안전을 덜 말함)')
+  lines.push('■ 장소 유형별 언급률 (낮을수록 AI가 안전 항목을 적게 언급)')
   for (const pt of [...snapshot.byPlaceType].sort((a, b) => (a.mentionRate ?? 1) - (b.mentionRate ?? 1))) {
     const bs = pt.blindSpots[0]
     lines.push(

@@ -63,8 +63,8 @@ export function ModelCoverageStrip({
       <p className="coverage-note">
         {topMention === 0
           ? `AI ${answered.length}곳 모두 이 질문에서 안전 항목을 하나도 언급하지 않았습니다.`
-          : `가장 많이 말한 서비스는 ${best?.modelName}(${best?.mentioned}/${best?.topics}), 가장 적게 말한 서비스는 ${worst?.modelName}(${worst?.mentioned}/${worst?.topics}).`}{' '}
-        ‘없다·불가’ 같은 부정 언급은 언급에서 제외했습니다 · 이 수치는 답변 원문에 항목 키워드가 나왔는지만 뜻합니다.
+          : `언급이 가장 많은 서비스: ${best?.modelName}(${best?.mentioned}/${best?.topics}) · 언급이 가장 적은 서비스: ${worst?.modelName}(${worst?.mentioned}/${worst?.topics}).`}{' '}
+        ‘없다·불가’ 같은 부정 표현은 제외했습니다 · 이 수치는 답변 원문에 항목 키워드가 나왔는지만 뜻합니다.
         {sourceUrl ? (
           <>
             {' '}

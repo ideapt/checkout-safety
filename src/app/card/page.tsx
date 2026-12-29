@@ -72,7 +72,7 @@ export default async function CardPage({ searchParams }: Props) {
           <QuestionTicket card={card} sources={sources} />
           {card.whoWithoutItem.length > 0 ? (
             <p className="card-hint">
-              {card.whoWithoutItem.join('·')} 전용 항목 없음 · 대신 AI가 적게 말한 항목으로 채웠습니다
+              {card.whoWithoutItem.join('·')} 전용 항목 없음 · 대신 언급이 적은 항목으로 채웠습니다
             </p>
           ) : null}
           <CardActions

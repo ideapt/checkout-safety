@@ -33,7 +33,7 @@ const homeCard = {
   title: '어디 가세요? — AI가 말하지 않은 안전, 예약 전에 확인',
   stat: `${((reportSnapshot.hero.mentionRate ?? 0) * 100).toFixed(1)}%`,
   statLabel: `‘${reportSnapshot.hero.labelShort}’를 말한 AI 답변 · ${reportSnapshot.hero.answersMentioning}/${reportSnapshot.hero.answersTotal}`,
-  sub: '장소 8곳 중 하나를 누르면, AI가 가장 적게 말한 항목부터 점검표로',
+  sub: '장소 8곳 중 하나를 누르면, 언급이 가장 적은 항목부터 점검표로',
   badge: `매주 측정 · ${homeWeek} 실측`,
 }
 

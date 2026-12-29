@@ -230,11 +230,11 @@ export default function ReportPage() {
               <span className="eyebrow">안전 항목 순위</span>
             </div>
             <h2 className="section-title" id="rank-title">
-              AI가 가장 못 말한 안전 항목 15
+              AI 답변에서 빠진 안전 항목 15
             </h2>
             <p className="section-note">
-              막대가 짧을수록 AI가 그 항목을 덜 말했다는 뜻입니다 · 분모(판정)는 ‘답변 × 적용 항목’ 칸 수로 항목마다
-              다릅니다(예: 완강기 → 숙소 질문 한정) · ‘없다·불가’ 같은 부정 언급은 언급에서 제외했습니다.
+              막대가 짧을수록 언급 비율이 낮은 항목 · 분모(판정): ‘답변 × 적용 항목’ 칸 수(예: 완강기 → 숙소 질문 한정) ·
+              ‘없다·불가’ 같은 부정 표현은 제외
             </p>
           </div>
 
@@ -387,7 +387,7 @@ export default function ReportPage() {
               <span className="eyebrow">AI 서비스 × 안전 항목</span>
             </div>
             <h2 className="section-title" id="model-heat-title">
-              AI 서비스마다 잘 말하는 항목이 다릅니다 — 단, 비상구는 6곳 모두 0%
+              AI 서비스마다 많이 언급하는 항목이 다릅니다 — 단, 비상구는 6곳 모두 0%
             </h2>
             <p className="section-note">
               GenRank.com 한국어 패널 {snapshot.models.length}곳이 이번 주에 남긴 답변(서비스당{' '}
@@ -439,8 +439,8 @@ export default function ReportPage() {
                 <span className="model-board-name">{m.name}</span>
                 <span className="model-board-rate">{formatPercent(m.mentionRate, 1)}</span>
                 <span className="model-board-detail">
-                  가장 약한 항목: {m.blindSpot ? `${m.blindSpot.label} ${formatPercent(m.blindSpot.mentionRate, 1)}` : '—'} ·
-                  가장 강한 항목: {m.strongest ? `${m.strongest.label} ${formatPercent(m.strongest.mentionRate, 1)}` : '—'}
+                  언급이 가장 적은 항목: {m.blindSpot ? `${m.blindSpot.label} ${formatPercent(m.blindSpot.mentionRate, 1)}` : '—'} ·
+                  언급이 가장 많은 항목: {m.strongest ? `${m.strongest.label} ${formatPercent(m.strongest.mentionRate, 1)}` : '—'}
                 </span>
               </li>
             ))}
@@ -450,7 +450,7 @@ export default function ReportPage() {
             <strong>순위.</strong> 전체 안전 항목 언급률 1위는 {bestModel?.name}(
             {formatPercent(bestModel?.mentionRate, 1)}), 최하위는 {worstModel?.name}(
             {formatPercent(worstModel?.mentionRate, 1)})입니다. 최소 표본 {snapshot.models.length > 0 ? '30칸' : ''} 이상인
-            항목 중 가장 약한 항목은 {snapshot.models.length}곳 모두 ‘{hero.label}’({formatPercent(hero.mentionRate, 1)})였습니다.
+            항목 중 언급이 가장 적은 항목은 {snapshot.models.length}곳 모두 ‘{hero.label}’({formatPercent(hero.mentionRate, 1)})였습니다.
           </p>
         </section>
 
