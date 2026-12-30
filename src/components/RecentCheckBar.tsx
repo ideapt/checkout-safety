@@ -9,9 +9,10 @@ import { Icon } from './Icons'
  * 홈(/)의 「최근 점검 이어 보기」 바.
  * 빠른 점검표·점검표에서 남긴 진행 상황(localStorage)이 있으면 그 자리로 이어 준다.
  * 그때와 측정 주가 다르면 새 측정이 들어왔다고 알린다.
+ * show="active" 는 기록이 있을 때만, show="empty" 는 없을 때만 그린다(홈: 기록은 질문 위, 안내는 질문 아래).
  * 기록이 없어도 한 줄 안내를 남겨, 다음에 다시 열면 여기서 이어진다는 것을 보여 준다.
  */
-export function RecentCheckBar({ currentWeek }: { currentWeek?: string }) {
+export function RecentCheckBar({ currentWeek, show }: { currentWeek?: string; show?: 'active' | 'empty' }) {
   const [recent, setRecent] = useState<RecentCheck | null>(null)
   const [ready, setReady] = useState(false)
 
@@ -19,6 +20,9 @@ export function RecentCheckBar({ currentWeek }: { currentWeek?: string }) {
     setRecent(readRecent())
     setReady(true)
   }, [])
+
+  if (show === 'active' && !recent) return null
+  if (show === 'empty' && recent) return null
 
   if (!ready) return <p className="recent-bar is-empty" aria-hidden="true">최근 점검 이어 보기</p>
 

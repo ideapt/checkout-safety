@@ -1671,7 +1671,7 @@ select {
 .report-callout {
   margin-top: 16px;
   padding: 13px 16px;
-  border-left: 3px solid var(--accent);
+  border: 1px solid var(--rule-strong);
   background: var(--paper-raised);
   font-size: 14px;
   line-height: 1.75;
@@ -2323,7 +2323,7 @@ a.heat-cell:hover {
 .inquiry-text {
   margin-top: 10px;
   padding: 10px 12px;
-  border-left: 3px solid var(--accent);
+  border: 1px solid var(--rule-strong);
   background: var(--paper-raised);
   font-size: 13px;
   line-height: 1.75;
@@ -2627,33 +2627,6 @@ a.heat-cell:hover {
   font-size: 18px;
   line-height: 1.4;
 }
-.place-picker {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
-}
-.place-picker a {
-  display: grid;
-  justify-items: center;
-  align-content: center;
-  gap: 6px;
-  min-height: 84px;
-  padding: 8px 2px;
-  border: 1px solid var(--ink);
-  background: var(--paper-raised);
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 1.25;
-  text-align: center;
-  text-decoration: none;
-}
-.place-picker a:hover {
-  background: var(--paper-sunken);
-}
-.place-picker a[aria-current] {
-  background: var(--ink);
-  color: var(--paper);
-}
 .quick-page {
   max-width: 720px;
   padding-top: 28px;
@@ -2895,36 +2868,6 @@ body:has(.quick-dock) .site-footer {
 }
 .home-stat-badge:hover {
   border-color: var(--accent);
-}
-.home-v4 .place-picker {
-  margin-top: 18px;
-  gap: 10px;
-}
-.home-v4 .place-picker a {
-  min-height: 88px;
-  padding: 10px 6px;
-  gap: 8px;
-  border: 1.5px solid var(--ink);
-  border-radius: 16px;
-  background: #fffdf7;
-  font-family: var(--sans);
-  font-size: 19px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-  box-shadow: 0 2px 0 rgba(23, 22, 20, 0.1);
-  transition: background 0.12s ease, border-color 0.12s ease, transform 0.06s ease, box-shadow 0.06s ease;
-}
-.home-v4 .place-picker a svg {
-  color: var(--accent);
-}
-.home-v4 .place-picker a:hover {
-  background: var(--accent-soft);
-  border-color: var(--accent);
-}
-.home-v4 .place-picker a:active {
-  transform: translateY(1px);
-  box-shadow: none;
 }
 .home-strip {
   margin-top: 20px;
@@ -3474,18 +3417,6 @@ body:has(.quick-dock) .site-footer {
   .home-sub {
     font-size: 16px;
   }
-  .home-v4 .place-picker {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-    margin-top: 16px;
-  }
-  .home-v4 .place-picker a {
-    min-height: 78px;
-    padding: 8px 4px;
-    gap: 6px;
-    border-radius: 14px;
-    font-size: 18px;
-  }
   .home-strip-link {
     font-size: 14px;
   }
@@ -3765,49 +3696,6 @@ body:has(.quick-dock) .site-footer {
   transform: translateX(2px);
 }
 
-/* ---------- 장소 카드 (홈·설명서 4×2 그리드) ---------- */
-
-.place-picker {
-  gap: 12px;
-}
-.place-picker a,
-.home-v4 .place-picker a,
-.home-v4 .place-picker a:hover {
-  background: #fff;
-}
-.place-picker a.place-card,
-.home-v4 .place-picker a.place-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  min-height: 104px;
-  padding: 14px 8px 13px;
-  border: 1px solid var(--hairline);
-  border-radius: 18px;
-  background: #fff;
-  box-shadow: var(--shadow-card);
-  color: var(--ink);
-  font-family: var(--sans);
-  font-size: 16px;
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  text-align: center;
-  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-}
-.place-picker a.place-card:hover,
-.home-v4 .place-picker a.place-card:hover {
-  border-color: rgba(23, 22, 20, 0.09);
-  background: #fff;
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-card-hover);
-}
-.place-picker a.place-card:active,
-.home-v4 .place-picker a.place-card:active {
-  transform: scale(0.98);
-  box-shadow: 0 1px 3px rgba(23, 22, 20, 0.05), 0 4px 12px rgba(23, 22, 20, 0.06);
-}
 .place-icon {
   display: inline-flex;
   align-items: center;
@@ -3818,9 +3706,6 @@ body:has(.quick-dock) .site-footer {
   background: var(--tint, #ffedd8);
   color: var(--tone, #c2410c);
   transition: transform 0.18s ease;
-}
-.place-picker a.place-card:hover .place-icon {
-  transform: scale(1.06) rotate(-2deg);
 }
 .place-label {
   display: block;
@@ -4073,7 +3958,7 @@ body:has(.quick-dock) .site-footer {
   padding-top: 5px;
 }
 
-/* 항목별 파스텔 톤 (홈 장소 카드와 같은 팔레트) */
+/* 항목별 파스텔 톤 */
 .quick-card[data-topic='fire-exit'] {
   --tint: #ffe4e1;
   --tone: #c2414b;
@@ -4519,9 +4404,8 @@ body:has(.quick-dock) .site-footer {
 .report-callout {
   margin-top: 16px;
   padding: 14px 16px;
-  border: 1px solid #ffe4d1;
-  border-left: 3px solid var(--accent);
-  border-radius: 4px 14px 14px 4px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 3px;
   background: #fff8f2;
 }
 .topic-rank,
@@ -4592,8 +4476,8 @@ body:has(.quick-dock) .site-footer {
 }
 .inquiry-text {
   padding: 10px 14px;
-  border-left: 3px solid var(--accent);
-  border-radius: 0 10px 10px 0;
+  border: 1px solid var(--rule-strong);
+  border-radius: 3px;
   background: #fff8f2;
 }
 .report-cta {
@@ -4648,7 +4532,9 @@ body:has(.quick-dock) .site-footer {
   background: #fbf9f6;
 }
 .ledger-evidence {
-  border-left: 2px solid #f2dccb;
+  padding: 8px 12px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 3px;
 }
 .ledger-label {
   font-family: var(--sans);
@@ -4866,22 +4752,6 @@ body:has(.home-v4) .site-footer {
   }
   .home-sub {
     font-size: 16px;
-  }
-  .home-v4 .place-picker,
-  .place-picker {
-    gap: 10px;
-  }
-  .home-v4 .place-picker {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin-top: 18px;
-  }
-  .place-picker a.place-card,
-  .home-v4 .place-picker a.place-card {
-    min-height: 98px;
-    padding: 13px 6px 11px;
-    gap: 8px;
-    border-radius: 16px;
-    font-size: 17px;
   }
   .place-icon {
     width: 44px;
@@ -5544,9 +5414,6 @@ body:has(.home-v4) .site-footer {
     padding-left: max(14px, env(safe-area-inset-left));
     padding-right: max(14px, env(safe-area-inset-right));
   }
-  .home-v4 .place-picker {
-    gap: 8px;
-  }
 }
 
 /* 390px — 기본 휴대폰(iPhone 14/15, Galaxy S). 좌우 18px */
@@ -5554,9 +5421,6 @@ body:has(.home-v4) .site-footer {
   .wrap {
     padding-left: max(18px, env(safe-area-inset-left));
     padding-right: max(18px, env(safe-area-inset-right));
-  }
-  .home-v4 .place-picker {
-    gap: 10px;
   }
   .blindbar-row {
     grid-template-columns: 48px minmax(0, 1fr) auto auto;
@@ -5568,9 +5432,6 @@ body:has(.home-v4) .site-footer {
   .wrap {
     padding-left: max(28px, env(safe-area-inset-left));
     padding-right: max(28px, env(safe-area-inset-right));
-  }
-  .home-v4 .place-picker {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   .blindbar {
     padding: 15px 20px 12px;
@@ -5626,7 +5487,7 @@ body:has(.home-v4) .site-footer {
    먹선(ink rule)으로 칸을 나누고, 절취선은 '업체에 떼어 보내는 부분'에만 쓴다.
    주황은 누를 것과 AI 답변을 센 숫자에만 쓴다.
    글자 단계: 제목 34~64 / 숫자 30~44 / 질문 17~19 / 본문 14~16 / 출처 12
-   기준 폭: 360(8칸이 4×2로 들어감) · 390(첫 화면에 8칸과 막대) · 768(티켓 가로 절취선이 세로로) · 1440(본문 860 고정)
+   기준 폭: 360(질문 3줄이 넘침 없이 들어감) · 390(첫 화면에 장소 이름과 질문 3개) · 768(티켓 가로 절취선이 세로로) · 1440(본문 860 고정)
    ============================================================ */
 :root {
   --paper: #faf4e8;
@@ -5740,76 +5601,6 @@ body:has(.home-v4) .site-footer {
   margin-top: 8px;
 }
 
-/* 장소 색인: 8칸이 한 장의 표. 칸마다 AI가 말하지 않은 항목 수를 적는다 */
-.home-v4 .place-picker-grid,
-.place-picker-grid {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0;
-  margin-top: 18px;
-  border-top: var(--line);
-  border-left: var(--line);
-}
-.place-picker a.place-card,
-.home-v4 .place-picker a.place-card {
-  position: relative;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 6px;
-  min-height: 112px;
-  padding: 12px 12px 10px;
-  border: 0;
-  border-right: var(--line);
-  border-bottom: var(--line);
-  border-radius: 0;
-  background: var(--paper);
-  box-shadow: none;
-  text-align: left;
-  transition: background 0.12s ease;
-}
-.place-picker a.place-card:hover,
-.home-v4 .place-picker a.place-card:hover {
-  background: var(--accent-soft);
-  transform: none;
-  box-shadow: none;
-}
-.place-picker a.place-card:active,
-.home-v4 .place-picker a.place-card:active {
-  background: var(--accent-soft);
-  transform: none;
-  box-shadow: none;
-}
-.place-picker a.place-card:focus-visible {
-  z-index: 1;
-}
-.place-card .place-icon,
-.place-picker a.place-card:hover .place-icon {
-  width: auto;
-  height: auto;
-  border-radius: 0;
-  background: none;
-  color: var(--ink);
-  transform: none;
-}
-.place-picker a.place-card svg {
-  color: var(--ink);
-}
-.place-gap {
-  position: absolute;
-  top: 9px;
-  right: 11px;
-  color: var(--ink-3);
-  font-size: 13px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0;
-}
-.place-gap strong {
-  color: var(--accent-lo);
-  font-size: 30px;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.04em;
-}
 .place-note {
   margin-top: 7px;
   color: var(--ink-3);
@@ -5828,8 +5619,8 @@ body:has(.home-v4) .site-footer {
 }
 .recent-bar.is-active {
   padding: 12px 14px;
-  border: 0;
-  border-left: 5px solid var(--accent-lo);
+  border: 1px solid var(--ink);
+  border-radius: 3px;
   background: var(--accent-soft);
   box-shadow: none;
 }
@@ -6271,10 +6062,9 @@ body:has(.home-v4) .site-footer {
   background: var(--accent-lo);
 }
 .quick-tip {
-  border: 0;
-  border-left: 5px solid var(--accent-lo);
-  border-radius: 0;
-  background: var(--accent-soft);
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  background: #fffdf7;
 }
 .quick-dock {
   border-top: var(--line);
@@ -6284,7 +6074,7 @@ body:has(.home-v4) .site-footer {
   box-shadow: none;
 }
 
-/* 휴대폰: 390×844 첫 화면에 장소 8칸이 모두 들어온다 */
+/* 휴대폰: 390×844 첫 화면에 장소 이름과 질문 3개가 들어온다 */
 @media (max-width: 720px) {
   .alarm-form {
     align-items: flex-end;
@@ -6297,31 +6087,6 @@ body:has(.home-v4) .site-footer {
   }
   .home-sub {
     font-size: 15.5px;
-  }
-  .home-v4 .place-picker-grid,
-  .place-picker-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0;
-    margin-top: 14px;
-  }
-  .place-picker a.place-card,
-  .home-v4 .place-picker a.place-card {
-    min-height: 92px;
-    padding: 9px 8px 8px;
-    border-radius: 0;
-    font-size: 15px;
-  }
-  .place-card .place-icon svg {
-    width: 22px;
-    height: 22px;
-  }
-  .place-gap {
-    top: 8px;
-    right: 7px;
-    font-size: 12px;
-  }
-  .place-gap strong {
-    font-size: 24px;
   }
   .quick-list li.quick-card {
     padding: 16px 0;
@@ -6343,20 +6108,6 @@ body:has(.home-v4) .site-footer {
   }
   .ticket-ask {
     font-size: 17px;
-  }
-}
-@media (max-width: 375px) {
-  .place-picker a.place-card,
-  .home-v4 .place-picker a.place-card {
-    padding: 8px 6px 7px;
-    font-size: 14px;
-  }
-  .place-gap {
-    right: 5px;
-    font-size: 11px;
-  }
-  .place-gap strong {
-    font-size: 21px;
   }
 }
 
@@ -6443,60 +6194,6 @@ body:has(.home-v4) .site-footer {
   vertical-align: -1px;
 }
 
-/* 홈 장소 8칸: 칸마다 아래 오른쪽에 「GenRank 원문 ↗」 — 그 칸 숫자의 원문 카테고리 */
-.place-picker-grid .place-cell {
-  position: relative;
-  display: flex;
-  min-width: 0;
-}
-.place-picker-grid .place-cell > a.place-card,
-.home-v4 .place-picker-grid .place-cell > a.place-card {
-  flex: 1;
-  width: 100%;
-  padding-bottom: 27px;
-}
-.place-cell > .place-src,
-.place-picker .place-cell > a.place-src,
-.home-v4 .place-picker .place-cell > a.place-src {
-  position: absolute;
-  right: 11px;
-  bottom: 9px;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  width: auto;
-  min-height: 0;
-  height: auto;
-  margin: 0;
-  padding: 2px 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  font-family: var(--sans);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0;
-  line-height: 1.3;
-  color: var(--accent-lo);
-  text-align: right;
-  text-decoration: underline;
-  text-decoration-color: rgba(194, 65, 12, 0.35);
-  text-underline-offset: 2px;
-  transform: none;
-  white-space: nowrap;
-}
-.place-picker .place-cell > a.place-src:hover,
-.place-picker .place-cell > a.place-src:active,
-.home-v4 .place-picker .place-cell > a.place-src:hover,
-.home-v4 .place-picker .place-cell > a.place-src:active {
-  background: transparent;
-  border-color: transparent;
-  color: var(--accent-lo);
-  box-shadow: none;
-  transform: none;
-}
 
 /* 홈 질문 티켓: 숫자 아래 줄 오른쪽 */
 .ticket-short-side {
@@ -6550,35 +6247,12 @@ body:has(.home-v4) .site-footer {
   font-size: 11.5px;
 }
 
-@media (max-width: 720px) {
-  .place-cell > .place-src,
-  .home-v4 .place-picker .place-cell > a.place-src {
-    right: 6px;
-    bottom: 6px;
-    font-size: 10.5px;
-  }
-  .home-v4 .place-picker-grid .place-cell > a.place-card {
-    padding-bottom: 25px;
-  }
-}
-@media (max-width: 375px) {
-  .place-cell > .place-src,
-  .home-v4 .place-picker .place-cell > a.place-src {
-    right: 4px;
-    bottom: 5px;
-    font-size: 10px;
-  }
-  .home-v4 .place-picker-grid .place-cell > a.place-card {
-    padding-bottom: 23px;
-  }
-}
-
 /* ============================================================
    v7.3 — 가로 탭: 긴 세로 스크롤 줄이기
    홈(안전 질문 / AI 사각지대 / 알림·기준)과 질문 카드(/card:
    질문 카드 / 점검·공유 / 알림·기준)를 탭 한 줄로 나눈다.
    비활성 패널은 hidden 속성으로만 숨겨, 모든 문구·수치·
-   GenRank.com 원문 링크가 DOM 에 남는다(검색·심사·스크린리더).
+   GenRank.com 원문 링크가 DOM 에 남는다(검색·스크린리더).
    활성 탭: --accent-lo #C2410C 아래선 + --accent-soft 바탕 (대비 4.5:1 이상)
    ============================================================ */
 .tabs {
@@ -6694,5 +6368,276 @@ body:has(.home-v4) .site-footer {
   }
   .tab-hint {
     font-size: 10.5px;
+  }
+}
+
+/* ============================================================
+   v7.4 — 첫 화면 질문 미리 보기 · 밑줄 장소 이름 · 빈 결과
+   - 장소는 숫자 타일 대신 밑줄 친 이름으로 고른다. 빠진 항목은 이름을 적은 목록으로 옮겼다.
+   - 강조는 얇은 1px 전체 테두리와 라벨 뱃지(.label-badge)로 한다.
+   - 기준 폭: 360 / 390(기본 휴대폰) / 768(태블릿) / 1440(본문 860 고정)
+   ============================================================ */
+.label-badge {
+  display: inline-block;
+  margin-right: 4px;
+  padding: 1px 7px;
+  border: 1px solid var(--accent-lo);
+  border-radius: 3px;
+  background: var(--accent-soft);
+  color: var(--accent-lo);
+  font-size: 0.8em;
+  font-weight: 800;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+/* 장소 고르기: 이름만 한 줄로 */
+.place-picker-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  margin-top: 10px;
+}
+.place-link {
+  display: inline-flex;
+  align-items: center;
+  min-width: 34px;
+  min-height: 44px;
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-decoration: underline;
+  text-decoration-color: var(--accent-lo);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+.place-link:hover {
+  color: var(--accent-lo);
+}
+.home-tabs {
+  margin-top: 12px;
+}
+
+/* 첫 화면 티켓: 질문 문장이 먼저, 근거와 원문은 그 아래 한 줄 */
+.ticket-short li {
+  display: block;
+  padding: 11px 0 9px;
+}
+.ticket-short-ask {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.025em;
+  word-break: keep-all;
+}
+.ticket-short-side {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0 12px;
+  margin-top: 2px;
+}
+.ticket-short-side .row-src {
+  min-height: 24px;
+}
+.ticket-copy {
+  margin-top: 4px;
+}
+.ticket-copy .quick-go {
+  width: 100%;
+  min-height: 52px;
+}
+.ticket-copy .card-note:empty {
+  display: none;
+}
+.ticket-short-foot {
+  margin-top: 8px;
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+
+/* 장소마다 빠진 항목: 빠진 비율이 높은 순서, 이름을 그대로 적는다 */
+.home-sec {
+  margin-top: 22px;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.place-gaps {
+  margin-top: 8px;
+  border-top: var(--line);
+}
+.place-gaps li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0 12px;
+  padding: 8px 0 10px;
+  border-bottom: 1px solid var(--rule-strong);
+}
+.place-gaps-name {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 32px;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.place-gaps li:first-child .place-gaps-name {
+  font-size: 24px;
+  letter-spacing: -0.03em;
+}
+.place-gaps-num {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ink-3);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.place-gaps-num strong {
+  color: var(--accent-lo);
+}
+.place-gaps-num .row-src {
+  min-height: 24px;
+  margin-left: 6px;
+}
+.place-gaps-what {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* 질문 카드의 갈 곳 고르기: 상자 대신 밑줄, 고른 곳만 먹색 라벨 */
+.card-choice-places {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+}
+.card-choice-places a {
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  font-size: 16px;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+.card-choice-places a[aria-current='true'] {
+  text-decoration: none;
+}
+
+.search-form input {
+  flex: none;
+  width: 100%;
+  min-height: 50px;
+  border: 1px solid var(--ink);
+}
+@media (min-width: 721px) {
+  .search-form input {
+    flex: 1;
+    width: auto;
+  }
+}
+
+/* 빈 결과 */
+.empty-state {
+  margin: 18px 0;
+  padding: 16px 18px 10px;
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  background: #fffdf7;
+}
+.empty-state.is-compact {
+  margin: 10px 0;
+  padding: 12px 14px 6px;
+}
+.empty-title {
+  font-size: 17px;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+.is-compact .empty-title {
+  font-size: 15px;
+}
+.empty-body {
+  margin-top: 6px;
+  color: var(--ink-2);
+  font-size: 15px;
+}
+.is-compact .empty-body {
+  font-size: 14px;
+}
+.empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  margin-top: 4px;
+}
+.empty-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent-lo);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* 휴대폰: 장소 이름을 네 개씩 두 줄로 끊는다 */
+@media (max-width: 480px) {
+  .place-picker-links {
+    gap: 0 28px;
+    max-width: 268px;
+  }
+  .card-choice-places {
+    max-width: 242px;
+  }
+}
+/* 390px 휴대폰: 장소 이름 두 줄, 탭, 질문 3개가 첫 화면(844px)에 들어온다 */
+@media (max-width: 390px) {
+  .home-hero {
+    padding-top: 14px;
+  }
+  .place-picker-links {
+    margin-top: 6px;
+  }
+  .ticket-main {
+    padding: 14px 16px 12px;
+  }
+}
+/* 360px 휴대폰: 글자를 한 단계 줄여 질문이 두 줄을 넘지 않게 한다 */
+@media (max-width: 360px) {
+  .place-link {
+    font-size: 17px;
+  }
+  .ticket-short-ask {
+    font-size: 16px;
+  }
+  .ticket-main {
+    padding: 13px 13px 11px;
+  }
+}
+/* 768px 태블릿부터: 장소마다 이름, 빠진 항목, 숫자를 한 줄에 */
+@media (min-width: 768px) {
+  .place-gaps li {
+    grid-template-columns: 110px minmax(0, 1fr) auto;
+  }
+  .place-gaps-what {
+    grid-row: auto;
+    grid-column: auto;
+  }
+}
+/* 1440px 데스크톱: 본문 폭은 860px 로 두고 질문 글자만 키운다 */
+@media (min-width: 1440px) {
+  .ticket-short-ask {
+    font-size: 19px;
   }
 }

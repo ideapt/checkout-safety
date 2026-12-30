@@ -21,6 +21,7 @@ export function WeeklyBadge({
   line?: boolean
   className?: string
 }) {
+  if (weekStart === null) return null
   return (
     <div className={`weekly${className ? ` ${className}` : ''}`}>
       <p className="weekly-badge">

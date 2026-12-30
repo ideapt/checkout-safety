@@ -4,7 +4,9 @@ import { notFound } from 'next/navigation'
 import { ChecklistPanel, type ChecklistItem } from '@/components/ChecklistPanel'
 import { WeeklyBadge } from '@/components/WeeklyBadge'
 import { ErrorPanel, PreviewBanner, SourceLine, StateStamp, StatusNotice } from '@/components/ui'
+import { EmptyState } from '@/components/EmptyState'
 import { Icon, TopicIcon } from '@/components/Icons'
+import { placeEmptyCopy } from '@/lib/empty-state'
 import { loadPlaceView } from '@/lib/views'
 import { weekLabel } from '@/lib/format'
 import { stateLabel } from '@/lib/safety-gap'
@@ -24,19 +26,21 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const { slug } = await params
   const { from, r } = await searchParams
   const view = await loadPlaceView(slug, from, r)
-  const title = view.report
+  // 언급한 답변이 0건이면 '0개 미언급'으로 읽히는 숫자를 쓰지 않는다
+  const counted = view.report && view.report.answersOk > 0 ? view.report : null
+  const title = counted
     ? `${view.name} — AI 추천 답변에서 빠진 안전 항목`
     : `${view.name} 안전 점검`
-  const description = view.report
-    ? `${view.name}이(가) 이름을 올린 AI 답변에서 안전 항목 ${view.topics.length}개 중 ${view.report.absentCount + view.report.negatedCount}개가 언급되지 않았습니다. 공공 기준과 대조한 현장 점검표. 데이터 출처: GenRank.com`
+  const description = counted
+    ? `${view.name}이(가) 이름을 올린 AI 답변에서 안전 항목 ${view.topics.length}개 중 ${counted.absentCount + counted.negatedCount}개가 언급되지 않았습니다. 공공 기준과 대조한 현장 점검표. 데이터 출처: GenRank.com`
     : `${view.name} 관련 AI 추천 답변의 안전·위생·대피 항목을 공공 기준과 대조하는 점검표. 데이터 출처: GenRank.com`
   const url = `/p/${slug}`
   const og = ogImageEntry({
     kind: 'place',
     kicker: '장소 점검 · AI 추천 답변에서 빠진 안전 항목',
     title: view.name,
-    stat: view.report ? `${view.report.absentCount + view.report.negatedCount}/${view.topics.length}` : '',
-    statLabel: view.report ? `안전 항목 중 직접 확인 필요 · 이 장소를 언급한 답변 ${view.report.answersOk}곳` : '',
+    stat: counted ? `${counted.absentCount + counted.negatedCount}/${view.topics.length}` : '',
+    statLabel: counted ? `안전 항목 중 직접 확인 필요 · 이 장소를 언급한 답변 ${counted.answersOk}곳` : '',
     sub: view.usedQuestion ? `“${view.usedQuestion.text}” 답변 재대조 · 측정 주 ${weekLabel(view.weekStart)}` : '장소가 언급된 AI 답변을 안전 항목과 대조합니다',
     badge: `매주 측정 · ${weekLabel(view.weekStart)} 실측`,
   })
@@ -77,7 +81,8 @@ export default async function PlacePage({ params, searchParams }: Props) {
 
   if (view.preview && !view.report) notFound()
 
-  const report = view.report
+  // 이 장소가 나온 답변이 0건이면 대조 결과를 그리지 않고 빈 결과 안내로 바꾼다
+  const report = view.report && view.report.answersOk > 0 ? view.report : null
   const placeType = placeTypeById(view.placeTypeId)
   const gapCount = report ? report.absentCount + report.negatedCount : 0
 
@@ -142,7 +147,7 @@ export default async function PlacePage({ params, searchParams }: Props) {
         </div>
         <div className="place-fact">
           <dt>이 장소를 언급한 AI 답변</dt>
-          <dd>{report ? `${report.answersOk}곳` : '—'}</dd>
+          <dd>{view.report ? `${view.report.answersOk}곳` : '—'}</dd>
         </div>
         <div className="place-fact">
           <dt>4주 언급(GenRank)</dt>
@@ -296,9 +301,13 @@ export default async function PlacePage({ params, searchParams }: Props) {
         </div>
       ) : (
         <div style={{ padding: '28px 0' }}>
-          <p className="page-lede" style={{ marginTop: 0 }}>
-            이 장소가 언급된 질문의 답변을 찾지 못해 대조 결과가 없습니다. GenRank.com에서 이 장소를 확인해 보세요.
-          </p>
+          {view.notice && !view.preview ? (
+            <p className="page-lede" style={{ marginTop: 0 }}>
+              답변을 불러오지 못해 대조 결과가 없습니다. 잠시 뒤 다시 열거나 GenRank.com에서 이 장소를 확인해 보세요.
+            </p>
+          ) : (
+            <EmptyState copy={placeEmptyCopy(view.name, view.placeTypeId)} />
+          )}
           <p style={{ marginTop: 12 }}>
             <a href={view.genrankUrl} target="_blank" rel="noopener noreferrer" className="source-link">
               GenRank.com에서 이 장소 보기 <Icon name="arrow-up-right" size={14} />

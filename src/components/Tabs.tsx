@@ -6,7 +6,7 @@ import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'rea
  * v7.3 — 긴 세로 스크롤을 줄이는 가로 탭.
  *
  * - 화면에서 한 패널만 보이고, 나머지 패널은 `hidden` 속성으로만 숨긴다.
- *   모든 문구·수치·GenRank.com 원문 링크는 DOM 에 그대로 남는다(검색·심사·스크린리더용).
+ *   모든 문구·수치·GenRank.com 원문 링크는 DOM 에 그대로 남는다(검색·스크린리더용).
  * - 접근성: role="tablist" / role="tab" / role="tabpanel", aria-selected, aria-controls,
  *   tabIndex 로이동(← → Home End), 키보드 포커스는 활성 탭에만 둔다.
  * - 서버 컴포넌트를 pane 으로 그대로 넘길 수 있다(children 은 RSC 페이로드로 전달).

@@ -104,7 +104,7 @@ export function SourceLine({
       {mode === 'live' ? (
         <>
           <span className="source-week">
-            측정 주 <strong>{weekLabel(weekStart)}</strong>
+            측정 주 <strong>{weekStart ? weekLabel(weekStart) : '확인 중'}</strong>
             {weekStart ? <span className="source-range"> ({weekRange(weekStart)})</span> : null}
           </span>
           <span className="dot-sep" aria-hidden="true">·</span>

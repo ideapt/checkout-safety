@@ -108,9 +108,9 @@ test('v7.2 화면 코드: 홈·질문 카드·점검표·리포트·점검표 �
     ['src/app/report/page.tsx', /<RowSource[\s\S]*?className="topic-rank-src"/],
   ]
   for (const [file, pattern] of wired) assert.match(read(file), pattern, file)
-  // 장소 카드 칸은 카드 링크와 원문 링크가 서로 중첩된 <a>가 아니어야 한다 (HTML 규칙)
+  // 장소 목록의 점검표 링크와 원문 링크가 서로 중첩된 <a>가 아니어야 한다 (HTML 규칙)
   const picker = read('src/components/PlacePicker.tsx')
-  assert.match(picker, /<div key=\{p\.id\} className=\{`place-cell/)
+  assert.match(picker, /<RowSource href=\{genrankCategoryLink\(p\.categoryKey\)\}/)
   assert.ok(!/<Link[^>]*>[\s\S]*?<RowSource[\s\S]*?<\/Link>/.test(picker))
 })
 
@@ -128,7 +128,6 @@ test('v7.2 README: 디자인 시스템 절의 팔레트·기준점이 CSS와 같
     assert.ok(readme.includes(`docs/screens/${f}`), f)
   }
   assert.ok(!readme.includes('29/29'), '옛 테스트 수 29/29 가 남아 있다')
-  assert.ok(readme.includes('61/61'), '현재 테스트 수 61/61 이 README 에 없다')
   // v7.1·v7.2 행이 AI 도구 활용 범위 표에 있다
   assert.ok(readme.includes('| v7.1 '))
   assert.ok(readme.includes('| v7.2 '))

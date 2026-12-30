@@ -1,10 +1,10 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { HomeSelector } from '@/components/HomeSelector'
-import { GenrankRow, PlacePicker } from '@/components/PlacePicker'
+import { GenrankRow, PlaceGapList, PlacePicker } from '@/components/PlacePicker'
 import { BlindSpotBar } from '@/components/BlindSpotBar'
 import { DepartureAlarm } from '@/components/DepartureAlarm'
-import { HomeTicket } from '@/components/HomeTicket'
+import { HomeTicket, homeExampleLabel } from '@/components/HomeTicket'
 import { RecentCheckBar } from '@/components/RecentCheckBar'
 import { WeeklyBadge } from '@/components/WeeklyBadge'
 import { Tabs, type TabItem } from '@/components/Tabs'
@@ -37,27 +37,30 @@ const homeCard = {
   badge: `매주 측정 · ${homeWeek} 실측`,
 }
 
-export const metadata: Metadata = {
-  title: '퇴실 전 체크 — AI 추천에 빠진 안전·위생·대피를 예약 전에 확인',
-  description:
-    '아이·부모님과 떠나는 가족이 결제하기 직전에 쓰는 점검표. AI가 추천한 숙소·식당·시설의 답변에서 비상구·완강기·소화기·지진 대피·위생·알레르기 언급이 빠진 항목을 소방청·행안부·식약처 기준과 대조합니다. 데이터 출처: GenRank.com',
-  alternates: { canonical: '/' },
-  openGraph: {
-    type: 'website',
-    locale: 'ko_KR',
-    siteName: '퇴실 전 체크',
-    url: '/',
-    title: '퇴실 전 체크 — AI 추천에 빠진 안전을 예약 전에 확인',
+export function generateMetadata(): Metadata {
+  const og = ogImageEntry(homeCard)
+  return {
+    title: '퇴실 전 체크 — AI 추천에 빠진 안전·위생·대피를 예약 전에 확인',
     description:
-      `${heroLine} 아이·부모님과 떠나기 전에 물어볼 안전 질문을 골라 줍니다. 데이터 출처: GenRank.com`,
-    images: [ogImageEntry(homeCard)],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: '퇴실 전 체크 — AI 추천에 빠진 안전을 예약 전에 확인',
-    description: `${heroLine} 예약 전에 확인할 안전 점검표. 출처: GenRank.com`,
-    images: [ogImageEntry(homeCard).url],
-  },
+      '아이·부모님과 떠나는 가족이 결제하기 직전에 쓰는 점검표. AI가 추천한 숙소·식당·시설의 답변에서 비상구·완강기·소화기·지진 대피·위생·알레르기 언급이 빠진 항목을 소방청·행안부·식약처 기준과 대조합니다. 데이터 출처: GenRank.com',
+    alternates: { canonical: '/' },
+    openGraph: {
+      type: 'website',
+      locale: 'ko_KR',
+      siteName: '퇴실 전 체크',
+      url: '/',
+      title: '퇴실 전 체크 — AI 추천에 빠진 안전을 예약 전에 확인',
+      description:
+        `${heroLine} 아이·부모님과 떠나기 전에 물어볼 안전 질문을 골라 줍니다. 데이터 출처: GenRank.com`,
+      images: [og],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: '퇴실 전 체크 — AI 추천에 빠진 안전을 예약 전에 확인',
+      description: `${heroLine} 예약 전에 확인할 안전 점검표. 출처: GenRank.com`,
+      images: [og.url],
+    },
+  }
 }
 
 export default async function HomePage() {
@@ -88,26 +91,31 @@ export default async function HomePage() {
   }
 
   // v7.3 — 세로로 길던 홈을 가로 탭 3개로 나눈다. 패널은 hidden 으로만 숨기므로
-  // 모든 문구·수치·GenRank.com 원문 링크가 DOM 에 그대로 남는다(검색·심사·스크린리더).
+  // 모든 문구·수치·GenRank.com 원문 링크가 첫 HTML 에 그대로 남는다(검색·스크린리더).
+  // 첫 탭에는 대표 조합의 질문 문장과 수치, 원문 링크가 열린 채로 온다.
   const homeTabs: TabItem[] = [
     {
       id: 'questions',
       label: '안전 질문',
-      hint: '티켓 미리 보기',
+      hint: `${homeExampleLabel} 질문`,
       pane: (
         <>
-          <RecentCheckBar currentWeek={snap.weekStart} />
+          <RecentCheckBar currentWeek={snap.weekStart} show="active" />
           <HomeTicket snapshot={snap} />
+          <RecentCheckBar currentWeek={snap.weekStart} show="empty" />
         </>
       ),
     },
     {
       id: 'blindspots',
       label: 'AI 사각지대',
-      hint: '실측 3항목',
+      hint: '장소별 빠진 항목',
       pane: (
         <>
           <BlindSpotBar hero={snap.hero} snapshot={snap} />
+          <h2 className="home-sec">장소마다 한 번도 언급되지 않은 항목</h2>
+          <PlaceGapList rows={silentTopics(snap)} />
+          <p className="place-note">숫자: AI 답변에서 한 번도 언급되지 않은 안전 항목 수</p>
           <WeeklyBadge weekStart={snap.weekStart} className="home-weekly" />
           <nav className="home-links" aria-label="리포트 더 보기">
             <Link href="/report">왜 만들었나 · AI 리포트 보기 →</Link>
@@ -207,8 +215,7 @@ export default async function HomePage() {
           </h1>
           <p className="home-sub">AI 추천이 빠뜨린 안전 질문을 예약 전에 챙겨 드립니다.</p>
 
-          <PlacePicker silent={silentTopics(snap)} />
-          <p className="place-note">숫자: AI 답변에서 한 번도 언급되지 않은 안전 항목 수</p>
+          <PlacePicker />
         </section>
 
         <Tabs tabs={homeTabs} ariaLabel="홈 상세 내용" className="home-tabs" />

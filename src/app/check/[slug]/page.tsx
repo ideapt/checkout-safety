@@ -8,7 +8,9 @@ import { DepartureAlarm } from '@/components/DepartureAlarm'
 import { findSavedCheck, SavedCheck } from '@/components/SavedCheck'
 import { WeeklyBadge } from '@/components/WeeklyBadge'
 import { ErrorPanel, PreviewBanner, RowSource, SourceLine, StateStamp, StatusNotice } from '@/components/ui'
+import { EmptyState } from '@/components/EmptyState'
 import { Icon, TopicIcon } from '@/components/Icons'
+import { answersEmptyCopy } from '@/lib/empty-state'
 import { loadCheckView } from '@/lib/views'
 import { weekLabel, formatMeasuredAt } from '@/lib/format'
 import { stateLabel, summarizeGap } from '@/lib/safety-gap'
@@ -31,8 +33,10 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const view = await loadCheckView(slug, r)
   // API 가 응답하지 않아도 저장된 집계에 있는 질문이면 주소 대신 질문 문장을 제목으로 쓴다
   const title = view.report ? view.questionText : (findSavedCheck(slug)?.row.text ?? view.questionText)
+  // 답변이 0건이면 '0개 미언급'으로 읽히는 숫자를 제목·설명에 쓰지 않는다
+  const counted = view.report && view.report.answersOk > 0 ? view.report : null
   const gaps = view.report ? view.report.absentCount + view.report.negatedCount : 0
-  const description = view.report
+  const description = counted
     ? `"${view.questionText}"에 대한 AI 답변에서 안전 항목 ${view.topics.length}개 중 ${gaps}개가 언급되지 않았거나 부정적으로만 나왔습니다. 현장에서 확인할 점검표로 저장·공유하세요. 측정 주 ${weekLabel(view.weekStart)}. 데이터 출처: GenRank.com`
     : `"${title}"에 대한 AI 답변의 안전·위생·대피 언급을 공공 기준과 대조하는 현장 점검표. 데이터 출처: GenRank.com`
   const url = `/check/${slug}`
@@ -40,10 +44,10 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
     kind: 'check',
     kicker: '퇴실 전 점검표',
     title,
-    stat: view.report ? `${gaps}/${view.topics.length}` : '',
-    statLabel: view.report ? `안전 항목 중 직접 확인 필요 · AI 답변 ${view.report.answersOk}곳` : '',
-    sub: view.report
-      ? `AI가 언급한 항목 ${view.report.mentionedCount}개 · 빠진 항목 ${gaps}개 · 측정 주 ${weekLabel(view.weekStart)}`
+    stat: counted ? `${gaps}/${view.topics.length}` : '',
+    statLabel: counted ? `안전 항목 중 직접 확인 필요 · AI 답변 ${counted.answersOk}곳` : '',
+    sub: counted
+      ? `AI가 언급한 항목 ${counted.mentionedCount}개 · 빠진 항목 ${gaps}개 · 측정 주 ${weekLabel(view.weekStart)}`
       : 'AI 답변에서 빠진 안전·위생·대피 항목을 공공 기준과 대조합니다',
     badge: `매주 측정 · ${weekLabel(view.weekStart)} 실측`,
   })
@@ -174,8 +178,11 @@ export default async function CheckPage({ params, searchParams }: Props) {
       {view.preview ? <PreviewBanner /> : null}
       {view.notice && !view.preview ? <StatusNotice notice={view.notice} /> : null}
 
+      {report.answersOk === 0 ? <EmptyState copy={answersEmptyCopy(view.placeTypeId)} /> : null}
+
       <div className="check-layout">
         <div className="check-main">
+          {report.answersOk > 0 ? (
           <p className="page-lede" style={{ marginTop: 0, maxWidth: 'none' }}>
             AI 답변 {report.answersOk}곳
             {report.answersAnalyzed > report.answersOk ? `(응답 없음 ${report.answersAnalyzed - report.answersOk}곳)` : ''}의 답을
@@ -186,6 +193,7 @@ export default async function CheckPage({ params, searchParams }: Props) {
             </strong>
             합니다.
           </p>
+          ) : null}
 
           <ModelCoverageStrip
             rows={view.modelCoverage}
@@ -329,6 +337,7 @@ export default async function CheckPage({ params, searchParams }: Props) {
             </section>
           ) : null}
 
+          {view.answers.length > 0 ? (
           <section aria-labelledby="answers-title" className="no-print" style={{ marginTop: 34 }}>
             <h2 className="section-title" id="answers-title" style={{ fontSize: 22 }}>
               AI {view.totalModels || view.answers.length}곳의 답변 원문
@@ -373,6 +382,7 @@ export default async function CheckPage({ params, searchParams }: Props) {
               ))}
             </div>
           </section>
+          ) : null}
 
           <p className="method-note">
             <strong>판별 방법과 한계.</strong> 측정 주 {weekLabel(view.weekStart)}의 AI 답변 원문에서 항목별 키워드를 찾아

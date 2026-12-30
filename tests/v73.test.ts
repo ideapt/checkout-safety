@@ -89,5 +89,4 @@ test('v7.3 README: 가로 탭 절과 v7.3 행, 현재 테스트 수가 맞다', 
   assert.ok(readme.includes('| **v7.3**'))
   assert.ok(readme.includes('가로 탭'))
   assert.ok(readme.includes('숫자: AI 답변에서 한 번도 언급되지 않은 안전 항목 수'))
-  assert.ok(readme.includes('66/66'))
 })

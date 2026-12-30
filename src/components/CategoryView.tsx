@@ -1,8 +1,10 @@
 import Link from 'next/link'
 import { ErrorPanel, PreviewBanner, SectionHead, SourceLine, StatusNotice } from './ui'
+import { EmptyState } from './EmptyState'
 import { Icon } from './Icons'
 import { WeeklyBadge } from './WeeklyBadge'
 import type { CategoryView } from '@/lib/views'
+import { categoryQuestionsEmptyCopy, rankingsEmptyCopy } from '@/lib/empty-state'
 import { standardsForTopic } from '@/lib/safety-standards'
 import { breadcrumbJsonLd, jsonLdString } from '@/lib/seo'
 import { genrankEntityLink, genrankQuestionLink } from '@/lib/genrank-links'
@@ -129,9 +131,13 @@ export function CategoryPageView({ view }: { view: CategoryView }) {
               }
             />
             {view.questions.length === 0 ? (
-              <p className="page-lede" style={{ marginTop: 0 }}>
-                이 장소 유형에는 아직 표시할 질문이 없습니다. 홈에서 다른 유형을 골라 주세요.
-              </p>
+              view.questionsFailed ? (
+                <p className="page-lede" style={{ marginTop: 0 }}>
+                  질문 목록을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.
+                </p>
+              ) : (
+                <EmptyState copy={categoryQuestionsEmptyCopy(view.name, view.placeTypeId)} />
+              )
             ) : (
               <ol className="q-list">
                 {view.questions.map((q, idx) => (
@@ -223,6 +229,8 @@ export function CategoryPageView({ view }: { view: CategoryView }) {
                     </li>
                   ))}
                 </ol>
+              ) : !view.rankingsFailed ? (
+                <EmptyState compact copy={rankingsEmptyCopy(view.name)} />
               ) : (
                 <p className="aside-note">순위를 불러오지 못했습니다. 질문 목록과 점검표는 그대로 쓸 수 있습니다.</p>
               )}

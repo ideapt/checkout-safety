@@ -1,7 +1,9 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ErrorPanel, PreviewBanner, SectionHead } from '@/components/ui'
+import { EmptyState } from '@/components/EmptyState'
 import { Icon } from '@/components/Icons'
+import { searchEmpty, searchEmptyCopy } from '@/lib/empty-state'
 import { loadSearchView } from '@/lib/views'
 import { genrankCategoryUrl, genrankEntityUrl } from '@/lib/format'
 import { ogImageEntry } from '@/lib/og'
@@ -38,6 +40,12 @@ export default async function SearchPage({ searchParams }: Props) {
   const { q } = await searchParams
   const query = (q ?? '').trim()
   const view = await loadSearchView(query)
+  const empty = searchEmpty({
+    query,
+    categories: view.categories.length,
+    entities: view.entities.length,
+    failed: Boolean(view.error),
+  })
 
   return (
     <div className="wrap">
@@ -74,14 +82,12 @@ export default async function SearchPage({ searchParams }: Props) {
       {view.preview ? <PreviewBanner compact /> : null}
       {view.error && !view.preview ? <ErrorPanel error={view.error} /> : null}
 
-      {query.length > 0 && query.length < 2 ? (
-        <p className="page-lede">검색어는 두 글자 이상 입력해 주세요.</p>
-      ) : null}
+      {empty === 'too-short' || empty === 'all' ? <EmptyState copy={searchEmptyCopy(empty, query)} /> : null}
 
-      {query.length >= 2 && !view.error ? (
+      {query.length >= 2 && !view.error && empty !== 'all' ? (
         <>
           <section style={{ marginTop: 34 }}>
-            <SectionHead index="유형" kicker="장소 유형(카테고리)" title={view.categories.length > 0 ? `“${query}” 결과 ${view.categories.length}개` : '맞는 장소 유형이 없습니다'} />
+            <SectionHead index="유형" kicker="장소 유형(카테고리)" title={view.categories.length > 0 ? `“${query}” 결과 ${view.categories.length}개` : `“${query}” 결과 0개`} />
             {view.categories.length > 0 ? (
               <ul className="result-list">
                 {view.categories.map((c) => (
@@ -101,11 +107,13 @@ export default async function SearchPage({ searchParams }: Props) {
                   </li>
                 ))}
               </ul>
-            ) : null}
+            ) : (
+              <EmptyState compact copy={searchEmptyCopy('categories', query)} />
+            )}
           </section>
 
           <section style={{ marginTop: 34 }}>
-            <SectionHead index="장소" kicker="장소(엔티티)" title={view.entities.length > 0 ? `“${query}” 장소 ${view.entities.length}곳` : '맞는 장소가 없습니다'} />
+            <SectionHead index="장소" kicker="장소(엔티티)" title={view.entities.length > 0 ? `“${query}” 장소 ${view.entities.length}곳` : `“${query}” 장소 0곳`} />
             {view.entities.length > 0 ? (
               <ul className="result-list">
                 {view.entities.map((e) => (
@@ -125,7 +133,9 @@ export default async function SearchPage({ searchParams }: Props) {
                   </li>
                 ))}
               </ul>
-            ) : null}
+            ) : (
+              <EmptyState compact copy={searchEmptyCopy('entities', query)} />
+            )}
           </section>
         </>
       ) : null}

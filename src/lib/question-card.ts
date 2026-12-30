@@ -193,16 +193,20 @@ export function cardItemSource(
   }
 }
 
-/** AI가 한 번도 말하지 않은 항목 수. 홈의 장소 색인과 유형 비교에 쓴다. */
-export function silentTopics(snapshot: SafetyReportSnapshot): { id: PlaceTypeId; label: string; silent: number; total: number }[] {
+/** AI 답변에서 한 번도 언급되지 않은 항목의 수와 이름. 홈의 장소별 목록과 질문 카드의 유형 비교에 쓴다. */
+export type SilentRow = { id: PlaceTypeId; label: string; silent: number; total: number; names: string[] }
+
+export function silentTopics(snapshot: SafetyReportSnapshot): SilentRow[] {
   return PLACE_TYPES.flatMap((p) => {
     const row = snapshot.byPlaceType.find((r) => r.id === p.id)
     if (!row) return []
+    const never = row.byTopic.filter((t) => t.assessed > 0 && t.absent === t.assessed)
     return [{
       id: p.id,
       label: shortPlaceLabel(p.id),
-      silent: row.byTopic.filter((t) => t.assessed > 0 && t.absent === t.assessed).length,
+      silent: never.length,
       total: row.byTopic.length,
+      names: never.map((t) => t.labelShort),
     }]
   })
 }

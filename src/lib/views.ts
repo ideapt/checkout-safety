@@ -129,8 +129,13 @@ export type CategoryView = {
   questionCount: number | null
   brandCount: number | null
   region: { slug: string; name: string } | null
+  /** 주소로 요청한 지역 이름. 지역 질문이 0건이라 전국으로 넘어가도 남는다 */
+  requestedRegionName?: string | null
   questions: CategoryQuestionView[]
   rankings: RankingView[]
+  /** 질문·순위 요청이 실패했는지. 200 응답의 0건(빈 결과)과 구분한다 */
+  questionsFailed?: boolean
+  rankingsFailed?: boolean
   placeTypeId: PlaceTypeId
   topics: SafetyTopic[]
   notice?: Notice
@@ -674,8 +679,11 @@ export async function loadCategoryView(key: string, regionSlug?: string): Promis
     questionCount: typeof node.questions === 'number' ? node.questions : questions.length,
     brandCount: typeof node.brands === 'number' ? node.brands : null,
     region: regionInfo,
+    requestedRegionName,
     questions,
     rankings,
+    questionsFailed: !qRes.ok,
+    rankingsFailed: !rankRes.ok,
     placeTypeId: resolvedType.id,
     topics: resolvedTopics,
     notice,

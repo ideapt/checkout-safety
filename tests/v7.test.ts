@@ -123,7 +123,7 @@ test('화면 라우트마다 메타데이터와 동적 공유 이미지가 있�
   assert.equal(pages.length, 11)
   for (const p of pages) {
     const src = read(`src/app/${p}`)
-    assert.match(src, /export (async function generateMetadata|const metadata)/, p)
+    assert.match(src, /export (async )?function generateMetadata/, p)
     assert.match(src, /ogImageEntry\(/, p)
   }
 })

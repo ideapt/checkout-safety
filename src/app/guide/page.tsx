@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { PlacePicker } from '@/components/PlacePicker'
+import { GenrankRow, PlacePicker } from '@/components/PlacePicker'
 import { ogImageEntry } from '@/lib/og'
 import { genrankHomeLink } from '@/lib/genrank-links'
 
@@ -14,24 +14,27 @@ const guideCard = {
   badge: '예약 전 10초 안전 점검',
 }
 
-export const metadata: Metadata = {
-  title: '사용 설명서',
-  description: '퇴실 전 체크 사용법 · 갈 곳을 고르고, 아는 것만 답하고, 버튼 하나로 업체에 물어볼 글을 복사합니다. 데이터 출처: GenRank.com',
-  alternates: { canonical: '/guide' },
-  openGraph: {
-    type: 'website',
-    locale: 'ko_KR',
-    siteName: '퇴실 전 체크',
-    url: '/guide',
-    title: '사용 설명서 · 퇴실 전 체크',
-    description: '갈 곳을 고르고, 아는 것만 답하고, 버튼 하나로 업체에 물어볼 글을 복사합니다. 데이터 출처: GenRank.com',
-    images: [ogImageEntry(guideCard)],
-  },
-  twitter: { card: 'summary_large_image', title: '사용 설명서 · 퇴실 전 체크', images: [ogImageEntry(guideCard).url] },
+export function generateMetadata(): Metadata {
+  const og = ogImageEntry(guideCard)
+  return {
+    title: '사용 설명서',
+    description: '퇴실 전 체크 사용법 · 갈 곳을 고르고, 아는 것만 답하고, 버튼 하나로 업체에 물어볼 글을 복사합니다. 데이터 출처: GenRank.com',
+    alternates: { canonical: '/guide' },
+    openGraph: {
+      type: 'website',
+      locale: 'ko_KR',
+      siteName: '퇴실 전 체크',
+      url: '/guide',
+      title: '사용 설명서 · 퇴실 전 체크',
+      description: '갈 곳을 고르고, 아는 것만 답하고, 버튼 하나로 업체에 물어볼 글을 복사합니다. 데이터 출처: GenRank.com',
+      images: [og],
+    },
+    twitter: { card: 'summary_large_image', title: '사용 설명서 · 퇴실 전 체크', images: [og.url] },
+  }
 }
 
 const STEPS = [
-  ['갈 곳 누르기', '숙소·캠핑·식당 등 8개 칸 중 하나를 누르면 그곳에 맞는 점검표가 바로 열립니다 · 칸의 숫자: AI 답변에서 한 번도 언급되지 않은 안전 항목 수', 'step1.webp', '첫 화면에서 장소를 고르는 모습'],
+  ['갈 곳 누르기', '첫 화면의 ‘숙소’·‘캠핑’·‘식당’ 같은 장소 이름을 누르면 그곳에 맞는 점검표가 바로 열립니다 · 아이와 숙소에 간다면 첫 화면에 이미 나온 질문 3개를 바로 복사해도 됩니다', 'step1.webp', '첫 화면에서 장소를 고르는 모습'],
   ['아는 것만 답하기', '‘예’·‘아니요’ 중 하나를 누르고, 모르면 비워 둡니다 · ‘아니요’에는 대신 할 수 있는 일을 같이 보여 드립니다 · 잘못 눌렀으면 같은 버튼을 한 번 더 누르면 취소', 'step2.webp', '점검표에서 예와 아니요를 고른 모습'],
   ['맨 아래 주황 버튼 누르기', '비워 둔 항목만 모아 물어볼 글을 복사해 드립니다 · 카카오톡·문자 입력칸을 길게 눌러 ‘붙여넣기’', 'step3.webp', '문의 글이 복사된 모습'],
 ]
@@ -75,7 +78,8 @@ export default function GuidePage() {
       </section>
       <section aria-labelledby="start">
         <h2 className="section-title" id="start">바로 시작하기</h2>
-        <PlacePicker sourceRow />
+        <PlacePicker />
+        <GenrankRow />
       </section>
       <section aria-labelledby="deeper">
         <h2 className="section-title" id="deeper">더 자세히 보고 싶다면</h2>

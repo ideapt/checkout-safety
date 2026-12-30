@@ -243,7 +243,7 @@ export function QuickCheck({
         </div>
         {a === 'n' ? (
           <p className="quick-tip">
-            <strong>대신 이렇게 하세요.</strong> {item.tip}
+            <strong className="label-badge">대신 할 일</strong> {item.tip}
           </p>
         ) : null}
       </li>

@@ -34,22 +34,25 @@ const reportCard = {
   badge: `매주 측정 · ${weekText} 실측`,
 }
 
-export const metadata: Metadata = {
-  title: `AI 안전 사각지대 리포트 — AI 답변 ${snapshot.sample.answersOk}건 중 ‘${snapshot.hero.labelShort}’를 언급한 답변 ${snapshot.hero.answersMentioning}건`,
-  description: `GenRank.com이 ${weekText}에 측정한 8개 장소 유형·활성 전국 질문 ${snapshot.sample.questions}개에 대한 AI ${snapshot.models.length}곳의 실제 답변 ${snapshot.sample.answersOk}건을 15개 안전 항목과 대조했습니다. ‘${snapshot.hero.label}’를 언급한 답변 ${snapshot.hero.answersMentioning}건(${formatPercent(snapshot.hero.mentionRate, 1)}). AI 서비스별·장소 유형별 사각지대를 공개합니다. 데이터 출처: GenRank.com`,
-  alternates: { canonical: '/report' },
-  openGraph: {
-    title: `AI 안전 사각지대 리포트 · ${weekText}`,
-    description: `AI 답변 ${snapshot.sample.answersOk}건 중 ‘${snapshot.hero.labelShort}’를 언급한 답변은 ${snapshot.hero.answersMentioning}건. GenRank.com 실측 답변을 15개 안전 항목과 대조한 주간 리포트.`,
-    url: '/report',
-    images: [ogImageEntry(reportCard)],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: `AI 안전 사각지대 리포트 · ${weekText}`,
-    description: `AI 답변 ${snapshot.sample.answersOk}건 중 ‘${snapshot.hero.labelShort}’를 언급한 답변은 ${snapshot.hero.answersMentioning}건.`,
-    images: [ogImageEntry(reportCard).url],
-  },
+export function generateMetadata(): Metadata {
+  const og = ogImageEntry(reportCard)
+  return {
+    title: `AI 안전 사각지대 리포트 — AI 답변 ${snapshot.sample.answersOk}건 중 ‘${snapshot.hero.labelShort}’를 언급한 답변 ${snapshot.hero.answersMentioning}건`,
+    description: `GenRank.com이 ${weekText}에 측정한 8개 장소 유형·활성 전국 질문 ${snapshot.sample.questions}개에 대한 AI ${snapshot.models.length}곳의 실제 답변 ${snapshot.sample.answersOk}건을 15개 안전 항목과 대조했습니다. ‘${snapshot.hero.label}’를 언급한 답변 ${snapshot.hero.answersMentioning}건(${formatPercent(snapshot.hero.mentionRate, 1)}). AI 서비스별·장소 유형별 사각지대를 공개합니다. 데이터 출처: GenRank.com`,
+    alternates: { canonical: '/report' },
+    openGraph: {
+      title: `AI 안전 사각지대 리포트 · ${weekText}`,
+      description: `AI 답변 ${snapshot.sample.answersOk}건 중 ‘${snapshot.hero.labelShort}’를 언급한 답변은 ${snapshot.hero.answersMentioning}건. GenRank.com 실측 답변을 15개 안전 항목과 대조한 주간 리포트.`,
+      url: '/report',
+      images: [og],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `AI 안전 사각지대 리포트 · ${weekText}`,
+      description: `AI 답변 ${snapshot.sample.answersOk}건 중 ‘${snapshot.hero.labelShort}’를 언급한 답변은 ${snapshot.hero.answersMentioning}건.`,
+      images: [og.url],
+    },
+  }
 }
 
 /* ------------------------------------------------------------------ */
