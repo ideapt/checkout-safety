@@ -6641,3 +6641,580 @@ body:has(.home-v4) .site-footer {
     font-size: 19px;
   }
 }
+
+/* ==========================================================================
+   v7.5 — AI 추천 캠핑장 × 공공 등록정보(/camp), 업체 답장 확인
+   ========================================================================== */
+.camp-page .quick-title {
+  word-break: keep-all;
+}
+.camp-em {
+  color: var(--accent-lo);
+}
+.card-choice.camp-filter {
+  max-width: none;
+}
+.camp-list {
+  margin-top: 10px;
+  border-top: var(--line);
+}
+.camp-list li {
+  display: grid;
+  gap: 0 10px;
+  padding: 8px 0 12px;
+  border-bottom: 1px solid var(--rule-strong);
+}
+.camp-ranked li {
+  grid-template-columns: 34px minmax(0, 1fr);
+}
+.camp-ranked li > :not(.camp-rank) {
+  grid-column: 2;
+}
+.camp-rank {
+  grid-row: 1 / span 3;
+  padding-top: 9px;
+  color: var(--ink-3);
+  font-size: 18px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.camp-name {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 44px;
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.camp-where {
+  color: var(--ink-3);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.camp-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  margin-top: 4px;
+  color: var(--ink-2);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.camp-counts strong {
+  color: var(--ink);
+  font-size: 1.2em;
+}
+.camp-counts .is-zero strong {
+  color: var(--accent-lo);
+}
+.camp-big {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  margin: 10px 0 2px;
+  font-size: 20px;
+  font-weight: 700;
+  word-break: keep-all;
+}
+.camp-big strong {
+  color: var(--accent-lo);
+  font-size: 1.3em;
+}
+.camp-search label {
+  display: block;
+  margin: 6px 0;
+  font-weight: 700;
+}
+.camp-search div {
+  display: flex;
+  gap: 8px;
+}
+.camp-search input {
+  flex: 1;
+  min-width: 0;
+  min-height: 50px;
+  padding: 0 12px;
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  background: #fffdf7;
+  font-size: 16px;
+}
+.camp-search button {
+  flex: none;
+  min-width: 72px;
+}
+.camp-method {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+  font-size: 15px;
+}
+.camp-missed li {
+  padding: 4px 0;
+  font-size: 15px;
+}
+.camp-note {
+  margin: 16px 0;
+  padding: 12px 14px;
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  background: #fffdf7;
+  font-size: 15px;
+}
+.reply {
+  margin-top: 26px;
+}
+.reply-hint {
+  display: block;
+  margin: 4px 0 8px;
+  color: var(--ink-2);
+  font-size: 15px;
+}
+.reply-input {
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 12px;
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  background: #fffdf7;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+}
+.reply-sum {
+  margin-top: 16px;
+  font-size: 18px;
+  font-weight: 800;
+}
+.reply-list {
+  margin-top: 8px;
+  border-top: var(--line);
+}
+.reply-list li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule-strong);
+  font-size: 15px;
+}
+.reply-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 12px;
+  font-size: 16px;
+}
+.reply-state {
+  color: var(--accent-lo);
+  font-weight: 800;
+}
+[data-state='yes'] .reply-state {
+  color: var(--forest);
+}
+.reply-list q {
+  display: block;
+  margin: 4px 0;
+  color: var(--ink-2);
+}
+.reply-follow {
+  margin: 14px 0 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 3px;
+  background: #fffdf7;
+  font-size: 15px;
+  white-space: pre-line;
+}
+@media (min-width: 768px) {
+  .camp-ranked li {
+    grid-template-columns: 44px minmax(0, 1fr) minmax(0, 320px);
+  }
+  .camp-ranked li > .camp-counts {
+    grid-row: 1 / span 2;
+    grid-column: 3;
+    align-content: center;
+  }
+}
+
+/* ==========================================================================
+   v7.6 — 경보 시험(/alarm, 홈 첫 화면). 밤의 캠핑장: 먹색 바탕 위 점 하나가 한 동
+   ========================================================================== */
+.alarm-night {
+  padding: 16px 14px 10px;
+  border-radius: 3px;
+  background: #1c1917;
+}
+.alarm-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+.alarm-site {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.alarm-site i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #57514a;
+}
+.alarm-site i.is-on {
+  background: #ffb45c;
+  box-shadow: 0 0 0 2px rgb(255 180 92 / 28%);
+}
+.alarm-site i.is-off {
+  border: 1px solid #8a8279;
+  background: none;
+}
+.alarm-site.is-now i.is-on {
+  animation: alarm-ring 0.32s 2;
+}
+@keyframes alarm-ring {
+  50% {
+    transform: scale(1.5);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .alarm-site.is-now i.is-on {
+    animation: none;
+  }
+}
+.alarm-now {
+  min-height: 26px;
+  margin-top: 12px;
+  color: #d9d1c6;
+  font-size: 15px;
+  line-height: 26px;
+  word-break: keep-all;
+}
+.alarm-now b {
+  color: #fffdf7;
+}
+.alarm-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+.alarm-buttons .alarm-go {
+  flex: 1;
+  margin: 0;
+}
+.alarm-buttons .alarm-all {
+  flex: none;
+  min-width: 112px;
+}
+.alarm-dots {
+  cursor: pointer;
+}
+.alarm-now .alarm-mute {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  float: right;
+  min-height: 26px;
+  padding: 0 0 0 10px;
+  color: #d9d1c6;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.alarm-now a {
+  display: inline-block;
+  margin-left: 8px;
+  color: #ffb45c;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.alarm.is-compact {
+  margin-top: 6px;
+}
+.alarm.is-compact .alarm-night {
+  padding: 12px 12px 6px;
+}
+.alarm.is-compact .alarm-dots {
+  gap: 4px 3px;
+}
+/* 첫 화면에서는 캠핑장끼리 이어 붙이고 사이만 띄운다 */
+.alarm.is-compact .alarm-site {
+  display: contents;
+}
+.alarm.is-compact .alarm-site:not(:first-child) i:first-child {
+  margin-left: 6px;
+}
+.alarm.is-compact .quick-btn {
+  min-height: 48px;
+}
+.alarm.is-compact .alarm-site i {
+  width: 6px;
+  height: 6px;
+}
+.alarm.is-compact .alarm-now {
+  margin-top: 6px;
+  font-size: 14px;
+}
+.alarm-group {
+  margin-top: 20px;
+}
+.alarm-group h3 {
+  font-size: 18px;
+  font-weight: 800;
+}
+.alarm-group > p {
+  color: var(--ink-2);
+  font-size: 15px;
+}
+.alarm-list {
+  margin-top: 8px;
+  border-top: var(--line);
+}
+.alarm-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 12px;
+  padding: 4px 0 10px;
+  border-bottom: 1px solid var(--rule-strong);
+}
+.alarm-list .camp-where {
+  grid-column: 1 / -1;
+}
+.alarm-count {
+  color: var(--ink-2);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.alarm-count strong {
+  color: var(--ink);
+  font-size: 1.2em;
+}
+[data-state='silent'] .alarm-count strong,
+[data-state='some'] .alarm-count strong {
+  color: var(--accent-lo);
+}
+.listen-steps {
+  margin: 8px 0 14px;
+  padding-left: 22px;
+  list-style: decimal;
+  font-size: 16px;
+}
+.listen-steps li {
+  padding: 3px 0;
+}
+.listen-result {
+  min-height: 34px;
+  margin-top: 10px;
+  font-size: 15px;
+}
+.listen-big {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+[data-state='heard'] .listen-big {
+  color: var(--forest);
+}
+[data-state='silent'] .listen-big {
+  color: var(--accent-lo);
+}
+@media (min-width: 768px) {
+  .alarm-night {
+    padding: 24px 24px 14px;
+  }
+  .alarm-dots {
+    gap: 12px 16px;
+  }
+  .alarm-site i {
+    width: 11px;
+    height: 11px;
+  }
+}
+
+/* 전국과 비교: 숫자 두 개를 나란히 읽는다 */
+.alarm-vs {
+  margin-top: 12px;
+  padding: 10px 0;
+  border-top: var(--line);
+  border-bottom: 1px solid var(--rule-strong);
+}
+.alarm-vs p {
+  font-size: 16px;
+}
+.alarm-vs b {
+  display: inline-block;
+  min-width: 78px;
+  color: var(--accent-lo);
+  font-size: 30px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.alarm-vs p + p b {
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   v7.7 — 하룻밤 자 보기. 화면 전체가 밤이 되고, 울리거나 끝까지 조용하다
+   ========================================================================== */
+.night {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #110f0e;
+  color: #d9d1c6;
+  transition: background-color 0.4s;
+}
+.night[data-phase='ringing'] {
+  background: #7a2a0a;
+  color: #fffdf7;
+}
+.night-in {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 460px);
+  min-height: 100%;
+  margin: 0 auto;
+  padding: 40px 22px max(18px, env(safe-area-inset-bottom));
+}
+/* 작은 휴대폰: 결과와 단추가 한 화면에 들어오게 */
+@media (max-height: 700px) {
+  .night .night-in {
+    padding-top: 22px;
+  }
+  .night .night-clock {
+    font-size: 60px;
+  }
+  .night[data-phase='result'] .night-body {
+    margin-top: 3vh;
+  }
+}
+.night-clock {
+  color: #fffdf7;
+  font-size: 84px;
+  font-weight: 200;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.night h2 {
+  margin-top: 14px;
+  color: #fffdf7;
+  font-size: 20px;
+  word-break: keep-all;
+}
+.night h2 span {
+  display: block;
+  text-wrap: balance;
+  margin-top: 4px;
+  color: #b8aea2;
+  font-size: 14px;
+  font-weight: 400;
+}
+.night[data-phase='ringing'] h2 span {
+  color: #fffdf7;
+}
+.night-body {
+  margin-top: 15vh;
+  font-size: 16px;
+  word-break: keep-all;
+}
+.night[data-phase='result'] .night-body {
+  margin-top: 7vh;
+}
+.night-big {
+  margin-bottom: 8px;
+  color: #fffdf7;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+}
+.night[data-phase='asleep'] .night-big,
+.night[data-phase='waiting'] .night-big {
+  color: #b8aea2;
+  font-size: 22px;
+  font-weight: 500;
+}
+.night[data-phase='ringing'] .night-big {
+  font-size: 46px;
+}
+.night-sec {
+  color: #b8aea2;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+.night-do {
+  display: grid;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 24px;
+}
+.night-do .quick-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  text-decoration: none;
+}
+.night-do .quick-go {
+  color: #fff;
+}
+.night[data-phase='ringing'] .quick-go {
+  background: #fffdf7;
+  color: #1c1917;
+}
+.night-link {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  min-height: 44px;
+  color: #d9d1c6;
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.night[data-phase='ringing'] .night-link {
+  color: #fffdf7;
+}
+.night-note {
+  min-height: 20px;
+  color: #ffb45c;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.night-log {
+  color: #b8aea2;
+  font-size: 15px;
+}
+.night-foot {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+}
+.night-source {
+  color: #b8aea2;
+  font-size: 13px;
+  text-align: center;
+  word-break: keep-all;
+}
+.night-start {
+  margin-top: 16px;
+}
+.night-source a {
+  color: #ffb45c;
+}
+.alarm-source {
+  margin: 2px 0 -12px;
+  color: var(--ink-3);
+  font-size: 13px;
+  line-height: 24px;
+}

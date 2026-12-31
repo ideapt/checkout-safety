@@ -19,7 +19,7 @@ const root = join(import.meta.dirname, '..')
 const read = (p: string) => readFileSync(join(root, p), 'utf8')
 const snapshot = JSON.parse(read('src/data/safety-report.json')) as SafetyReportSnapshot
 
-/** 메타데이터를 가진 화면 라우트 11개: [주소, 파일] */
+/** 메타데이터를 가진 화면 라우트 13개: [주소, 파일] */
 const ROUTES: Array<[string, string]> = [
   ['/', 'src/app/page.tsx'],
   ['/card', 'src/app/card/page.tsx'],
@@ -32,6 +32,9 @@ const ROUTES: Array<[string, string]> = [
   ['/search', 'src/app/search/page.tsx'],
   ['/report', 'src/app/report/page.tsx'],
   ['/guide', 'src/app/guide/page.tsx'],
+  ['/camp', 'src/app/camp/page.tsx'],
+  ['/alarm', 'src/app/alarm/page.tsx'],
+  ['/night', 'src/app/night/page.tsx'],
 ]
 
 test('v7.4 빈 결과: 검색 0건은 네 갈래로 나누고, 불러오기 실패는 0건으로 보지 않는다', () => {
@@ -119,7 +122,7 @@ test('v7.4 디자인: 장소는 숫자 타일 대신 이름 목록이고, 왼쪽
   for (const r of rows) assert.equal(r.names.length, r.silent, r.id)
 })
 
-test('v7.4 메타데이터: 화면 라우트 11개가 generateMetadata 로 제목·설명·공유 이미지를 만들고 README 표에 있다', () => {
+test('v7.4 메타데이터: 화면 라우트 14개가 generateMetadata 로 제목·설명·공유 이미지를 만들고 README 표에 있다', () => {
   const readme = read('README.md')
   for (const [path, file] of ROUTES) {
     const src = read(file)

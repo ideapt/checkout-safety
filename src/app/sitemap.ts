@@ -14,6 +14,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/search`, lastModified: now, changeFrequency: 'weekly', priority: 0.5 },
   ]
   entries.push({ url: `${siteUrl}/card`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 })
+  entries.push({ url: `${siteUrl}/alarm`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 })
+  entries.push({ url: `${siteUrl}/night`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 })
+  entries.push({ url: `${siteUrl}/camp`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 })
   entries.push({ url: `${siteUrl}/guide`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 })
   for (const pt of PLACE_TYPES) {
     entries.push({ url: `${siteUrl}/quick/${pt.id}`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 })

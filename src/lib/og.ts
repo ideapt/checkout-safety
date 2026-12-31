@@ -10,7 +10,7 @@ export const OG_WIDTH = 1200
 export const OG_HEIGHT = 630
 export const OG_VERSION = '7'
 
-export const OG_KINDS = ['home', 'quick', 'check', 'category', 'place', 'region', 'search', 'guide', 'report', 'card'] as const
+export const OG_KINDS = ['home', 'quick', 'check', 'category', 'place', 'region', 'search', 'guide', 'report', 'card', 'camp', 'alarm', 'night'] as const
 export type OgKind = (typeof OG_KINDS)[number]
 
 export type OgCard = {
@@ -40,6 +40,9 @@ const DEFAULT_KICKER: Record<OgKind, string> = {
   guide: '사용 설명서',
   report: 'AI 안전 사각지대 리포트',
   card: '예약 전 질문 카드',
+  camp: 'AI 추천 캠핑장 등록정보',
+  alarm: '경보 시험',
+  night: '하룻밤 자 보기',
 }
 
 const DEFAULT_BADGE = '매주 측정 · GenRank.com'

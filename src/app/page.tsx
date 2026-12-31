@@ -2,21 +2,23 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { HomeSelector } from '@/components/HomeSelector'
 import { GenrankRow, PlaceGapList, PlacePicker } from '@/components/PlacePicker'
+import { AlarmTest } from '@/components/AlarmTest'
 import { BlindSpotBar } from '@/components/BlindSpotBar'
 import { DepartureAlarm } from '@/components/DepartureAlarm'
 import { HomeTicket, homeExampleLabel } from '@/components/HomeTicket'
 import { RecentCheckBar } from '@/components/RecentCheckBar'
 import { WeeklyBadge } from '@/components/WeeklyBadge'
 import { Tabs, type TabItem } from '@/components/Tabs'
-import { PreviewBanner, SourceLine, StatusNotice } from '@/components/ui'
+import { PreviewBanner, RowSource, SourceLine, StatusNotice } from '@/components/ui'
 import { Icon, TopicIcon } from '@/components/Icons'
+import { CAMP_CATEGORY, loadAlarmSites } from '@/lib/camp-data'
 import { loadHomeView } from '@/lib/views'
 import { weekLabel } from '@/lib/format'
 import { ogImageEntry } from '@/lib/og'
 import { SAFETY_STANDARDS } from '@/lib/safety-standards'
 import { topicsByIds } from '@/lib/safety-gap'
 import { PLACE_TYPES } from '@/lib/place-types'
-import { genrankHomeLink } from '@/lib/genrank-links'
+import { genrankCategoryLink, genrankHomeLink } from '@/lib/genrank-links'
 import { silentTopics } from '@/lib/question-card'
 import reportJson from '@/data/safety-report.json'
 import type { SafetyReportSnapshot } from '@/lib/safety-report'
@@ -64,7 +66,7 @@ export function generateMetadata(): Metadata {
 }
 
 export default async function HomePage() {
-  const view = await loadHomeView()
+  const [view, alarm] = await Promise.all([loadHomeView(), loadAlarmSites()])
   const snap = reportSnapshot
 
   const serviceTopics = Array.from(new Set(PLACE_TYPES.flatMap((p) => p.topicIds)))
@@ -213,7 +215,15 @@ export default async function HomePage() {
           <h1 className="home-title" id="home-title" aria-label="어디 가세요?">
             어디 <span className="home-title-em">가세요?</span>
           </h1>
-          <p className="home-sub">AI 추천이 빠뜨린 안전 질문을 예약 전에 챙겨 드립니다.</p>
+          <p className="home-sub">AI가 추천한 글램핑장에서 하룻밤, 경보가 울릴까요?</p>
+          {alarm.sites.length > 0 ? (
+            <>
+              <AlarmTest sites={alarm.sites} compact />
+              <p className="alarm-source">
+                <RowSource href={genrankCategoryLink(CAMP_CATEGORY)} what="캠핑장 추천 순위" label="GenRank.com 추천 순위" /> × 한국관광공사 등록 감지기
+              </p>
+            </>
+          ) : null}
 
           <PlacePicker />
         </section>

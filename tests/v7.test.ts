@@ -120,7 +120,7 @@ test('README 화면: docs/screens 의 그림이 모두 있고 README 에 쓰인�
 
 test('화면 라우트마다 메타데이터와 동적 공유 이미지가 있다', () => {
   const pages = readdirSync(join(root, 'src/app'), { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('page.tsx'))
-  assert.equal(pages.length, 11)
+  assert.equal(pages.length, 14)
   for (const p of pages) {
     const src = read(`src/app/${p}`)
     assert.match(src, /export (async )?function generateMetadata/, p)

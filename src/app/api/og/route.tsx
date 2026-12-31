@@ -25,6 +25,14 @@ export async function GET(request: Request) {
   const font = loadOgFont()
   const titleSize = ogTitleFontSize(card.title)
   const rate = rateOf(card.stat)
+  // 하룻밤 카드는 화면과 같은 밤 색으로 그린다. 나머지는 크림색.
+  const night = card.kind === 'night'
+  const ink = night ? '#FFFDF7' : '#1c1917'
+  const soft = night ? '#CFC6B8' : '#57514a'
+  const accent = night ? '#FFB45C' : '#ea580c'
+  // 기준 글자 104px 은 다섯 자까지 들어간다. 더 길면 칸 폭 284px 에 맞춰 줄인다.
+  const statSize = card.stat.length > 5 ? Math.floor(284 / (card.stat.length * 0.56)) : 104
+  const registry = night || card.kind === 'alarm' || card.kind === 'camp'
 
   const image = new ImageResponse(
     (
@@ -35,9 +43,9 @@ export async function GET(request: Request) {
           display: 'flex',
           flexDirection: 'column',
           padding: '46px 64px 40px',
-          background: '#FAF4E8',
+          background: night ? '#100F0D' : '#FAF4E8',
           fontFamily: 'NotoKR',
-          color: '#1c1917',
+          color: ink,
         }}
       >
         {/* 상단: 브랜드 + 주간 배지 */}
@@ -65,8 +73,8 @@ export async function GET(request: Request) {
               display: 'flex',
               alignItems: 'center',
               padding: '9px 18px',
-              border: '2px solid #c2410c',
-              color: '#c2410c',
+              border: `2px solid ${night ? '#FFB45C' : '#c2410c'}`,
+              color: night ? '#FFB45C' : '#c2410c',
               fontSize: 21,
             }}
           >
@@ -78,8 +86,8 @@ export async function GET(request: Request) {
         <div style={{ display: 'flex', flex: 1, alignItems: 'center', justifyContent: 'space-between', gap: 44 }}>
           <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minWidth: 0 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16 }}>
-              <div style={{ width: 12, height: 12, borderRadius: 999, background: '#ea580c' }} />
-              <div style={{ fontSize: 25, color: '#ea580c', letterSpacing: '0.04em' }}>{card.kicker}</div>
+              <div style={{ width: 12, height: 12, borderRadius: 999, background: accent }} />
+              <div style={{ fontSize: 25, color: accent, letterSpacing: '0.04em' }}>{card.kicker}</div>
             </div>
             <div
               style={{
@@ -87,14 +95,14 @@ export async function GET(request: Request) {
                 fontSize: titleSize,
                 lineHeight: 1.16,
                 letterSpacing: '-0.03em',
-                color: '#1c1917',
+                color: ink,
                 wordBreak: 'keep-all',
               }}
             >
               {card.title}
             </div>
             {card.sub ? (
-              <div style={{ display: 'flex', marginTop: 18, fontSize: 26, lineHeight: 1.4, color: '#57514a' }}>
+              <div style={{ display: 'flex', marginTop: 18, fontSize: 26, lineHeight: 1.4, color: soft }}>
                 {card.sub}
               </div>
             ) : null}
@@ -110,15 +118,15 @@ export async function GET(request: Request) {
                 width: 340,
                 flexShrink: 0,
                 padding: '28px 28px 26px',
-                borderLeft: '3px dashed #1c1917',
+                borderLeft: `3px dashed ${ink}`,
               }}
             >
               <div
                 style={{
                   display: 'flex',
-                  fontSize: 104,
+                  fontSize: statSize,
                   lineHeight: 1,
-                  color: rate === null || rate < 30 ? '#ea580c' : '#047857',
+                  color: rate === null || rate < 30 ? accent : '#047857',
                   letterSpacing: '-0.04em',
                 }}
               >
@@ -153,7 +161,7 @@ export async function GET(request: Request) {
                     marginTop: 16,
                     fontSize: 23,
                     lineHeight: 1.35,
-                    color: '#1c1917',
+                    color: ink,
                     textAlign: 'right',
                     wordBreak: 'keep-all',
                     justifyContent: 'flex-end',
@@ -172,14 +180,18 @@ export async function GET(request: Request) {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            borderTop: '2px solid #1c1917',
+            borderTop: `2px solid ${ink}`,
             paddingTop: 18,
             fontSize: 22,
-            color: '#57514a',
+            color: soft,
           }}
         >
-          <div style={{ display: 'flex' }}>출처: GenRank.com · API v2 한국어 지수 · 주간 측정</div>
-          <div style={{ display: 'flex', color: '#ea580c' }}>checkout-safety.vercel.app</div>
+          <div style={{ display: 'flex' }}>
+            {registry
+              ? '출처: GenRank.com 추천 순위 · 한국관광공사 야영장 등록 현황'
+              : '출처: GenRank.com · API v2 한국어 지수 · 주간 측정'}
+          </div>
+          <div style={{ display: 'flex', color: accent }}>checkout-safety.vercel.app</div>
         </div>
       </div>
     ),

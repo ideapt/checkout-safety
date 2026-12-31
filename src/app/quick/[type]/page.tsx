@@ -91,6 +91,11 @@ export default async function QuickPage({ params }: Props) {
         sourceName={row.label}
         weekStart={snapshot.weekStart}
       />
+      {type === 'camping' ? (
+        <p className="card-next">
+          갈 곳을 정하셨다면 <Link href="/camp">캠핑장별 등록된 소화기 개수 보기</Link>
+        </p>
+      ) : null}
       <p className="card-next">
         가족과 함께 가세요? <Link href={`/card?t=${type}&w=kid`}>아이와 갈 때 물어볼 3가지</Link>
         <Link href={`/card?t=${type}&w=parent`}>부모님과 갈 때 물어볼 3가지</Link>

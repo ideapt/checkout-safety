@@ -110,6 +110,11 @@ export function CategoryPageView({ view }: { view: CategoryView }) {
           mode={view.mode}
         />
         <WeeklyBadge weekStart={view.weekStart} />
+        {view.key === 'places-campsites' ? (
+          <p className="card-next">
+            <Link href="/camp">순위에 오른 캠핑장의 등록된 소화기 개수 보기</Link>
+          </p>
+        ) : null}
       </header>
 
       {view.preview ? <PreviewBanner /> : null}

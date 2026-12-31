@@ -55,6 +55,9 @@ export function SiteFooter() {
             <a href="https://www.genrank.com/api/v2/docs.md" target="_blank" rel="noopener noreferrer">
               API v2 문서 <Icon name="arrow-up-right" size={13} />
             </a>
+            <Link href="/night">하룻밤 자 보기</Link>
+            <Link href="/alarm">경보 시험</Link>
+            <Link href="/camp">캠핑장 등록정보</Link>
             <Link href="/guide">사용 설명서</Link>
             <Link href="/report">AI 안전 사각지대 리포트</Link>
             <Link href="/#standards">공공 기준</Link>

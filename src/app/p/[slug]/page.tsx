@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { CampRegistryNote } from '@/components/CampRegistry'
 import { notFound } from 'next/navigation'
 import { ChecklistPanel, type ChecklistItem } from '@/components/ChecklistPanel'
 import { WeeklyBadge } from '@/components/WeeklyBadge'
@@ -155,6 +156,7 @@ export default async function PlacePage({ params, searchParams }: Props) {
         </div>
       </dl>
 
+      {view.placeTypeId === 'camping' && !view.preview ? <CampRegistryNote name={view.name} /> : null}
       {view.preview ? <PreviewBanner /> : null}
       {view.notice && !view.preview ? <StatusNotice notice={view.notice} /> : null}
 
