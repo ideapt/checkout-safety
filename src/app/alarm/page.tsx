@@ -5,8 +5,9 @@ import { AlarmTest } from '@/components/AlarmTest'
 import { RegistrySource } from '@/components/CampRegistry'
 import { EmptyState } from '@/components/EmptyState'
 import { RowSource, SourceLine } from '@/components/ui'
-import { alarmState, alarmSummary, nationwideAlarm, type AlarmSite } from '@/lib/alarm-test'
+import { alarmState, alarmSummary, nationwideAlarm, ringPct as pct, type AlarmSite } from '@/lib/alarm-test'
 import { CAMP_CATEGORY, campIndex, campRegistry, loadAlarmSites } from '@/lib/camp-data'
+import { alarmEmptyCopy } from '@/lib/empty-state'
 import { weekLabel } from '@/lib/format'
 import { genrankCategoryLink, genrankEntityLink } from '@/lib/genrank-links'
 import { ogImageEntry } from '@/lib/og'
@@ -61,8 +62,6 @@ function Sites({ sites }: { sites: AlarmSite[] }) {
   )
 }
 
-const pct = (x: { rings: number; units: number }) => Math.round((x.rings / x.units) * 100)
-
 export default async function AlarmPage() {
   const { sites, weekStart, source } = await loadAlarmSites()
   const s = alarmSummary(sites)
@@ -84,10 +83,11 @@ export default async function AlarmPage() {
             <p className="reply-hint">글램핑·카라반 {n(s.units)}동 가운데 {n(s.rings)}동에서 울렸습니다. 이름을 누르면 업체에 보낼 질문이 나옵니다.</p>
             <div className="alarm-vs">
               <p>
-                <b>{pct(s)}%</b> AI가 추천한 {s.sites}곳
+                <b>{pct(s)}%</b> AI가 추천한 {s.sites}곳{' '}
+                <RowSource href={genrankCategoryLink(CAMP_CATEGORY)} what="캠핑장 추천 순위" />
               </p>
               <p>
-                <b>{pct(all)}%</b> 전국 등록 야영장 {n(all.sites)}곳
+                <b>{pct(all)}%</b> 전국 등록 야영장 {n(all.sites)}곳 <RegistrySource />
               </p>
               <p className="card-hint">글램핑·카라반 가운데 울리는 동의 비율입니다. 추천된 곳은 수가 적어 매주 달라질 수 있습니다.</p>
             </div>
@@ -106,14 +106,7 @@ export default async function AlarmPage() {
           </section>
         </>
       ) : (
-        <EmptyState
-          copy={{
-            badge: '결과 0건',
-            title: '이번 주 추천 순위에 글램핑·카라반이 있는 등록 야영장이 없습니다',
-            body: '이름으로 찾으면 순위 밖의 캠핑장도 확인할 수 있습니다.',
-            actions: [{ href: '/camp', label: '캠핑장 찾기' }],
-          }}
-        />
+        <EmptyState copy={alarmEmptyCopy()} />
       )}
       <p className="card-next">
         <Link href="/camp">내가 갈 캠핑장 이름으로 찾기</Link>

@@ -124,7 +124,7 @@ test('v7.2 README: 디자인 시스템 절의 팔레트·기준점이 CSS와 같
   }
   assert.ok(readme.includes('360 · 390 · 768 · 1440px') || readme.includes('360 / 390 / 768 / 1440'))
   assert.ok(readme.includes('가로 넘침 0'))
-  for (const f of ['home-390.png', 'card-390.png', 'quick-390.png', 'share-card.png', 'home-1440.png']) {
+  for (const f of ['home-375.png', 'card-375.png', 'quick-390.png', 'share-card.png', 'home-1440.png']) {
     assert.ok(readme.includes(`docs/screens/${f}`), f)
   }
   assert.ok(!readme.includes('29/29'), '옛 테스트 수 29/29 가 남아 있다')

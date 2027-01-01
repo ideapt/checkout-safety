@@ -118,3 +118,23 @@ export function placeEmptyCopy(name: string, placeTypeId?: string | null): Empty
     actions: placeTypeId && placeTypeId !== 'generic' ? [{ href: `/quick/${placeTypeId}`, label: '빠른 점검표 열기' }, SEARCH] : [SEARCH, HOME],
   }
 }
+
+/** 하룻밤 자 보기: 주소에 적힌 이름이 등록 현황에 없거나, 글램핑·카라반이 없는 곳 */
+export function nightEmptyCopy(name: string): EmptyCopy {
+  return {
+    badge: '캠핑장 0곳',
+    title: `“${name}”에서는 자 볼 수 있는 동을 찾지 못했습니다`,
+    body: '등록된 이름과 다르거나, 글램핑·카라반이 등록되지 않은 곳입니다. 이름으로 다시 찾거나 AI가 추천한 곳에서 골라 주세요.',
+    actions: [{ href: '/camp', label: '캠핑장 이름으로 찾기' }, { href: '/night', label: 'AI가 추천한 곳 보기' }],
+  }
+}
+
+/** 경보 시험: 이번 주 순위에 글램핑·카라반이 있는 등록 야영장이 하나도 없을 때 */
+export function alarmEmptyCopy(): EmptyCopy {
+  return {
+    badge: '결과 0건',
+    title: '이번 주 추천 순위에 글램핑·카라반이 있는 등록 야영장이 없습니다',
+    body: '이름으로 찾으면 순위 밖의 캠핑장도 확인할 수 있습니다.',
+    actions: [{ href: '/camp', label: '캠핑장 찾기' }],
+  }
+}

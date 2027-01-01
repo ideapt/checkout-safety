@@ -4,14 +4,12 @@ import { CardActions } from '@/components/CardActions'
 import { DepartureAlarm } from '@/components/DepartureAlarm'
 import { QuestionTicket } from '@/components/QuestionTicket'
 import { WeeklyBadge } from '@/components/WeeklyBadge'
-import { ReplyCheck } from '@/components/ReplyCheck'
 import { Tabs, type TabItem } from '@/components/Tabs'
 import { SourceLine } from '@/components/ui'
 import reportJson from '@/data/safety-report.json'
 import { weekLabel } from '@/lib/format'
 import { genrankCategoryLink, genrankHomeLink } from '@/lib/genrank-links'
 import { ogImageEntry } from '@/lib/og'
-import { QUICK_COPY } from '@/lib/quick-check'
 import { PLACE_TYPES, placeTypeById } from '@/lib/place-types'
 import {
   buildQuestionCard, cardMessage, cardTitle, choiceQuery, parseChoice, shortPlaceLabel, silentTopics,
@@ -92,13 +90,9 @@ export default async function CardPage({ searchParams }: Props) {
     {
       id: 'check',
       label: '점검·공유',
-      hint: '답장 확인 · 점검표',
+      hint: '점검표 · 빈칸',
       pane: (
         <>
-          <ReplyCheck
-            key={choiceQuery(choice)}
-            asks={card.items.map((i) => ({ id: i.topicId, label: QUICK_COPY[i.topicId]?.[0] ?? i.label, ask: i.ask, tip: QUICK_COPY[i.topicId]?.[2] }))}
-          />
           <p className="card-next">
             답을 받으셨다면{' '}
             {choice.places.map((id) => (

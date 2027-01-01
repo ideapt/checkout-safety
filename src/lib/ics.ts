@@ -102,14 +102,18 @@ export function icsUtcStamp(date: Date): string {
   )
 }
 
-/** 출발일 전날 hourKst 시각의 UTC Date */
-export function alarmStartUtc(departureDate: string, hourKst = 20): Date {
-  const prev = addDaysYmd(departureDate, -1)
-  const d = parseYmdUtc(prev)
-  if (!d) throw new Error(`잘못된 날짜: ${departureDate}`)
+/** 한국 날짜와 시각 → UTC Date */
+export function kstTime(ymd: string, hourKst: number): Date {
+  const d = parseYmdUtc(ymd)
+  if (!d) throw new Error(`잘못된 날짜: ${ymd}`)
   const hour = Math.min(23, Math.max(0, Math.trunc(hourKst)))
   // 그날 hourKst 시각 KST = UTC 로는 hourKst - 9 시. 음수면 전날로 넘어간다(UTC 연산으로 처리).
   return new Date(d.getTime() + hour * 60 * 60 * 1000 - KST_OFFSET_MS)
+}
+
+/** 출발일 전날 hourKst 시각의 UTC Date */
+export function alarmStartUtc(departureDate: string, hourKst = 20): Date {
+  return kstTime(addDaysYmd(departureDate, -1), hourKst)
 }
 
 /** 다운로드 파일 이름 — 예: checkout-safety-stay-2027-01-20.ics */
@@ -131,9 +135,6 @@ export function buildDepartureAlarmIcs(input: DepartureAlarmInput): string {
   const { departureDate, label, pageUrl, seed } = input
   if (!parseYmdUtc(departureDate)) throw new Error(`출발일 형식이 올바르지 않습니다: ${departureDate}`)
   const start = alarmStartUtc(departureDate, input.hourKst ?? 20)
-  const end = new Date(start.getTime() + 30 * 60 * 1000)
-  const now = input.now ?? new Date()
-  const stamp = icsUtcStamp(now)
   const uidSlug = seed.replace(/[^A-Za-z0-9._-]+/g, '-').replace(/-+/g, '-').slice(0, 64) || 'check'
   const uid = `departure-check-${uidSlug}-${departureDate}@checkout-safety.vercel.app`
   const summary = `출발 전날 안전 점검 — ${label}`
@@ -143,27 +144,36 @@ export function buildDepartureAlarmIcs(input: DepartureAlarmInput): string {
     '데이터 출처: GenRank.com',
   ].join('\n')
 
+  return buildIcs([{ uid, start, summary, description, url: pageUrl }], input.now)
+}
+
+export type IcsEvent = { uid: string; start: Date; summary: string; description: string; url: string }
+
+/** 30분짜리 일정들과, 시작 시각에 울리는 알림을 담은 VCALENDAR 문자열 */
+export function buildIcs(events: IcsEvent[], now: Date = new Date()): string {
   const lines: string[] = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
     'PRODID:-//Checkout Safety//Departure Check Alarm//KO',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
-    'BEGIN:VEVENT',
-    `UID:${uid}`,
-    `DTSTAMP:${stamp}`,
-    `DTSTART:${icsUtcStamp(start)}`,
-    `DTEND:${icsUtcStamp(end)}`,
-    `SUMMARY:${icsEscapeText(summary)}`,
-    `DESCRIPTION:${icsEscapeText(description)}`,
-    `URL:${pageUrl.replace(/[\r\n]/g, '')}`,
-    'TRANSP:TRANSPARENT',
-    'BEGIN:VALARM',
-    'ACTION:DISPLAY',
-    `DESCRIPTION:${icsEscapeText(summary)}`,
-    'TRIGGER:PT0M',
-    'END:VALARM',
-    'END:VEVENT',
+    ...events.flatMap((e) => [
+      'BEGIN:VEVENT',
+      `UID:${e.uid}`,
+      `DTSTAMP:${icsUtcStamp(now)}`,
+      `DTSTART:${icsUtcStamp(e.start)}`,
+      `DTEND:${icsUtcStamp(new Date(e.start.getTime() + 30 * 60 * 1000))}`,
+      `SUMMARY:${icsEscapeText(e.summary)}`,
+      `DESCRIPTION:${icsEscapeText(e.description)}`,
+      `URL:${e.url.replace(/[\r\n]/g, '')}`,
+      'TRANSP:TRANSPARENT',
+      'BEGIN:VALARM',
+      'ACTION:DISPLAY',
+      `DESCRIPTION:${icsEscapeText(e.summary)}`,
+      'TRIGGER:PT0M',
+      'END:VALARM',
+      'END:VEVENT',
+    ]),
     'END:VCALENDAR',
   ]
 

@@ -132,3 +132,6 @@ export function heardAlarm(tones: number[]): number | null {
   }
   return null
 }
+
+/** 글램핑·카라반 가운데 등록된 감지기로 울리는 동의 비율(%) */
+export const ringPct = (x: { rings: number; units: number }) => (x.units > 0 ? Math.round((x.rings / x.units) * 100) : 0)

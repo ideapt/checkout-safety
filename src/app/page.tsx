@@ -2,22 +2,24 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { HomeSelector } from '@/components/HomeSelector'
 import { GenrankRow, PlaceGapList, PlacePicker } from '@/components/PlacePicker'
-import { AlarmTest } from '@/components/AlarmTest'
 import { BlindSpotBar } from '@/components/BlindSpotBar'
 import { DepartureAlarm } from '@/components/DepartureAlarm'
 import { HomeTicket, homeExampleLabel } from '@/components/HomeTicket'
 import { RecentCheckBar } from '@/components/RecentCheckBar'
 import { WeeklyBadge } from '@/components/WeeklyBadge'
 import { Tabs, type TabItem } from '@/components/Tabs'
+import { NightInvite } from '@/components/NightInvite'
+import { TripPlan } from '@/components/TripPlan'
 import { PreviewBanner, RowSource, SourceLine, StatusNotice } from '@/components/ui'
 import { Icon, TopicIcon } from '@/components/Icons'
-import { CAMP_CATEGORY, loadAlarmSites } from '@/lib/camp-data'
 import { loadHomeView } from '@/lib/views'
 import { weekLabel } from '@/lib/format'
 import { ogImageEntry } from '@/lib/og'
 import { SAFETY_STANDARDS } from '@/lib/safety-standards'
 import { topicsByIds } from '@/lib/safety-gap'
 import { PLACE_TYPES } from '@/lib/place-types'
+import { alarmSummary, nationwideAlarm, ringPct } from '@/lib/alarm-test'
+import { CAMP_CATEGORY, campIndex, loadAlarmSites } from '@/lib/camp-data'
 import { genrankCategoryLink, genrankHomeLink } from '@/lib/genrank-links'
 import { silentTopics } from '@/lib/question-card'
 import reportJson from '@/data/safety-report.json'
@@ -102,8 +104,10 @@ export default async function HomePage() {
       hint: `${homeExampleLabel} 질문`,
       pane: (
         <>
+          <TripPlan show="now" />
           <RecentCheckBar currentWeek={snap.weekStart} show="active" />
           <HomeTicket snapshot={snap} />
+          <TripPlan show="plan" />
           <RecentCheckBar currentWeek={snap.weekStart} show="empty" />
         </>
       ),
@@ -215,18 +219,21 @@ export default async function HomePage() {
           <h1 className="home-title" id="home-title" aria-label="어디 가세요?">
             어디 <span className="home-title-em">가세요?</span>
           </h1>
-          <p className="home-sub">AI가 추천한 글램핑장에서 하룻밤, 경보가 울릴까요?</p>
-          {alarm.sites.length > 0 ? (
-            <>
-              <AlarmTest sites={alarm.sites} compact />
-              <p className="alarm-source">
-                <RowSource href={genrankCategoryLink(CAMP_CATEGORY)} what="캠핑장 추천 순위" label="GenRank.com 추천 순위" /> × 한국관광공사 등록 감지기
-              </p>
-            </>
-          ) : null}
+          <p className="home-sub">AI 추천이 빠뜨린 안전 질문을 예약 전에 챙겨 드립니다.</p>
 
           <PlacePicker />
         </section>
+
+        {alarm.sites.length > 0 ? (
+          <section className="invite" aria-label="하룻밤 자 보기">
+            <NightInvite sites={alarm.sites} />
+            <p className="invite-fact">
+              울리는 동: AI 추천 <strong>{ringPct(alarmSummary(alarm.sites))}%</strong>{' '}
+              <RowSource href={genrankCategoryLink(CAMP_CATEGORY)} what="캠핑장 추천 순위" label="GenRank 원문" /> 전국{' '}
+              <strong>{ringPct(nationwideAlarm(campIndex().camps))}%</strong> <Link href="/alarm">비교</Link>
+            </p>
+          </section>
+        ) : null}
 
         <Tabs tabs={homeTabs} ariaLabel="홈 상세 내용" className="home-tabs" />
       </div>
